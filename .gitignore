@@ -1,0 +1,18 @@
+# Dependencies (re-created by `pnpm install`)
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets. Never commit these: they hold API keys.
+.env
+.env*.local
+
+# Local Convex backend data (only used when running Convex without an account)
+.convex/
+
+# OS clutter
+.DS_Store
