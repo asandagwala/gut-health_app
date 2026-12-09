@@ -6,6 +6,15 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: Rituals redesign, more photos, Convex account linked
+- Asanda's feedback: Rituals felt bland and its banner photo was cropped to an empty plate edge. Asanda also confirmed the mood-board images are free to use.
+- Rituals is now a walk through the day. It has a full-width hero photo (title under the photo on phones, on the photo on wider screens) and one section per time of day. Each photo is shown at its natural shape, never cropped by the layout. A "this week you're trying" card lets people pick one ritual and see day 1 to 7 (saved in the browser, `lib/storage.ts`).
+- Home: a beach band ("When your gut is happy, the rest of you follows.") with the words in the empty sky, and the gut-shaped food plate in "Did you know", blended into its card with `mix-blend-multiply`. The script font is now used once per page.
+- New text-free crops in `public/images/`: `arms-to-sun`, `beach-twirl`, `gut-plate`, `apple-plate`, `pumpkin-bottom`.
+- Convex is now linked to Asanda's account. Team `asanda-gwala`, project **gut-health**, dev deployment **loyal-goldfish-697** (https://loyal-goldfish-697.convex.cloud). New push keys are set there. A duplicate empty project **gut-health-3e426** was created by accident during login and can be deleted in the Convex dashboard.
+- `crons.ts` now uses `crons.cron(...)`, as Convex's own guidelines (`convex/_generated/ai/guidelines.md`) ask.
+- Vercel CLI added as a dev dependency.
+
 ### 2026-12-09 (later): installed, verified, running locally
 - Installed pnpm 12 with the official installer (it added `PNPM_HOME` to `~/.zshrc`) and Node 26 LTS through pnpm (`pnpm env use --global lts`).
 - Installed packages. TypeScript is pinned to 6.0 and ESLint to 9, because `eslint-config-next` doesn't support TypeScript 7 or ESLint 10 yet. Upgrade them once it does.
@@ -105,7 +114,7 @@ pnpm dev:convex
 pnpm dev
 ```
 
-(While Convex is still in local, account-free mode, start it with `CONVEX_AGENT_MODE=anonymous pnpm dev:convex`.)
+`pnpm dev:convex` talks to the cloud dev deployment `loyal-goldfish-697` in your Convex account.
 
 Open http://localhost:3000.
 
@@ -122,8 +131,8 @@ Planned: **Vercel** for the website and **Convex** production for the backend.
 
 ## Unfinished / next steps
 
-1. **Link your Convex account.** Right now Convex runs locally without an account. Run `pnpm exec convex login`, then `pnpm dev:convex` and choose to create a project. This makes a cloud dev deployment and updates `.env.local`. Then set the env vars again there (see "Running it locally"), using new VAPID keys and your own email as `VAPID_SUBJECT`.
-2. **Add the Gemini key** (`pnpm convex env set GEMINI_API_KEY ...`) and try a real kitchen photo.
+1. **Add the real Gemini key to the cloud dev deployment** (`pnpm exec convex env set GEMINI_API_KEY ...`) and try a real kitchen photo. The key set earlier was the placeholder text, on the old local backend.
+2. Set `VAPID_SUBJECT` to a real contact (`mailto:` plus your email) on dev and prod. It's a placeholder right now.
 3. Replace the placeholder photos (see Images).
 4. Test push on a real iPhone (installed to the home screen) and on Android.
 5. Ideas for later: sign-in so plans sync across devices, a "plants this week" counter, a dark mode, saving favourite recipes, and translations (isiZulu, Afrikaans).
