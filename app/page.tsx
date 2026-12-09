@@ -13,6 +13,7 @@
 */
 import Image from "next/image";
 import Link from "next/link";
+import { HeroVideo } from "@/components/HeroVideo";
 import { GutPlate } from "@/components/GutPlate";
 import { FactStories } from "@/components/FactStories";
 import { AncientGrains } from "@/components/AncientGrains";
@@ -54,43 +55,8 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Welcome */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-6 md:grid-cols-[1.1fr_0.9fr] md:gap-12 md:px-8 md:pt-20">
-        <div className="rise">
-          <p className="eyebrow">Gut care, made gentle</p>
-          <h1 className="display mt-5 text-[2.9rem] text-cocoa sm:text-[3.6rem] lg:text-[4.4rem]">
-            Look after your gut, <em className="text-clay-deep">and it will look after you.</em>
-          </h1>
-          <p className="mt-6 max-w-md text-[1.08rem] text-cocoa-soft">
-            Tell us how you feel, and we&apos;ll suggest real foods, simple ferments and small daily habits that help.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="/check-in">Start your check-in</ButtonLink>
-            <ButtonLink href="/kitchen" variant="quiet">
-              Scan your kitchen
-            </ButtonLink>
-          </div>
-          <p className="mt-8 text-sm text-cocoa-soft">
-            Food first. No supplements to sell you. Your answers stay on your phone.
-          </p>
-        </div>
-
-        {/* On phones the picture comes first, so the page opens on something beautiful. */}
-        {/* One sharp photo in an arch, zooming out very slowly. It shows the kind of food
-            the app is about: real ferments (kimchi, sauerkraut, kefir) on a wooden board. */}
-        <div className="rise order-first md:order-none" style={{ animationDelay: "120ms" }}>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-t-full rounded-b-[2rem] shadow-[0_40px_80px_-45px_rgba(62,47,37,0.7)]">
-            <Image
-              src="/images/ferment-board.jpg"
-              alt="A wooden board with jars of kimchi, sauerkraut, milk kefir and thick yoghurt, with garlic and chilli flakes"
-              fill
-              priority
-              sizes="(min-width: 768px) 26rem, 90vw"
-              className="kenburns object-cover object-[50%_40%]"
-            />
-          </div>
-        </div>
-      </section>
+      {/* 1. Welcome: a full-screen video of a fermented drink foaming over (see HeroVideo). */}
+      <HeroVideo />
 
       {/* 2. A ribbon of words, drifting slowly */}
       <Marquee
