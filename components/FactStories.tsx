@@ -3,6 +3,9 @@
   sits on a close-up of food (dates, pumpkin seeds, walnuts, blueberries).
   We wrote our own facts and set them in our own fonts.
 
+  The photo sits on top and the words sit below on a light card. (Text laid over
+  the photos was hard to read, so we keep them apart.)
+
   On phones the cards sit in a row you can swipe through (scroll-snap makes each
   card settle neatly). On wider screens they form a grid.
   Each card eases in a little after the one before it.
@@ -48,21 +51,23 @@ export function FactStories() {
           key={fact.title}
           data-reveal
           style={{ "--delay": `${i * 120}ms` } as React.CSSProperties}
-          className="group relative aspect-[3/4] w-[78%] shrink-0 snap-center overflow-hidden rounded-[1.6rem] sm:w-[46%] md:w-auto md:aspect-[4/5] lg:aspect-[3/4]"
+          className="group flex w-[78%] shrink-0 snap-center flex-col overflow-hidden rounded-[1.6rem] bg-porcelain ring-1 ring-cocoa/5 sm:w-[46%] md:w-auto"
         >
-          <Image
-            src={fact.src}
-            alt={fact.alt}
-            fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 80vw"
-            className="object-cover transition duration-[1600ms] ease-out group-hover:scale-[1.06]"
-          />
-          {/* Darkens the photo towards the bottom so the white text is easy to read. */}
-          <div className="absolute inset-0 bg-gradient-to-t from-cocoa/85 via-cocoa/30 to-cocoa/5" />
-          <div className="absolute inset-x-0 bottom-0 p-6 text-porcelain">
-            <p className="text-[0.7rem] uppercase tracking-[0.22em] text-porcelain/80">{fact.kicker}</p>
-            <h3 className="display mt-2 text-[1.75rem] leading-[1.05]">{fact.title}</h3>
-            <p className="mt-3 text-[0.92rem] leading-relaxed text-porcelain/90">{fact.text}</p>
+          {/* The photo on top, with no text over it. */}
+          <div className="relative aspect-[4/3] overflow-hidden">
+            <Image
+              src={fact.src}
+              alt={fact.alt}
+              fill
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 80vw"
+              className="object-cover transition duration-[1600ms] ease-out group-hover:scale-[1.06]"
+            />
+          </div>
+          {/* The words below, dark on light, so they are easy to read. */}
+          <div className="flex flex-1 flex-col p-6">
+            <p className="text-[0.7rem] uppercase tracking-[0.22em] text-clay-deep">{fact.kicker}</p>
+            <h3 className="display mt-2 text-[1.6rem] leading-[1.1]">{fact.title}</h3>
+            <p className="mt-3 text-[0.95rem] leading-relaxed text-cocoa-soft">{fact.text}</p>
           </div>
         </li>
       ))}

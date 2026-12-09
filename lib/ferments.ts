@@ -9,7 +9,7 @@ export type Ferment = {
   slug: string; // used in the web address, e.g. /ferments/water-kefir
   name: string;
   kicker: string; // short description under the name
-  tone: string; // soft background colour for the recipe card, taken from the colour of the ferment itself
+  tone: string; // quiet background colour for the recipe page header, a hint of the ferment's own colour
   makes: string;
   time: string;
   level: "Easy" | "Gentle" | "Patient";
@@ -30,7 +30,7 @@ export const FERMENTS: Ferment[] = [
     slug: "water-kefir",
     name: "Water kefir",
     kicker: "Light, fizzy and dairy-free",
-    tone: "#f6e6b0", // water kefir: lemon and honey
+    tone: "#efe7d3", // water kefir: a quiet hint of its colour
     makes: "1 litre",
     time: "1 to 3 days",
     level: "Easy",
@@ -58,7 +58,7 @@ export const FERMENTS: Ferment[] = [
     slug: "milk-kefir",
     name: "Milk kefir",
     kicker: "Tangy, creamy and full of live cultures",
-    tone: "#f3d5dc", // milk kefir: blended with berries
+    tone: "#efe2dd", // milk kefir: a quiet hint of its colour
     makes: "500 ml",
     time: "12 to 24 hours",
     level: "Easy",
@@ -87,7 +87,7 @@ export const FERMENTS: Ferment[] = [
       width: 935,
       height: 1500,
     },
-    tone: "#f4d2b4", // kombucha: amber tea
+    tone: "#efdfd0", // kombucha: a quiet hint of its colour
     makes: "2 litres",
     time: "7 to 12 days",
     level: "Patient",
@@ -117,13 +117,7 @@ export const FERMENTS: Ferment[] = [
     slug: "sauerkraut",
     name: "Sauerkraut",
     kicker: "Two ingredients and a little time",
-    photo: {
-      src: "/images/ferment-board.jpg",
-      alt: "A wooden board with jars of kimchi, sauerkraut, milk kefir and thick yoghurt, with garlic and chilli flakes",
-      width: 736,
-      height: 1160,
-    },
-    tone: "#dfe6c8", // sauerkraut: green cabbage
+    tone: "#e5e6d8", // sauerkraut: a quiet hint of its colour
     makes: "1 large jar",
     time: "1 to 4 weeks",
     level: "Gentle",
@@ -148,7 +142,7 @@ export const FERMENTS: Ferment[] = [
     slug: "ginger-bug",
     name: "Ginger beer",
     kicker: "A South African summer classic",
-    tone: "#f5d79a", // ginger beer: golden ginger
+    tone: "#efe3cc", // ginger beer: a quiet hint of its colour
     makes: "1.5 litres",
     time: "1 week",
     level: "Gentle",
@@ -178,7 +172,7 @@ export const FERMENTS: Ferment[] = [
     slug: "beet-kvass",
     name: "Beet kvass",
     kicker: "Earthy, salty and a beautiful colour",
-    tone: "#f2cbd3", // beet kvass: beet pink
+    tone: "#ecdcda", // beet kvass: a quiet hint of its colour
     makes: "1 litre",
     time: "3 to 7 days",
     level: "Easy",

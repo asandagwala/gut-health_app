@@ -13,7 +13,6 @@
 */
 import Image from "next/image";
 import Link from "next/link";
-import { HeroNotes } from "@/components/HeroNotes";
 import { GutPlate } from "@/components/GutPlate";
 import { FactStories } from "@/components/FactStories";
 import { AncientGrains } from "@/components/AncientGrains";
@@ -24,8 +23,8 @@ import { Icon } from "@/components/Icon";
 import { RITUALS } from "@/lib/rituals";
 
 // The three ways in. These cards have no photos on purpose: every photo on the site
-// is used once only. Instead each card has its own colour from the photo palette
-// (peach, sage and honey), with a large number in a deeper shade of the same colour.
+// is used once only. They are quiet porcelain cards with a large terracotta number,
+// so the photos around them carry the colour.
 const WAYS_IN = [
   {
     number: "01",
@@ -33,8 +32,6 @@ const WAYS_IN = [
     text: "Tell us your age and how you've been feeling. We'll suggest whole foods and small habits that suit you.",
     href: "/check-in",
     cta: "Start the check-in",
-    tone: "bg-blush", // peach
-    accent: "text-clay-deep",
   },
   {
     number: "02",
@@ -42,8 +39,6 @@ const WAYS_IN = [
     text: "Take a photo of your fridge or pantry, and we'll suggest gut-friendly meals you can make today.",
     href: "/kitchen",
     cta: "Scan your kitchen",
-    tone: "bg-sage-soft",
-    accent: "text-sage",
   },
   {
     number: "03",
@@ -51,8 +46,6 @@ const WAYS_IN = [
     text: "Water kefir, milk kefir, kombucha, ginger beer and sauerkraut, explained simply and safely.",
     href: "/ferments",
     cta: "See the recipes",
-    tone: "bg-honey-soft",
-    accent: "text-[#9a6a12]", // a deep honey, dark enough to read
   },
 ];
 
@@ -83,8 +76,19 @@ export default function HomePage() {
         </div>
 
         {/* On phones the picture comes first, so the page opens on something beautiful. */}
+        {/* One sharp photo in an arch, zooming out very slowly. It shows the kind of food
+            the app is about: real ferments (kimchi, sauerkraut, kefir) on a wooden board. */}
         <div className="rise order-first md:order-none" style={{ animationDelay: "120ms" }}>
-          <HeroNotes />
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-t-full rounded-b-[2rem] shadow-[0_40px_80px_-45px_rgba(62,47,37,0.7)]">
+            <Image
+              src="/images/ferment-board.jpg"
+              alt="A wooden board with jars of kimchi, sauerkraut, milk kefir and thick yoghurt, with garlic and chilli flakes"
+              fill
+              priority
+              sizes="(min-width: 768px) 26rem, 90vw"
+              className="kenburns object-cover object-[50%_40%]"
+            />
+          </div>
         </div>
       </section>
 
@@ -108,10 +112,10 @@ export default function HomePage() {
             <li key={way.href} data-reveal style={{ "--delay": `${i * 140}ms` } as React.CSSProperties}>
               <Link
                 href={way.href}
-                className={`group flex h-full min-h-[19rem] ${way.tone} flex-col justify-between rounded-[1.6rem] p-7 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)] md:p-8`}
+                className="group flex h-full min-h-[19rem] flex-col justify-between rounded-[1.6rem] p-7 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)] md:p-8 bg-porcelain ring-1 ring-cocoa/5"
               >
                 {/* The large number drifts up slightly on hover, a small sign that the card is alive. */}
-                <span className={`display text-[4.5rem] italic leading-none opacity-70 transition duration-500 group-hover:-translate-y-1 group-hover:opacity-100 ${way.accent}`}>
+                <span className={`display text-[4.5rem] italic leading-none opacity-70 transition duration-500 group-hover:-translate-y-1 group-hover:opacity-100 text-clay-deep`}>
                   {way.number}
                 </span>
                 <div>

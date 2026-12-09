@@ -1,95 +1,62 @@
 /*
-  The gut-shaped plate with labels, inspired by the "Gut foods" diagram in the mood board.
-  We drew our own labels so they match our fonts and carry no one else's branding.
+  "Ten plants, one plate": the stomach-shaped plate photo, shown whole and clean,
+  with a simple numbered list of what's on it beside it.
 
-  How it is built:
-  - One SVG drawing, 830 units wide (from -15 to 815) and 600 tall. The photo sits in the middle
-    (x 187 to 612), with room on both sides for the labels.
-  - Each label has a dot on the food and a thin line out to its name.
-  - The lines draw themselves when the plate scrolls into view (see .plate-line in globals.css).
-    `pathLength={1}` tells the browser to treat every line as 1 unit long, which makes
-    the drawing effect easy to animate.
+  Why no labels on the photo: lines and names drawn over the food made it busy
+  and hard to read. A calm list next to the photo reads better on every screen.
+
+  The photo's background was warmed slightly (plate-warm.jpg) to exactly #f7f5f1,
+  and the card uses that same colour, so the photo has no visible box around it.
 */
+import Image from "next/image";
 
-type Label = {
-  name: string;
-  dot: [number, number]; // where the food is, in drawing units
-  labelY: number; // how high the name sits
-  side: "left" | "right";
-};
-
-// Positions measured from the photo (425 by 580), shifted right by 187 and down by 10.
-const LABELS: Label[] = [
-  { name: "Yoghurt", dot: [237, 210], labelY: 180, side: "left" },
-  { name: "Kimchi", dot: [347, 345], labelY: 300, side: "left" },
-  { name: "Kiwi", dot: [207, 440], labelY: 420, side: "left" },
-  { name: "Chia seeds", dot: [232, 495], labelY: 500, side: "left" },
-  { name: "Oats", dot: [320, 565], labelY: 575, side: "left" },
-  { name: "Ginger", dot: [465, 105], labelY: 60, side: "right" },
-  { name: "Banana", dot: [372, 165], labelY: 140, side: "right" },
-  { name: "Blueberries", dot: [527, 200], labelY: 220, side: "right" },
-  { name: "Raspberries", dot: [547, 290], labelY: 300, side: "right" },
-  { name: "Papaya", dot: [517, 395], labelY: 400, side: "right" },
-  { name: "Pomegranate", dot: [440, 512], labelY: 500, side: "right" },
+// The ten plants on the plate. Kimchi counts through its cabbage.
+const PLANTS = [
+  "Banana",
+  "Ginger",
+  "Blueberries",
+  "Raspberries",
+  "Papaya",
+  "Pomegranate",
+  "Kiwi",
+  "Chia seeds",
+  "Oats",
+  "Cabbage, in the kimchi",
 ];
 
 export function GutPlate() {
   return (
-    <div data-reveal="fade" className="relative mx-auto w-full max-w-[44rem]">
-      <svg viewBox="-15 0 830 600" className="h-auto w-full" role="img" aria-labelledby="plate-title">
-        <title id="plate-title">
-          A plate shaped like a stomach, holding yoghurt, kimchi, kiwi, chia seeds, oats, ginger, banana,
-          blueberries, raspberries, papaya and pomegranate.
-        </title>
-        {/* Feathered edges: the mask is a white box, blurred, so the photo fades softly into the page
-            instead of showing a hard rectangle. (In a mask, white shows and black hides.) */}
-        <defs>
-          <filter id="plate-feather" x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation="16" />
-          </filter>
-          <mask id="plate-mask">
-            <rect x="207" y="26" width="385" height="548" rx="40" fill="white" filter="url(#plate-feather)" />
-          </mask>
-        </defs>
-        {/* The photo. This copy has the page colour baked into its white background, which gets it close;
-            the feathered mask does the rest. */}
-        <image href="/images/gut-plate-linen.jpg" x="187" y="10" width="425" height="580" mask="url(#plate-mask)" />
+    <div className="grid items-center gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
+      <div data-reveal="zoom" className="rounded-[2rem] bg-[#f7f5f1] p-6 md:p-10">
+        <Image
+          src="/images/plate-warm.jpg"
+          alt="A plate shaped like a stomach, filled with banana, ginger, blueberries, raspberries, papaya, pomegranate, oats, chia seeds and kimchi, with kiwi and yoghurt beside it"
+          width={590}
+          height={690}
+          sizes="(min-width: 768px) 30rem, 90vw"
+          className="mx-auto h-auto w-full max-w-[28rem]"
+        />
+      </div>
 
-        {LABELS.map((label, i) => {
-          const [dotX, dotY] = label.dot;
-          // The line leaves the label, runs flat, then bends towards the food.
-          const textX = label.side === "left" ? 160 : 640;
-          const elbowX = label.side === "left" ? 175 : 625;
-          const delay = { "--delay": `${300 + i * 110}ms` } as React.CSSProperties;
-          return (
-            <g key={label.name} aria-hidden="true">
-              <polyline
-                className="plate-line"
-                pathLength={1}
-                points={`${elbowX},${label.labelY} ${label.side === "left" ? elbowX + 12 : elbowX - 12},${label.labelY} ${dotX},${dotY}`}
-                fill="none"
-                stroke="#9c4526"
-                strokeWidth="1.2"
-                style={delay}
-              />
-              <circle className="plate-dot" cx={dotX} cy={dotY} r="4.5" fill="#fcfaf6" stroke="#9c4526" strokeWidth="1.5" style={delay} />
-              <text
-                className="plate-label"
-                x={textX}
-                y={label.labelY + 9}
-                textAnchor={label.side === "left" ? "end" : "start"}
-                fontFamily="var(--font-display)"
-                fontStyle="italic"
-                fontSize="29"
-                fill="#3e2f25"
-                style={delay}
-              >
-                {label.name}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
+      <div>
+        <ol className="grid grid-cols-1 border-t border-cocoa/15 sm:grid-cols-2 sm:gap-x-10">
+          {PLANTS.map((plant, i) => (
+            <li
+              key={plant}
+              data-reveal
+              style={{ "--delay": `${i * 60}ms` } as React.CSSProperties}
+              className="flex items-baseline gap-4 border-b border-cocoa/15 py-3.5"
+            >
+              <span className="display w-7 text-[1.1rem] italic text-clay-deep">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[1.05rem]">{plant}</span>
+            </li>
+          ))}
+        </ol>
+        <p data-reveal className="mt-6 text-cocoa-soft">
+          The yoghurt isn&apos;t a plant, so it doesn&apos;t count towards the ten. It&apos;s there for its live cultures,
+          just like the kimchi.
+        </p>
+      </div>
     </div>
   );
 }

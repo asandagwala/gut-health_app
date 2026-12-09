@@ -1,6 +1,6 @@
 /*
-  The ferments library. Each recipe is shown as a soft-coloured card,
-  like labels on jars in a pantry.
+  The ferments library. The recipes are listed like a menu, so the photo at the
+  top carries the colour and the list stays calm.
 */
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -29,32 +29,30 @@ export default function FermentsPage() {
         </p>
       </PhotoHero>
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* The recipes as a simple list, like a menu: number, name, a line about it,
+            and the practical details. Calm on the eye and easy to scan. */}
+        <ul className="mt-16 border-t border-cocoa/15">
           {FERMENTS.map((ferment, index) => (
-            <li key={ferment.slug} data-reveal style={{ "--delay": `${(index % 3) * 120}ms` } as React.CSSProperties}>
+            <li key={ferment.slug} data-reveal style={{ "--delay": `${(index % 3) * 80}ms` } as React.CSSProperties}>
               <Link
                 href={`/ferments/${ferment.slug}`}
-                className="group flex h-full flex-col justify-between rounded-[1.5rem] p-7 transition hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)]"
-                style={{ backgroundColor: ferment.tone }}
+                className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 border-b border-cocoa/15 py-7 transition-colors hover:bg-porcelain md:grid-cols-[4rem_1.2fr_1fr_auto] md:gap-x-8 md:px-4 md:py-9"
               >
-                <div className="flex items-start justify-between">
-                  <span className="display text-[3.2rem] italic leading-none text-cocoa/25">
-                    {String(index + 1).padStart(2, "0")}
+                <span className="display text-[1.3rem] italic text-clay-deep">{String(index + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="display block text-[2rem] leading-tight transition-transform duration-500 group-hover:translate-x-1 md:text-[2.5rem]">
+                    {ferment.name}
                   </span>
-                  <span className="rounded-full bg-porcelain/70 px-3 py-1 text-[0.7rem] uppercase tracking-[0.16em] text-cocoa-soft">
-                    {ferment.level}
-                  </span>
-                </div>
-                <div className="mt-14">
-                  <h2 className="display text-[2rem]">{ferment.name}</h2>
-                  <p className="mt-1 text-cocoa-soft">{ferment.kicker}</p>
-                  <div className="mt-6 flex items-center justify-between border-t border-cocoa/10 pt-4 text-sm text-cocoa-soft">
-                    <span>
-                      Ready in {ferment.time} · Makes {ferment.makes}
-                    </span>
-                    <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
-                  </div>
-                </div>
+                  <span className="mt-1 block text-cocoa-soft">{ferment.kicker}</span>
+                </span>
+                {/* Practical details: on phones they sit under the name, on wider screens in their own column. */}
+                <span className="col-start-2 mt-3 text-sm text-cocoa-soft md:col-start-3 md:mt-0">
+                  {ferment.level} · Ready in {ferment.time} · Makes {ferment.makes}
+                </span>
+                <Icon
+                  name="arrow"
+                  className="col-start-3 row-start-1 h-5 w-5 self-center text-cocoa-soft transition group-hover:translate-x-1 group-hover:text-clay-deep md:col-start-4"
+                />
               </Link>
             </li>
           ))}

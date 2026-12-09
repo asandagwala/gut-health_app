@@ -10,82 +10,42 @@ import { Icon } from "@/components/Icon";
 import { RITUALS, type Ritual } from "@/lib/rituals";
 import { loadRitual, saveRitual, type ChosenRitual } from "@/lib/storage";
 
-// One block per time of day.
-// Each moment gets a drawn panel: the sun's path across a sky tinted for that time of day.
-// (Every photo on the site is used once only, and the photos we have are already placed
-// elsewhere. When new photos arrive, a moment can show one again; see MomentPanel.)
+// One block per time of day. These are set like chapters in a book: a large
+// heading on the left and the rituals on the right, with no pictures. (Drawn sun
+// panels looked busy and cheap, and every photo on the site is used once only.)
 type Moment = {
   when: Ritual["when"];
   roughly: string;
-  sun: number; // where the sun sits, 0 = sunrise, 1 = sunset
   mood: string;
-  sky: [string, string]; // top and bottom colours of the panel
 };
 
 const MOMENTS: Moment[] = [
   {
     when: "Morning",
     roughly: "Around 7am",
-    sun: 0.15,
     mood: "Start slowly. The first hour sets the tone for your gut and your mood.",
-    sky: ["#f6bf9c", "#fbe6d8"], // peach sunrise
   },
   {
     when: "Midday",
     roughly: "Around 12pm",
-    sun: 0.5,
     mood: "Lunch is a meal, not a task. Give it ten unhurried minutes.",
-    sky: ["#f4dc95", "#fcf3dc"], // warm midday sun
   },
   {
     when: "Afternoon",
     roughly: "Around 3pm",
-    sun: 0.72,
     mood: "The slump is real. Meet it with a walk and something kind to sip.",
-    sky: ["#eeb67c", "#f9e3cb"], // golden afternoon
   },
   {
     when: "Evening",
     roughly: "Around 7pm",
-    sun: 0.92,
     mood: "Close the kitchen early and let your gut rest while you do.",
-    sky: ["#a8506b", "#f0b9a6"], // berry dusk
   },
   {
     when: "All week",
     roughly: "Little and often",
-    sun: 0.5,
     mood: "These are the quiet habits that add up over seven days.",
-    sky: ["#bcca98", "#eef2e2"], // fresh sage
   },
 ];
-
-// A large drawing of the sun's path for one moment. The dot rises into place when
-// the panel scrolls into view (the "sun-rise" animation in globals.css).
-function MomentPanel({ moment }: { moment: Moment }) {
-  // The arc is half a circle of radius 120, centred at (160, 170).
-  const angle = Math.PI * (1 - moment.sun);
-  const sunX = 160 + 120 * Math.cos(angle);
-  const sunY = 170 - 120 * Math.sin(angle);
-  return (
-    <div
-      className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] md:aspect-[4/3]"
-      style={{ background: `linear-gradient(to bottom, ${moment.sky[0]}, ${moment.sky[1]})` }}
-    >
-      <svg viewBox="0 0 320 240" className="absolute inset-0 h-full w-full" aria-hidden="true">
-        {/* The path of the sun, dashed. */}
-        <path d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="#3e2f25" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="3 5" />
-        {/* The horizon. */}
-        <line x1="0" y1="170.5" x2="320" y2="170.5" stroke="#3e2f25" strokeOpacity="0.25" strokeWidth="1" />
-        {/* A soft glow around the sun, then the sun itself. */}
-        <g className="sun-rise">
-          <circle cx={sunX} cy={sunY} r="28" fill="#fff4e6" opacity="0.6" />
-          <circle cx={sunX} cy={sunY} r="12" fill="#d0673a" />
-        </g>
-      </svg>
-    </div>
-  );
-}
 
 // Today's date as "YYYY-MM-DD" in the person's own time zone.
 function today(): string {
@@ -160,31 +120,29 @@ export function RitualDay() {
         </div>
       </section>
 
-      {/* The day, one moment at a time. Photos swap sides as you scroll. */}
-      <div className="mx-auto mt-20 max-w-6xl space-y-24 px-5 md:mt-28 md:space-y-32 md:px-8">
+      {/* The day, one moment at a time, like chapters. */}
+      <div className="mx-auto mt-20 max-w-6xl px-5 md:mt-28 md:px-8">
         {MOMENTS.map((moment, index) => {
           const rituals = RITUALS.filter((r) => r.when === moment.when);
-          const imageOnRight = index % 2 === 1;
           return (
             <section
               key={moment.when}
               aria-labelledby={`moment-${index}`}
-              className="grid items-start gap-10 md:grid-cols-2 md:gap-16"
+              className="grid items-start gap-8 border-t border-cocoa/15 py-14 md:grid-cols-[0.85fr_1.15fr] md:gap-16 md:py-20"
             >
-              <figure data-reveal="zoom" className={`md:sticky md:top-24 ${imageOnRight ? "md:order-2" : ""}`}>
-                <MomentPanel moment={moment} />
-              </figure>
-
-              <div>
+              {/* The heading stays in view while you read that moment's rituals (wider screens). */}
+              <div className="md:sticky md:top-28">
                 <p data-reveal className="eyebrow">
-                  {moment.roughly}
+                  {String(index + 1).padStart(2, "0")} · {moment.roughly}
                 </p>
-                <h2 data-reveal id={`moment-${index}`} className="display mt-4 text-[2.8rem] italic text-clay-deep md:text-[3.4rem]">
+                <h2 data-reveal id={`moment-${index}`} className="display mt-4 text-[3rem] italic text-clay-deep md:text-[4.2rem]">
                   {moment.when}
                 </h2>
-                <p className="mt-3 max-w-md text-[1.05rem] text-cocoa-soft">{moment.mood}</p>
+                <p data-reveal className="mt-4 max-w-sm text-[1.08rem] text-cocoa-soft">{moment.mood}</p>
+              </div>
 
-                <ul className="mt-8 space-y-4">
+              <div>
+                <ul className="space-y-4">
                   {rituals.map((ritual, ritualIndex) => {
                     const isChosen = chosen?.title === ritual.title;
                     return (
