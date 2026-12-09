@@ -20,6 +20,9 @@ export type Ferment = {
   ready: string; // how you know it worked
   binIt: string; // when to throw it away
   tip?: string;
+  // Optional photo for the top of the recipe page. Each photo is used in one place only,
+  // so recipes without their own photo simply show their colour.
+  photo?: { src: string; alt: string; width: number; height: number };
 };
 
 export const FERMENTS: Ferment[] = [
@@ -78,6 +81,12 @@ export const FERMENTS: Ferment[] = [
     slug: "kombucha",
     name: "Kombucha",
     kicker: "Sweet-sour fermented tea",
+    photo: {
+      src: "/images/kombucha-jar.jpg",
+      alt: "A large glass jar of amber kombucha covered with a cloth tied with string",
+      width: 935,
+      height: 1500,
+    },
     tone: "#f4d2b4", // kombucha: amber tea
     makes: "2 litres",
     time: "7 to 12 days",
@@ -108,6 +117,12 @@ export const FERMENTS: Ferment[] = [
     slug: "sauerkraut",
     name: "Sauerkraut",
     kicker: "Two ingredients and a little time",
+    photo: {
+      src: "/images/ferment-board.jpg",
+      alt: "A wooden board with jars of kimchi, sauerkraut, milk kefir and thick yoghurt, with garlic and chilli flakes",
+      width: 736,
+      height: 1160,
+    },
     tone: "#dfe6c8", // sauerkraut: green cabbage
     makes: "1 large jar",
     time: "1 to 4 weeks",

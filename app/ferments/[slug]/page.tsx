@@ -3,6 +3,7 @@
   generateStaticParams builds every recipe page ahead of time, so they load instantly.
 */
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FERMENTS, getFerment } from "@/lib/ferments";
@@ -27,30 +28,50 @@ export default async function FermentPage({ params }: Props) {
 
   return (
     <article className="pb-10">
-      {/* Coloured header in the recipe's own tone */}
+      {/* Coloured header in the recipe's own tone. Recipes with a photo show it beside the text. */}
       <header style={{ backgroundColor: ferment.tone }}>
-        <div className="mx-auto max-w-4xl px-5 pb-14 pt-8 md:px-8 md:pt-12">
-          <Link href="/ferments" className="inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.16em] text-cocoa-soft hover:text-cocoa">
-            <Icon name="arrow" className="h-4 w-4 rotate-180" />
-            All ferments
-          </Link>
-          <p className="eyebrow mt-10">{ferment.kicker}</p>
-          <h1 className="display rise mt-4 text-[3rem] md:text-[4.4rem]">{ferment.name}</h1>
-          <p className="mt-5 max-w-2xl text-[1.08rem] text-cocoa">{ferment.intro}</p>
-          <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm">
-            <div>
-              <dt className="eyebrow">Makes</dt>
-              <dd className="mt-1">{ferment.makes}</dd>
+        <div
+          className={`mx-auto px-5 pb-14 pt-8 md:px-8 md:pt-12 ${
+            ferment.photo ? "grid max-w-6xl items-center gap-10 md:grid-cols-[1.1fr_0.9fr]" : "max-w-4xl"
+          }`}
+        >
+          <div>
+            <Link href="/ferments" className="inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.16em] text-cocoa-soft hover:text-cocoa">
+              <Icon name="arrow" className="h-4 w-4 rotate-180" />
+              All ferments
+            </Link>
+            <p className="eyebrow mt-10">{ferment.kicker}</p>
+            <h1 className="display rise mt-4 text-[3rem] md:text-[4.4rem]">{ferment.name}</h1>
+            <p className="mt-5 max-w-2xl text-[1.08rem] text-cocoa">{ferment.intro}</p>
+            <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm">
+              <div>
+                <dt className="eyebrow">Makes</dt>
+                <dd className="mt-1">{ferment.makes}</dd>
+              </div>
+              <div>
+                <dt className="eyebrow">Time</dt>
+                <dd className="mt-1">{ferment.time}</dd>
+              </div>
+              <div>
+                <dt className="eyebrow">Level</dt>
+                <dd className="mt-1">{ferment.level}</dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* The recipe's own photo, if it has one: an arch shape, gently zooming out. */}
+          {ferment.photo ? (
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-t-full rounded-b-[2rem] shadow-[0_30px_60px_-35px_rgba(62,47,37,0.6)] md:max-w-none">
+              <Image
+                src={ferment.photo.src}
+                alt={ferment.photo.alt}
+                fill
+                priority
+                sizes="(min-width: 768px) 40vw, 90vw"
+                className="kenburns object-cover"
+              />
             </div>
-            <div>
-              <dt className="eyebrow">Time</dt>
-              <dd className="mt-1">{ferment.time}</dd>
-            </div>
-            <div>
-              <dt className="eyebrow">Level</dt>
-              <dd className="mt-1">{ferment.level}</dd>
-            </div>
-          </dl>
+          ) : null}
         </div>
       </header>
 
