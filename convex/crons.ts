@@ -7,6 +7,7 @@ import { internal } from "./_generated/api";
 
 const crons = cronJobs();
 
-crons.hourly("send due reminders", { minuteUTC: 0 }, internal.pushSender.sendDue, {});
+// "0 * * * *" is cron language for "at minute 0 of every hour".
+crons.cron("send due reminders", "0 * * * *", internal.pushSender.sendDue, {});
 
 export default crons;
