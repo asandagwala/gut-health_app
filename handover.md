@@ -6,6 +6,9 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: Sage theme undone
+- Tried making soft sage the colour of every panel and a one-line caption under the plate photo. Asanda asked to undo it, so both commits were reverted (`git revert`). The site is back to the "Calmer design" state below.
+
 ### 2026-12-10: Calmer design after feedback
 - Asanda disliked the pastel colour blocks, the labelled plate diagram, text over photos, the sun drawings on Rituals and the hero slideshow. Lesson: colour should come from the photos; keep layouts calm and editorial; never put body text over a busy photo.
 - Home hero: one photo (`ferment-board.jpg`, moved here from the Sauerkraut recipe) in an arch. `HeroNotes.tsx` and the photos `blueberries`, `figs-yoghurt`, `banana-almonds` were deleted (low resolution, looked blurry).
