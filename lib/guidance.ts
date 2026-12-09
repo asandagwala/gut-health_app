@@ -299,9 +299,25 @@ export const SYMPTOMS: Record<SymptomId, SymptomGuide> = {
   },
 };
 
+// A short, plain description under each symptom in the check-in, so people know what we mean.
+const SYMPTOM_HINTS: Record<SymptomId, string> = {
+  fatigue: "Tired even after a full night's sleep.",
+  bloating: "Your belly feels full, tight or puffy.",
+  constipation: "Going less often, or with effort.",
+  loose: "Rushing to the loo more than usual.",
+  cravings: "Reaching for sweet things a lot.",
+  "low-mood": "Feeling flat or down lately.",
+  sleep: "Trouble falling asleep or staying asleep.",
+  skin: "Spots or flare-ups that come and go.",
+  "brain-fog": "Finding it hard to focus.",
+  stress: "Feeling stretched or on edge.",
+  reflux: "A burning feeling after meals.",
+};
+
 export const SYMPTOM_OPTIONS = (Object.keys(SYMPTOMS) as SymptomId[]).map((id) => ({
   id,
   label: SYMPTOMS[id].label,
+  hint: SYMPTOM_HINTS[id],
 }));
 
 // ---------- Extra notes by age and sex ----------

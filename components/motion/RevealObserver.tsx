@@ -41,10 +41,23 @@ export function RevealObserver() {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
 
-    const elements = document.querySelectorAll("[data-reveal]:not([data-revealed])");
-    elements.forEach((element) => observer.observe(element));
+    // Start watching every reveal element that isn't showing yet.
+    function watchNewElements() {
+      const elements = document.querySelectorAll("[data-reveal]:not([data-revealed])");
+      elements.forEach((element) => observer.observe(element));
+    }
+    watchNewElements();
 
-    return () => observer.disconnect();
+    // Some parts appear later without a page change (for example the check-in plan,
+    // which replaces the questions). MutationObserver tells us when the page's
+    // content changes, so those new parts get revealed too instead of staying hidden.
+    const pageWatcher = new MutationObserver(watchNewElements);
+    pageWatcher.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      pageWatcher.disconnect();
+    };
   }, [pathname]);
 
   return null;
