@@ -6,6 +6,11 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: Sage theme, simpler plate
+- Asanda chose soft sage (#e1e7cf) with terracotta (#9c4526) as the theme, after seeing the check-in panel. `--color-oat` now equals sage-soft and `--color-blush` is a paler sage (#ebefdf), so every soft panel is sage. Home cards, recipe headers (`tone` in `lib/ferments.ts`), the plan opener and the lock screen wallpaper use it.
+- "Ten plants, one plate": the plate photo (`plate-whole-linen.jpg`) sits straight on the page, with a one-line caption of the ten plants. The photo's labels were removed pixel by pixel, the background tinted to linen (#f6f1ea), padded, and the edges faded with CSS masks.
+- Not yet deployed.
+
 ### 2026-12-10: Calmer design after feedback
 - Asanda disliked the pastel colour blocks, the labelled plate diagram, text over photos, the sun drawings on Rituals and the hero slideshow. Lesson: colour should come from the photos; keep layouts calm and editorial; never put body text over a busy photo.
 - Home hero: one photo (`ferment-board.jpg`, moved here from the Sauerkraut recipe) in an arch. `HeroNotes.tsx` and the photos `blueberries`, `figs-yoghurt`, `banana-almonds` were deleted (low resolution, looked blurry).
