@@ -19,3 +19,8 @@ next-env.d.ts
 
 # OS clutter
 .DS_Store
+# Vercel's local link to the project (holds IDs, not secrets, but it is per machine)
+.vercel
+# Any env file may hold secrets. The example file has none, so it stays in git.
+.env*
+!.env.example
