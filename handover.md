@@ -6,6 +6,13 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: Full-screen video hero (waiting for footage)
+- Asanda wants the home page to open on a full-screen video of a fermented drink foaming and running over the glass.
+- `components/HeroVideo.tsx` is built. To switch the video on: put `hero.mp4` (and optionally `hero.webm`) in `public/video/`, then set `VIDEO_READY = true` at the top of the file. Until then the ferment board photo fills the screen.
+- Footage options given to Asanda: a free stock clip (Pexels or Pixabay), or Google Veo with their own AI Studio key run in their own terminal. Keep the file small (about 3 to 6 MB, 1080p, 8 to 12 seconds, no sound).
+- `ButtonLink` has a new `onDark` variant for buttons on photos.
+- Not yet deployed.
+
 ### 2026-12-10: Sage theme undone
 - Tried making soft sage the colour of every panel and a one-line caption under the plate photo. Asanda asked to undo it, so both commits were reverted (`git revert`). The site is back to the "Calmer design" state below.
 
