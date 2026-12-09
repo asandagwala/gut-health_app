@@ -7,7 +7,8 @@
   4. The beach photo, drifting as you scroll.
   5. The labelled gut plate ("ten plants on one plate").
   6. Swipeable "did you know" cards.
-  7. A taste of the daily rituals, over the sculpted linen photo.
+  7. Ancient grains and sourdough, on a dark band.
+  8. A taste of the daily rituals, over the sculpted linen photo.
   Sections marked `data-reveal` ease in as they scroll into view (see RevealObserver).
 */
 import Image from "next/image";
@@ -15,6 +16,7 @@ import Link from "next/link";
 import { HeroNotes } from "@/components/HeroNotes";
 import { GutPlate } from "@/components/GutPlate";
 import { FactStories } from "@/components/FactStories";
+import { AncientGrains } from "@/components/AncientGrains";
 import { Marquee } from "@/components/motion/Marquee";
 import { Parallax } from "@/components/motion/Parallax";
 import { ButtonLink, Ornament } from "@/components/ui";
@@ -85,7 +87,7 @@ export default function HomePage() {
       {/* 2. A ribbon of words, drifting slowly */}
       <Marquee
         label="Things this app helps with"
-        items={["Kefir", "Kombucha", "Thirty plants a week", "Water before coffee", "Sauerkraut", "Slow mornings", "Ginger beer", "Chew like you mean it"]}
+        items={["Kefir", "Kombucha", "Thirty plants a week", "Water before coffee", "Sauerkraut", "Ancient grains", "Slow mornings", "Ginger beer", "Chew like you mean it"]}
       />
 
       {/* 3. Three ways to begin */}
@@ -180,7 +182,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Rituals preview, on the sculpted linen photo (used once on this page).
+      {/* 7. Ancient grains and sourdough, on a dark cocoa band */}
+      <AncientGrains />
+
+      {/* 8. Rituals preview, on the sculpted linen photo (used once on this page).
              The photo fills the card behind the words and drifts as you scroll. */}
       <section className="mx-auto max-w-6xl px-3 py-16 md:px-8" aria-labelledby="rituals-title">
         <div className="relative overflow-hidden rounded-[2rem]">

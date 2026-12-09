@@ -4,7 +4,7 @@
 */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FizzHero } from "@/components/FizzHero";
+import { PhotoHero } from "@/components/PhotoHero";
 import { Icon } from "@/components/Icon";
 import { FERMENTS } from "@/lib/ferments";
 
@@ -13,12 +13,21 @@ export const metadata: Metadata = { title: "Ferments" };
 export default function FermentsPage() {
   return (
     <>
-      <FizzHero eyebrow="The ferment shelf" title={<>Live cultures, <em className="text-clay-deep">made at home</em></>}>
+      <PhotoHero
+        src="/images/ferment-shelf.jpg"
+        alt="A row of glass jars with paper lids on a wooden shelf, filled with deep red and amber ferments"
+        width={1800}
+        height={1192}
+        focus="40% 50%"
+        fizz
+        eyebrow="The ferment shelf"
+        title={<>Live cultures, <em className="text-clay-deep">made at home</em></>}
+      >
         <p>
           Fermented drinks and foods are full of live cultures. Start with water kefir or milk kefir. Both are
           forgiving, quick and nearly impossible to get wrong.
         </p>
-      </FizzHero>
+      </PhotoHero>
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FERMENTS.map((ferment, index) => (
