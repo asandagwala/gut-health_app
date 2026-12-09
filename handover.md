@@ -6,8 +6,17 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-09 (later): installed, verified, running locally
+- Installed pnpm 12 with the official installer (it added `PNPM_HOME` to `~/.zshrc`) and Node 26 LTS through pnpm (`pnpm env use --global lts`).
+- Installed packages. TypeScript is pinned to 6.0 and ESLint to 9, because `eslint-config-next` doesn't support TypeScript 7 or ESLint 10 yet. Upgrade them once it does.
+- Fixed bugs found by the checks: the kitchen scan sent the photo under the wrong field name, web-push v4 needs `import * as webpush`, and pregnant users were still told "a ferment most days".
+- Typecheck, lint and `pnpm build` all pass. Clicked through every page on desktop and phone sizes. The check-in plan, warning-sign box and pregnancy notes all behave as intended.
+- Convex is running as a **local, account-free backend** on this Mac (`CONVEX_AGENT_MODE=anonymous`, at http://127.0.0.1:3210). Local push keys are set in it, and the public key is in `.env.local`. The `VAPID_SUBJECT` is a placeholder (`mailto:hello@example.com`).
+- Tested: the kitchen scan reaches Convex and stops politely at "not switched on yet" (no Gemini key). The reminder sender runs without errors. Bad push subscriptions (non-https address, fake time zone) are refused.
+- Not tested yet: a real Gemini scan (needs your key) and a real notification arriving on a phone.
+
 ### 2026-12-09: v1 foundation (branch `feature/v1-foundation`)
-- Wrote the whole first version by hand. Node.js wasn't installed on this Mac yet, so **nothing has been installed, built or run so far**. The first job for the next session is to install the packages and run the checks (see "Unfinished").
+- Wrote the whole first version by hand, before Node was installed.
 - Pages: Today (home), Check-in (3 steps, then a personal plan), Kitchen (photo scan), Ferments (6 recipes), Rituals, Reminders.
 - Gut guidance is rule-based and written by hand (`lib/guidance.ts`). It is not AI. Warning-sign symptoms tell people to see a doctor first.
 - Convex backend: photo scan through Gemini (`convex/scan.ts`) with daily limits, and push reminders sent hourly by a cron job (`convex/pushSender.ts`).
@@ -96,6 +105,8 @@ pnpm dev:convex
 pnpm dev
 ```
 
+(While Convex is still in local, account-free mode, start it with `CONVEX_AGENT_MODE=anonymous pnpm dev:convex`.)
+
 Open http://localhost:3000.
 
 Checks: `pnpm typecheck`, `pnpm lint` and `pnpm build`.
@@ -111,8 +122,8 @@ Planned: **Vercel** for the website and **Convex** production for the backend.
 
 ## Unfinished / next steps
 
-1. **Install and verify.** Install Node + pnpm, then run `pnpm add next react react-dom convex web-push` and `pnpm add -D typescript @types/node @types/react @types/react-dom @types/web-push tailwindcss @tailwindcss/postcss eslint eslint-config-next`. Then run the typecheck, lint and build, and fix anything they find. The code has never been compiled.
-2. Run `pnpm dev:convex` once to generate `convex/_generated/` (the kitchen and reminders code imports from it).
+1. **Link your Convex account.** Right now Convex runs locally without an account. Run `pnpm exec convex login`, then `pnpm dev:convex` and choose to create a project. This makes a cloud dev deployment and updates `.env.local`. Then set the env vars again there (see "Running it locally"), using new VAPID keys and your own email as `VAPID_SUBJECT`.
+2. **Add the Gemini key** (`pnpm convex env set GEMINI_API_KEY ...`) and try a real kitchen photo.
 3. Replace the placeholder photos (see Images).
 4. Test push on a real iPhone (installed to the home screen) and on Android.
 5. Ideas for later: sign-in so plans sync across devices, a "plants this week" counter, a dark mode, saving favourite recipes, and translations (isiZulu, Afrikaans).
