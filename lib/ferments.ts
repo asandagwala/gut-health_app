@@ -30,7 +30,7 @@ export const FERMENTS: Ferment[] = [
     slug: "water-kefir",
     name: "Water kefir",
     kicker: "Light, fizzy and dairy-free",
-    tone: "#e1e7cf", // water kefir: the sage theme colour
+    tone: "#efe7d3", // water kefir: a quiet hint of its colour
     makes: "1 litre",
     time: "1 to 3 days",
     level: "Easy",
@@ -58,7 +58,7 @@ export const FERMENTS: Ferment[] = [
     slug: "milk-kefir",
     name: "Milk kefir",
     kicker: "Tangy, creamy and full of live cultures",
-    tone: "#e1e7cf", // milk kefir: the sage theme colour
+    tone: "#efe2dd", // milk kefir: a quiet hint of its colour
     makes: "500 ml",
     time: "12 to 24 hours",
     level: "Easy",
@@ -87,7 +87,7 @@ export const FERMENTS: Ferment[] = [
       width: 935,
       height: 1500,
     },
-    tone: "#e1e7cf", // kombucha: the sage theme colour
+    tone: "#efdfd0", // kombucha: a quiet hint of its colour
     makes: "2 litres",
     time: "7 to 12 days",
     level: "Patient",
@@ -117,7 +117,7 @@ export const FERMENTS: Ferment[] = [
     slug: "sauerkraut",
     name: "Sauerkraut",
     kicker: "Two ingredients and a little time",
-    tone: "#e1e7cf", // sauerkraut: the sage theme colour
+    tone: "#e5e6d8", // sauerkraut: a quiet hint of its colour
     makes: "1 large jar",
     time: "1 to 4 weeks",
     level: "Gentle",
@@ -142,7 +142,7 @@ export const FERMENTS: Ferment[] = [
     slug: "ginger-bug",
     name: "Ginger beer",
     kicker: "A South African summer classic",
-    tone: "#e1e7cf", // ginger beer: the sage theme colour
+    tone: "#efe3cc", // ginger beer: a quiet hint of its colour
     makes: "1.5 litres",
     time: "1 week",
     level: "Gentle",
@@ -172,7 +172,7 @@ export const FERMENTS: Ferment[] = [
     slug: "beet-kvass",
     name: "Beet kvass",
     kicker: "Earthy, salty and a beautiful colour",
-    tone: "#e1e7cf", // beet kvass: the sage theme colour
+    tone: "#ecdcda", // beet kvass: a quiet hint of its colour
     makes: "1 litre",
     time: "3 to 7 days",
     level: "Easy",

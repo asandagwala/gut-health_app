@@ -2,9 +2,8 @@
 
 /*
   The belly. palette.
-  The theme is soft sage with terracotta accents, on a warm linen page.
-  Sage (oat / sage-soft) is for panels and cards; terracotta (clay-deep) is for
-  buttons, numbers and italic words. Apricot, honey and berry are kept for rare touches.
+  Warm neutrals for the page (linen, porcelain, oat), lifted by colours taken
+  straight from the mood-board photos: terracotta, apricot, sage, honey and berry.
   - The "-soft" colours are for big calm blocks (cards, panels).
   - The strong colours are for small touches (buttons, italic words, dots, lines).
   Text colours were checked for contrast so they stay easy to read (WCAG AA).
@@ -12,14 +11,14 @@
 @theme {
   --color-linen: #f6f1ea; /* page background */
   --color-porcelain: #fcfaf6; /* cards */
-  --color-oat: #e1e7cf; /* soft panels: the sage theme colour (same as sage-soft) */
+  --color-oat: #ede4d8; /* soft panels */
   --color-sand: #dccbb6; /* borders, quiet fills */
   --color-clay: #d98b5f; /* apricot-terracotta, decorative only, not for small text */
   --color-clay-deep: #9c4526; /* terracotta: buttons, links, italic words (6.4:1 with white, 5.7:1 on linen, 4.9:1 or more on the soft colours) */
   --color-cocoa: #3e2f25; /* main text */
   --color-cocoa-soft: #6e5b4d; /* secondary text (5.7:1 on linen) */
   --color-olive: #5f6148; /* rare highlight */
-  --color-blush: #ebefdf; /* a paler sage, for selected answers and light washes */
+  --color-blush: #f7dccd; /* peach, from the sunset photos */
 
   /* Colours from the photos */
   --color-apricot: #f2b98f; /* sunset glow */

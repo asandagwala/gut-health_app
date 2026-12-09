@@ -23,7 +23,7 @@ import { Icon } from "@/components/Icon";
 import { RITUALS } from "@/lib/rituals";
 
 // The three ways in. These cards have no photos on purpose: every photo on the site
-// is used once only. They are soft sage cards (the theme colour) with a large terracotta number,
+// is used once only. They are quiet porcelain cards with a large terracotta number,
 // so the photos around them carry the colour.
 const WAYS_IN = [
   {
@@ -112,7 +112,7 @@ export default function HomePage() {
             <li key={way.href} data-reveal style={{ "--delay": `${i * 140}ms` } as React.CSSProperties}>
               <Link
                 href={way.href}
-                className="group flex h-full min-h-[19rem] flex-col justify-between rounded-[1.6rem] p-7 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)] md:p-8 bg-sage-soft"
+                className="group flex h-full min-h-[19rem] flex-col justify-between rounded-[1.6rem] p-7 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)] md:p-8 bg-porcelain ring-1 ring-cocoa/5"
               >
                 {/* The large number drifts up slightly on hover, a small sign that the card is alive. */}
                 <span className={`display text-[4.5rem] italic leading-none opacity-70 transition duration-500 group-hover:-translate-y-1 group-hover:opacity-100 text-clay-deep`}>
@@ -158,7 +158,7 @@ export default function HomePage() {
         </Parallax>
       </section>
 
-      {/* 5. Ten plants, one plate */}
+      {/* 5. The labelled gut plate */}
       <section className="mx-auto max-w-6xl px-5 py-20 md:px-8" aria-labelledby="plate-heading">
         <div data-reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Did you know?</p>
