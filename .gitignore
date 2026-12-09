@@ -14,5 +14,8 @@ next-env.d.ts
 # Local Convex backend data (only used when running Convex without an account)
 .convex/
 
+# Dev-server launch settings for Claude's browser pane (uses paths on one machine)
+.claude/
+
 # OS clutter
 .DS_Store

@@ -20,6 +20,8 @@ export function PlanView({
 }) {
   const plan = buildPlan(profile);
   const ferments = plan.fermentSlugs.map(getFerment).filter((f) => f !== undefined);
+  // Don't tell someone to "ferment most days" if ferments aren't a safe fit for them right now.
+  const basics = plan.avoidFerments ? FOUNDATIONS.filter((item) => item.name !== "A ferment most days") : FOUNDATIONS;
 
   return (
     <div className="rise">
@@ -63,7 +65,7 @@ export function PlanView({
           Foods to welcome
         </h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {(plan.foods.length > 0 ? plan.foods : FOUNDATIONS).map((food) => (
+          {(plan.foods.length > 0 ? plan.foods : basics).map((food) => (
             <li key={food.name} className="rounded-[1.25rem] bg-porcelain p-5 ring-1 ring-cocoa/5">
               <h3 className="display text-[1.3rem]">{food.name}</h3>
               <p className="mt-1.5 text-[0.97rem] text-cocoa-soft">{food.why}</p>
@@ -107,7 +109,7 @@ export function PlanView({
         <section className="mt-14 rounded-[1.5rem] bg-oat p-6 md:p-10">
           <h2 className="display text-[1.8rem]">The quiet basics</h2>
           <ul className="mt-5 grid gap-6 md:grid-cols-3">
-            {FOUNDATIONS.map((item) => (
+            {basics.map((item) => (
               <li key={item.name}>
                 <h3 className="display text-[1.2rem]">{item.name}</h3>
                 <p className="mt-1.5 text-[0.95rem] text-cocoa-soft">{item.why}</p>
