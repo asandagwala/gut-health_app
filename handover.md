@@ -14,6 +14,7 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 - Convex is now linked to Asanda's account. Team `asanda-gwala`, project **gut-health**, dev deployment **loyal-goldfish-697** (https://loyal-goldfish-697.convex.cloud). New push keys are set there. A duplicate empty project **gut-health-3e426** was created by accident during login and can be deleted in the Convex dashboard.
 - `crons.ts` now uses `crons.cron(...)`, as Convex's own guidelines (`convex/_generated/ai/guidelines.md`) ask.
 - Vercel CLI added as a dev dependency.
+- Vercel: signed in as `asandagwala-2792` (team "Asanda Dunn", hobby plan). The repo is linked to the Vercel project **gut-health** (`.vercel/`, git-ignored). Nothing has been deployed yet.
 
 ### 2026-12-09 (later): installed, verified, running locally
 - Installed pnpm 12 with the official installer (it added `PNPM_HOME` to `~/.zshrc`) and Node 26 LTS through pnpm (`pnpm env use --global lts`).
