@@ -25,7 +25,7 @@ export default function RitualsPage() {
             height={440}
             priority
             sizes="(min-width: 1152px) 72rem, 100vw"
-            className="h-[19rem] w-full object-cover object-[50%_85%] md:h-[34rem] md:object-bottom"
+            className="kenburns h-[19rem] w-full object-cover object-[50%_85%] md:h-[34rem] md:object-bottom"
           />
           {/* Shadow only behind the text on wider screens. Cocoa-to-transparent keeps the gold warm. */}
           <div className="absolute inset-0 hidden bg-gradient-to-r from-cocoa/60 via-cocoa/15 to-transparent md:block" />

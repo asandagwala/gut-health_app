@@ -142,7 +142,7 @@ export function RitualDay() {
               aria-labelledby={`moment-${index}`}
               className="grid items-start gap-10 md:grid-cols-2 md:gap-16"
             >
-              <figure className={`md:sticky md:top-24 ${imageOnRight ? "md:order-2" : ""}`}>
+              <figure data-reveal="zoom" className={`md:sticky md:top-24 ${imageOnRight ? "md:order-2" : ""}`}>
                 <Image
                   src={moment.image.src}
                   alt={moment.image.alt}
@@ -154,21 +154,23 @@ export function RitualDay() {
               </figure>
 
               <div>
-                <div className="flex items-center gap-4">
+                <div data-reveal className="flex items-center gap-4">
                   <SunArc position={moment.sun} />
                   <span className="eyebrow">{moment.roughly}</span>
                 </div>
-                <h2 id={`moment-${index}`} className="display mt-4 text-[2.8rem] italic text-clay-deep md:text-[3.4rem]">
+                <h2 data-reveal id={`moment-${index}`} className="display mt-4 text-[2.8rem] italic text-clay-deep md:text-[3.4rem]">
                   {moment.when}
                 </h2>
                 <p className="mt-3 max-w-md text-[1.05rem] text-cocoa-soft">{moment.mood}</p>
 
                 <ul className="mt-8 space-y-4">
-                  {rituals.map((ritual) => {
+                  {rituals.map((ritual, ritualIndex) => {
                     const isChosen = chosen?.title === ritual.title;
                     return (
                       <li
                         key={ritual.title}
+                        data-reveal
+                        style={{ "--delay": `${ritualIndex * 120}ms` } as React.CSSProperties}
                         className={`rounded-[1.4rem] p-6 transition ${
                           isChosen ? "bg-oat ring-1 ring-clay/40" : "bg-porcelain ring-1 ring-cocoa/5"
                         }`}
