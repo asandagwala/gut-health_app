@@ -6,6 +6,12 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: Veo script for the hero video
+- Stock clips looked like beer or soda, so Asanda chose to generate a gut-health-specific clip.
+- `scripts/make-hero-video.mjs` (run: `pnpm video:hero [kombucha|kefir|gingerbeer] [wide|tall|both]`) calls Google's Veo API with plain fetch. It reads GEMINI_API_KEY from the terminal only (`read -s GEMINI_API_KEY && export GEMINI_API_KEY`), picks the newest Veo model the key can use (or `VEO_MODEL=...`), and saves clips to `video-drafts/` (git-ignored).
+- Veo is paid per second of video on Google AI Studio.
+- Next step: pick the best draft, compress it (macOS has `avconvert`; ffmpeg isn't installed), save as `public/video/hero.mp4`, and set `VIDEO_READY = true` in `components/HeroVideo.tsx`.
+
 ### 2026-12-10: Full-screen video hero (waiting for footage)
 - Asanda wants the home page to open on a full-screen video of a fermented drink foaming and running over the glass.
 - `components/HeroVideo.tsx` is built. To switch the video on: put `hero.mp4` (and optionally `hero.webm`) in `public/video/`, then set `VIDEO_READY = true` at the top of the file. Until then the ferment board photo fills the screen.
