@@ -6,12 +6,19 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: Ancient grains and two new photos
+- New photos from Asanda: `ferment-shelf.jpg` (jars on a wooden shelf, now the Ferments opener with rising bubbles via `components/motion/Bubbles.tsx`) and `sourdough.jpg` (home ancient grains band).
+- New home section `components/AncientGrains.tsx`, content in `lib/grains.ts`: sorghum (mabele, fermented into ting), millet, teff, buckwheat, spelt, einkorn, each marked gluten-free or "has gluten", plus why real sourdough is gentler and a note for people with coeliac disease.
+- A kombucha photo arrived as an incomplete download (only the top third). Asked Asanda to send it again.
+- Still waiting for photos: kefir (water and milk), kombucha, ginger beer, sauerkraut, beet kvass, the five Rituals moments, the Reminders lock screen and the check-in plan opener.
+- Not yet deployed.
+
 ### 2026-12-10: Check-in redesign, one photo per place, "Happy gut, happy life"
 - Asanda's rules, now followed everywhere: **each photo appears in one place only**, ferment spots must show fermented drinks (not juice or yoghurt bowls), and the beach line reads **"Happy gut, happy life."**
 - Many earlier crops came from the same original photo, so the spares were deleted. Current one-photo-per-place map:
   - Home: hero notes (blueberries, figs-yoghurt, banana-almonds), beach band (beach-twirl), labelled plate (gut-plate-linen), fact cards (dates-close, pumpkin-close, walnuts, green-juice), rituals preview (sculpted-linen)
   - Rituals hero: arms-to-sun. Kitchen hero: bowl-in-hands. Check-in panel: apple-plate.
-- Places waiting for new photos, shown as designed panels for now: Ferments opener (`FizzHero`, rising bubbles), the five Rituals moments (drawn sun paths), the three home "ways in" cards (colour blocks), the Reminders lock screen (gradient wallpaper), the check-in plan opener (soft gradient).
+- Places waiting for new photos, shown as designed panels for now: the five Rituals moments (drawn sun paths), the three home "ways in" cards (colour blocks), the Reminders lock screen (gradient wallpaper), the check-in plan opener (soft gradient).
 - Check-in redesigned: answer cards (`components/OptionCard.tsx`) with a short hint per symptom (`SYMPTOM_HINTS` in `lib/guidance.ts`), labelled progress, a step panel with a "so far" card, and a new plan page.
 - `RevealObserver` now also reveals content that appears without a page change (it uses a MutationObserver).
 - Not yet deployed.
