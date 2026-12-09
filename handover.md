@@ -6,6 +6,12 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: Deployed to production
+- Deployed the website to https://gut-health-pi.vercel.app with `pnpm exec vercel deploy --prod --yes`. This release includes everything logged below as "Not yet deployed" (ancient grains, calmer redesigns, rituals layout, photo hero).
+- Convex was not redeployed: nothing in `convex/` has changed since the live backend was created.
+- Checked live on a phone-sized screen: the home page loads with no console errors.
+- To undo: in the Vercel dashboard (project gut-health, Deployments), promote the previous production deployment.
+
 ### 2026-12-10: Back to a real photo hero
 - Asanda prefers real-life images to illustrations, so the animated kombucha jar was undone (it is in commit 08944d3 if ever wanted).
 - The home opener is `components/HeroVideo.tsx` again: a full-screen photo (`ferment-board.jpg`) with a slow zoom, waiting for a real overflow clip.
