@@ -17,12 +17,11 @@ import { Icon } from "./Icon";
 type Slide = { src: string; text: string };
 
 // Each photo is paired with a note that suits it. Photos are decorative, so alt text is empty.
+// Rule for the whole site: each photo appears in one place only.
 const SLIDES: Slide[] = [
   { src: "/images/blueberries.jpg", text: "Frozen blueberries count. They're just as good as fresh, and often cheaper." },
-  { src: "/images/bowl-in-hands.jpg", text: "Reminder: your stomach has no teeth. Chew like you mean it." },
-  { src: "/images/dates-close.jpg", text: "3pm sugar craving? Try two dates with a spoon of peanut butter. You can thank us later." },
-  { src: "/images/green-juice.jpg", text: "Your gut bacteria have asked for a vegetable. Any vegetable. They're not fussy." },
-  { src: "/images/pumpkin-close.jpg", text: "A small handful of seeds today adds another plant to your week." },
+  { src: "/images/figs-yoghurt.jpg", text: "Good morning. A glass of water before the coffee, please. Your gut will thank you all day." },
+  { src: "/images/banana-almonds.jpg", text: "Your gut bacteria have asked for a plant. Any plant. They're not fussy." },
 ];
 
 const SECONDS_PER_SLIDE = 6;

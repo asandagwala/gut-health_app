@@ -7,7 +7,6 @@
   The clock shows the visitor's real time. It's worked out in the browser only,
   so the server and the browser never disagree about what to show.
 */
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 
@@ -37,15 +36,11 @@ export function LockScreen() {
 
   return (
     <div className="relative mx-auto aspect-[9/16] w-full max-w-[22rem] overflow-hidden rounded-[2.6rem] bg-cocoa shadow-[0_40px_80px_-40px_rgba(62,47,37,0.6)] ring-[6px] ring-cocoa/90">
-      <Image
-        src="/images/dates-close.jpg"
-        alt=""
-        fill
-        sizes="22rem"
-        className="kenburns object-cover opacity-80"
-      />
-      {/* Darker at the top for the clock, and at the bottom for depth. */}
-      <div className="absolute inset-0 bg-gradient-to-b from-cocoa/70 via-cocoa/20 to-cocoa/60" />
+      {/* The wallpaper: a warm sunset gradient with a soft glow, drawn in CSS so no photo is repeated. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#5a4233] via-[#9a6c50] to-[#e2c3a8]" />
+      <div className="kenburns absolute -left-1/4 top-[55%] h-[70%] w-[150%] rounded-full bg-[#f3dcc6] opacity-60 blur-3xl" />
+      {/* A little extra shade at the top so the clock reads clearly. */}
+      <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-cocoa/40 to-transparent" />
 
       <div className="relative flex h-full flex-col px-5 pt-14">
         <p className="text-center text-[0.75rem] uppercase tracking-[0.24em] text-porcelain/80">Today</p>

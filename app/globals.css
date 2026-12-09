@@ -210,3 +210,44 @@ body {
     animation: none;
   }
 }
+
+/* Rituals: the sun rises into its place when a time-of-day panel scrolls into view. */
+.motion [data-reveal] .sun-rise {
+  transform: translateY(40px);
+  opacity: 0;
+  transition:
+    transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s,
+    opacity 1.2s ease 0.2s;
+}
+.motion [data-revealed] .sun-rise {
+  transform: none;
+  opacity: 1;
+}
+
+/* Ferments: bubbles rising and fading, like fizz in a glass. */
+@keyframes fizz {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-28rem);
+    opacity: 0;
+  }
+}
+.fizz {
+  animation-name: fizz;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fizz {
+    animation: none;
+    opacity: 0.6;
+    bottom: 30%;
+  }
+}

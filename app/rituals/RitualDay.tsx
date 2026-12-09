@@ -6,57 +6,86 @@
     their device and count the days, so there's a gentle sense of progress.
 */
 import { useEffect, useState } from "react";
-import Image from "next/image";
-import { SunArc } from "@/components/SunArc";
 import { Icon } from "@/components/Icon";
 import { RITUALS, type Ritual } from "@/lib/rituals";
 import { loadRitual, saveRitual, type ChosenRitual } from "@/lib/storage";
 
-// One block per time of day. Each photo keeps its real width and height,
-// so the layout never chops it off.
-const MOMENTS: {
+// One block per time of day.
+// Each moment gets a drawn panel: the sun's path across a sky tinted for that time of day.
+// (Every photo on the site is used once only, and the photos we have are already placed
+// elsewhere. When new photos arrive, a moment can show one again; see MomentPanel.)
+type Moment = {
   when: Ritual["when"];
   roughly: string;
   sun: number; // where the sun sits, 0 = sunrise, 1 = sunset
   mood: string;
-  image: { src: string; alt: string; width: number; height: number };
-}[] = [
+  sky: [string, string]; // top and bottom colours of the panel
+};
+
+const MOMENTS: Moment[] = [
   {
     when: "Morning",
     roughly: "Around 7am",
     sun: 0.15,
     mood: "Start slowly. The first hour sets the tone for your gut and your mood.",
-    image: { src: "/images/green-juice.jpg", alt: "A glass of green juice with ice, beside fresh spinach leaves", width: 1122, height: 600 },
+    sky: ["#f3dfcf", "#fbf3ea"], // pale peach dawn
   },
   {
     when: "Midday",
     roughly: "Around 12pm",
     sun: 0.5,
     mood: "Lunch is a meal, not a task. Give it ten unhurried minutes.",
-    image: { src: "/images/nourish-bowl.jpg", alt: "Hands holding a bright bowl of vegetables and salmon", width: 736, height: 290 },
+    sky: ["#f1e7d6", "#fcfaf6"], // bright, soft cream
   },
   {
     when: "Afternoon",
     roughly: "Around 3pm",
     sun: 0.72,
     mood: "The slump is real. Meet it with a walk and something kind to sip.",
-    image: { src: "/images/walnuts.jpg", alt: "A ceramic bowl of walnuts on a wooden table", width: 736, height: 420 },
+    sky: ["#ead8c2", "#f6ece0"], // warm sand
   },
   {
     when: "Evening",
     roughly: "Around 7pm",
     sun: 0.92,
     mood: "Close the kitchen early and let your gut rest while you do.",
-    image: { src: "/images/blueberries.jpg", alt: "A speckled bowl of blueberries on linen", width: 356, height: 677 },
+    sky: ["#c99a7c", "#efd9c8"], // dusky clay
   },
   {
     when: "All week",
     roughly: "Little and often",
     sun: 0.5,
     mood: "These are the quiet habits that add up over seven days.",
-    image: { src: "/images/gut-plate-linen.jpg", alt: "A plate shaped like a stomach, filled with fruit, kimchi, oats and seeds", width: 425, height: 580 },
+    sky: ["#e4e0d2", "#f6f1ea"], // soft sage-grey
   },
 ];
+
+// A large drawing of the sun's path for one moment. The dot rises into place when
+// the panel scrolls into view (the "sun-rise" animation in globals.css).
+function MomentPanel({ moment }: { moment: Moment }) {
+  // The arc is half a circle of radius 120, centred at (160, 170).
+  const angle = Math.PI * (1 - moment.sun);
+  const sunX = 160 + 120 * Math.cos(angle);
+  const sunY = 170 - 120 * Math.sin(angle);
+  return (
+    <div
+      className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] md:aspect-[4/3]"
+      style={{ background: `linear-gradient(to bottom, ${moment.sky[0]}, ${moment.sky[1]})` }}
+    >
+      <svg viewBox="0 0 320 240" className="absolute inset-0 h-full w-full" aria-hidden="true">
+        {/* The path of the sun, dashed. */}
+        <path d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="#8a5f44" strokeOpacity="0.45" strokeWidth="1" strokeDasharray="3 5" />
+        {/* The horizon. */}
+        <line x1="0" y1="170.5" x2="320" y2="170.5" stroke="#8a5f44" strokeOpacity="0.3" strokeWidth="1" />
+        {/* A soft glow around the sun, then the sun itself. */}
+        <g className="sun-rise">
+          <circle cx={sunX} cy={sunY} r="26" fill="#fcfaf6" opacity="0.55" />
+          <circle cx={sunX} cy={sunY} r="11" fill="#b48a6b" />
+        </g>
+      </svg>
+    </div>
+  );
+}
 
 // Today's date as "YYYY-MM-DD" in the person's own time zone.
 function today(): string {
@@ -143,21 +172,13 @@ export function RitualDay() {
               className="grid items-start gap-10 md:grid-cols-2 md:gap-16"
             >
               <figure data-reveal="zoom" className={`md:sticky md:top-24 ${imageOnRight ? "md:order-2" : ""}`}>
-                <Image
-                  src={moment.image.src}
-                  alt={moment.image.alt}
-                  width={moment.image.width}
-                  height={moment.image.height}
-                  sizes="(min-width: 768px) 34rem, 100vw"
-                  className={`h-auto rounded-[1.75rem] ${moment.image.height > moment.image.width ? "mx-auto w-4/5 md:w-3/4" : "w-full"}`}
-                />
+                <MomentPanel moment={moment} />
               </figure>
 
               <div>
-                <div data-reveal className="flex items-center gap-4">
-                  <SunArc position={moment.sun} />
-                  <span className="eyebrow">{moment.roughly}</span>
-                </div>
+                <p data-reveal className="eyebrow">
+                  {moment.roughly}
+                </p>
                 <h2 data-reveal id={`moment-${index}`} className="display mt-4 text-[2.8rem] italic text-clay-deep md:text-[3.4rem]">
                   {moment.when}
                 </h2>

@@ -4,8 +4,7 @@
 */
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { PhotoHero } from "@/components/PhotoHero";
+import { FizzHero } from "@/components/FizzHero";
 import { Icon } from "@/components/Icon";
 import { FERMENTS } from "@/lib/ferments";
 
@@ -14,20 +13,12 @@ export const metadata: Metadata = { title: "Ferments" };
 export default function FermentsPage() {
   return (
     <>
-      <PhotoHero
-        src="/images/figs-yoghurt.jpg"
-        alt="Thick yoghurt with honey and fresh figs in a clay bowl"
-        width={736}
-        height={414}
-        focus="50% 60%"
-        eyebrow="The ferment shelf"
-        title={<>Live cultures, <em className="text-clay-deep">made at home</em></>}
-      >
+      <FizzHero eyebrow="The ferment shelf" title={<>Live cultures, <em className="text-clay-deep">made at home</em></>}>
         <p>
-          Fermented foods are full of live cultures and gentle tang. Start with water kefir or milk kefir. Both are
+          Fermented drinks and foods are full of live cultures. Start with water kefir or milk kefir. Both are
           forgiving, quick and nearly impossible to get wrong.
         </p>
-      </PhotoHero>
+      </FizzHero>
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FERMENTS.map((ferment, index) => (
@@ -60,10 +51,7 @@ export default function FermentsPage() {
           ))}
         </ul>
 
-        <aside data-reveal className="mt-16 grid overflow-hidden rounded-[1.75rem] bg-porcelain ring-1 ring-cocoa/5 md:grid-cols-[1fr_1.2fr]">
-          <div className="relative min-h-[12rem]">
-            <Image src="/images/banana-almonds.jpg" alt="Banana slices with cinnamon next to a pile of almonds" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
-          </div>
+        <aside data-reveal className="mt-16 overflow-hidden rounded-[1.75rem] bg-porcelain ring-1 ring-cocoa/5">
           <div className="p-8 md:p-12">
             <h2 className="display text-[1.8rem]">Before you start</h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-cocoa-soft marker:text-clay">

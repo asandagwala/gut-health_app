@@ -21,6 +21,8 @@ import { ButtonLink, Ornament } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { RITUALS } from "@/lib/rituals";
 
+// The three ways in. These cards have no photos on purpose: every photo on the site
+// is used once only, and these read well as soft colour blocks with large numbers.
 const WAYS_IN = [
   {
     number: "01",
@@ -28,8 +30,7 @@ const WAYS_IN = [
     text: "Tell us your age and how you've been feeling. We'll suggest whole foods and small habits that suit you.",
     href: "/check-in",
     cta: "Start the check-in",
-    image: "/images/blueberries.jpg",
-    alt: "A speckled bowl of blueberries on a linen cloth",
+    tone: "#efe0d6", // blush
   },
   {
     number: "02",
@@ -37,17 +38,15 @@ const WAYS_IN = [
     text: "Take a photo of your fridge or pantry, and we'll suggest gut-friendly meals you can make today.",
     href: "/kitchen",
     cta: "Scan your kitchen",
-    image: "/images/bowl-in-hands.jpg",
-    alt: "Hands holding a bright bowl of salmon, tomatoes, broccoli and lime",
+    tone: "#ede4d8", // oat
   },
   {
     number: "03",
-    title: "Ferment at home",
-    text: "Kefir, kombucha, sauerkraut and old-fashioned ginger beer, explained simply and safely.",
+    title: "Make your own ferments",
+    text: "Water kefir, milk kefir, kombucha, ginger beer and sauerkraut, explained simply and safely.",
     href: "/ferments",
     cta: "See the recipes",
-    image: "/images/green-juice.jpg",
-    alt: "A glass of bright green juice with ice, seen from above",
+    tone: "#e6dccd", // warm sand
   },
 ];
 
@@ -103,21 +102,16 @@ export default function HomePage() {
             <li key={way.href} data-reveal style={{ "--delay": `${i * 140}ms` } as React.CSSProperties}>
               <Link
                 href={way.href}
-                className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-porcelain ring-1 ring-cocoa/5 transition hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)]"
+                style={{ backgroundColor: way.tone }}
+                className="group flex h-full min-h-[19rem] flex-col justify-between rounded-[1.6rem] p-7 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)] md:p-8"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={way.image}
-                    alt={way.alt}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover transition duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <span className="display text-[1.1rem] italic text-clay">{way.number}</span>
-                  <h3 className="display mt-2 text-[1.6rem]">{way.title}</h3>
-                  <p className="mt-3 flex-1 text-cocoa-soft">{way.text}</p>
+                {/* The large number drifts up slightly on hover, a small sign that the card is alive. */}
+                <span className="display text-[4.5rem] italic leading-none text-cocoa/25 transition duration-500 group-hover:-translate-y-1 group-hover:text-clay-deep/60">
+                  {way.number}
+                </span>
+                <div>
+                  <h3 className="display text-[1.75rem] leading-tight">{way.title}</h3>
+                  <p className="mt-3 text-cocoa-soft">{way.text}</p>
                   <span className="mt-6 inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.16em] text-clay-deep">
                     {way.cta}
                     <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -141,15 +135,15 @@ export default function HomePage() {
             className="object-cover object-[55%_100%]"
           />
           <div className="absolute inset-x-0 top-0 px-6 pt-20 text-center md:pt-24">
-            <p data-reveal className="display text-[1.65rem] text-cocoa sm:text-[2.2rem] md:text-[3.2rem]">
-              When your gut is happy,
+            <p data-reveal className="display text-[2.6rem] text-cocoa sm:text-[3.2rem] md:text-[4.4rem]">
+              Happy gut,
             </p>
             <p
               data-reveal
               style={{ "--delay": "350ms" } as React.CSSProperties}
-              className="font-[family-name:var(--font-script)] text-[2.2rem] leading-tight text-clay-deep sm:text-[3rem] md:text-[4.4rem]"
+              className="mt-1 font-[family-name:var(--font-script)] text-[3rem] leading-tight text-clay-deep sm:text-[3.8rem] md:text-[5.4rem]"
             >
-              the rest of you follows.
+              happy life.
             </p>
           </div>
         </Parallax>

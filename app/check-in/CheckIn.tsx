@@ -8,9 +8,9 @@
   Then: the plan, built by buildPlan() in lib/guidance.ts.
 
   Layout:
-  - Wider screens: a photo panel on the left that changes with each step, with a
+  - Wider screens: a panel on the left with the "gut reset" plate photo, the step number, and a
     "so far" card showing the answers given. The questions sit on the right.
-  - Phones: a short photo band on top, then the questions.
+  - Phones: a short band with the plate and step number on top, then the questions.
 
   Answers are saved in this browser only (see lib/storage.ts).
 */
@@ -39,7 +39,6 @@ const STEPS = [
       </>
     ),
     intro: "This takes about a minute. Your answers stay on this device.",
-    photo: { src: "/images/arms-to-sun.jpg", focus: "50% 85%" },
   },
   {
     short: "Feelings",
@@ -49,7 +48,6 @@ const STEPS = [
       </>
     ),
     intro: "Pick everything that sounds like you lately. It's fine to pick none.",
-    photo: { src: "/images/beach-twirl.jpg", focus: "55% 100%" },
   },
   {
     short: "Safety",
@@ -59,7 +57,6 @@ const STEPS = [
       </>
     ),
     intro: "These help us keep the suggestions safe for you.",
-    photo: { src: "/images/figs-yoghurt.jpg", focus: "50% 60%" },
   },
 ];
 
@@ -121,26 +118,22 @@ export function CheckIn() {
     <div className="mx-auto grid max-w-6xl gap-8 px-5 pt-4 md:grid-cols-[0.8fr_1.2fr] md:gap-14 md:px-8 md:pt-10">
       {/* ---------- The photo panel ---------- */}
       <aside className="self-start md:sticky md:top-24">
-        <div className="relative h-[11rem] overflow-hidden rounded-[2rem] bg-oat md:h-[34rem]">
-          {/* All three photos are stacked; only the current one is visible, so changing step cross-fades. */}
-          {STEPS.map((item, i) => (
-            <Image
-              key={item.photo.src}
-              src={item.photo.src}
-              alt=""
-              fill
-              priority={i === 0}
-              sizes="(min-width: 768px) 30rem, 100vw"
-              style={{ objectPosition: item.photo.focus }}
-              className={`object-cover transition-opacity duration-1000 ${i === step ? "kenburns opacity-100" : "opacity-0"}`}
-            />
-          ))}
-          <div className="absolute inset-0 bg-gradient-to-t from-cocoa/70 via-cocoa/10 to-transparent" />
-
-          {/* Big step number and name, in the corner of the photo. */}
-          <div className="absolute bottom-0 left-0 p-6 text-porcelain md:p-8">
-            <p className="display text-[3rem] italic leading-none md:text-[5rem]">0{step + 1}</p>
-            <p className="mt-1 text-[0.72rem] uppercase tracking-[0.22em] text-porcelain/85">{current.short}</p>
+        {/* One photo for the whole check-in: the "gut reset" plate, framed as a rounded tile.
+            (Each photo on the site is used in one place only.) */}
+        <div className="relative h-[12rem] overflow-hidden rounded-[2rem] bg-oat md:h-[34rem]">
+          <Image
+            src="/images/apple-plate.jpg"
+            alt=""
+            width={368}
+            height={520}
+            priority
+            sizes="(min-width: 768px) 22rem, 40vw"
+            className="absolute bottom-3 right-3 top-3 h-[calc(100%-1.5rem)] w-auto rounded-[1.5rem] shadow-[0_20px_40px_-28px_rgba(62,47,37,0.5)] md:bottom-auto md:left-1/2 md:right-auto md:top-8 md:h-[68%] md:-translate-x-1/2"
+          />
+          {/* Big step number and name, in the corner of the panel. `key` replays the entrance on each step. */}
+          <div key={step} className="rise absolute bottom-0 left-0 p-6 md:p-8">
+            <p className="display text-[3.4rem] italic leading-none text-clay-deep md:text-[5rem]">0{step + 1}</p>
+            <p className="mt-1 text-[0.72rem] uppercase tracking-[0.22em] text-cocoa-soft">{current.short}</p>
           </div>
 
           {/* "So far": a frosted card that fills in as you answer. Wider screens only. */}
