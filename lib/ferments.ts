@@ -9,7 +9,7 @@ export type Ferment = {
   slug: string; // used in the web address, e.g. /ferments/water-kefir
   name: string;
   kicker: string; // short description under the name
-  tone: string; // soft background colour for the recipe card
+  tone: string; // soft background colour for the recipe card, taken from the colour of the ferment itself
   makes: string;
   time: string;
   level: "Easy" | "Gentle" | "Patient";
@@ -27,7 +27,7 @@ export const FERMENTS: Ferment[] = [
     slug: "water-kefir",
     name: "Water kefir",
     kicker: "Light, fizzy and dairy-free",
-    tone: "#f1e2d6",
+    tone: "#f6e6b0", // water kefir: lemon and honey
     makes: "1 litre",
     time: "1 to 3 days",
     level: "Easy",
@@ -55,7 +55,7 @@ export const FERMENTS: Ferment[] = [
     slug: "milk-kefir",
     name: "Milk kefir",
     kicker: "Tangy, creamy and full of live cultures",
-    tone: "#f4ede2",
+    tone: "#f3d5dc", // milk kefir: blended with berries
     makes: "500 ml",
     time: "12 to 24 hours",
     level: "Easy",
@@ -78,7 +78,7 @@ export const FERMENTS: Ferment[] = [
     slug: "kombucha",
     name: "Kombucha",
     kicker: "Sweet-sour fermented tea",
-    tone: "#eedcc6",
+    tone: "#f4d2b4", // kombucha: amber tea
     makes: "2 litres",
     time: "7 to 12 days",
     level: "Patient",
@@ -108,7 +108,7 @@ export const FERMENTS: Ferment[] = [
     slug: "sauerkraut",
     name: "Sauerkraut",
     kicker: "Two ingredients and a little time",
-    tone: "#e3e2d2",
+    tone: "#dfe6c8", // sauerkraut: green cabbage
     makes: "1 large jar",
     time: "1 to 4 weeks",
     level: "Gentle",
@@ -133,7 +133,7 @@ export const FERMENTS: Ferment[] = [
     slug: "ginger-bug",
     name: "Ginger beer",
     kicker: "A South African summer classic",
-    tone: "#f2e3c9",
+    tone: "#f5d79a", // ginger beer: golden ginger
     makes: "1.5 litres",
     time: "1 week",
     level: "Gentle",
@@ -163,7 +163,7 @@ export const FERMENTS: Ferment[] = [
     slug: "beet-kvass",
     name: "Beet kvass",
     kicker: "Earthy, salty and a beautiful colour",
-    tone: "#ecd9d4",
+    tone: "#f2cbd3", // beet kvass: beet pink
     makes: "1 litre",
     time: "3 to 7 days",
     level: "Easy",

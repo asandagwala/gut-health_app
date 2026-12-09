@@ -120,7 +120,7 @@ export function CheckIn() {
       <aside className="self-start md:sticky md:top-24">
         {/* One photo for the whole check-in: the "gut reset" plate, framed as a rounded tile.
             (Each photo on the site is used in one place only.) */}
-        <div className="relative h-[12rem] overflow-hidden rounded-[2rem] bg-oat md:h-[34rem]">
+        <div className="relative h-[12rem] overflow-hidden rounded-[2rem] bg-sage-soft md:h-[34rem]">
           <Image
             src="/images/apple-plate.jpg"
             alt=""

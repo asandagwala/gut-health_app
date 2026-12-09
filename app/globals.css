@@ -2,21 +2,32 @@
 
 /*
   The belly. palette.
-  Warm, quiet neutrals taken from linen, oat milk, clay bowls and cocoa.
-  Clay is our one accent. Olive appears only in tiny touches.
-  Text colours were checked for contrast so they stay easy to read.
+  Warm neutrals for the page (linen, porcelain, oat), lifted by colours taken
+  straight from the mood-board photos: terracotta, apricot, sage, honey and berry.
+  - The "-soft" colours are for big calm blocks (cards, panels).
+  - The strong colours are for small touches (buttons, italic words, dots, lines).
+  Text colours were checked for contrast so they stay easy to read (WCAG AA).
 */
 @theme {
   --color-linen: #f6f1ea; /* page background */
   --color-porcelain: #fcfaf6; /* cards */
   --color-oat: #ede4d8; /* soft panels */
   --color-sand: #dccbb6; /* borders, quiet fills */
-  --color-clay: #b48a6b; /* decorative accent only, not for text */
-  --color-clay-deep: #8a5f44; /* buttons and links (5.5:1 with white) */
+  --color-clay: #d98b5f; /* apricot-terracotta, decorative only, not for small text */
+  --color-clay-deep: #9c4526; /* terracotta: buttons, links, italic words (6.4:1 with white, 5.7:1 on linen, 4.9:1 or more on the soft colours) */
   --color-cocoa: #3e2f25; /* main text */
   --color-cocoa-soft: #6e5b4d; /* secondary text (5.7:1 on linen) */
   --color-olive: #5f6148; /* rare highlight */
-  --color-blush: #efe0d6; /* warm tint for notes */
+  --color-blush: #f7dccd; /* peach, from the sunset photos */
+
+  /* Colours from the photos */
+  --color-apricot: #f2b98f; /* sunset glow */
+  --color-sage: #66773f; /* pumpkin seeds and herbs (porcelain text on it: 4.7:1) */
+  --color-sage-soft: #e1e7cf;
+  --color-honey: #d99a2b; /* honey jar, decorative only */
+  --color-honey-soft: #f7e6bd;
+  --color-berry: #8c2f4a; /* beet and berries */
+  --color-berry-soft: #f3d5dc;
 
   /* Font variables are filled in by next/font in app/layout.tsx */
   --font-display: var(--font-bodoni), "Bodoni 72", Didot, Georgia, serif;

@@ -36,7 +36,7 @@ export function AncientGrains() {
           <div data-reveal className="md:absolute md:inset-x-0 md:top-0 md:px-10 md:pt-14 md:text-center lg:pt-20">
             <p className="text-[0.72rem] uppercase tracking-[0.24em] text-porcelain/75">Ancient grains</p>
             <h2 id="grains-heading" className="display mt-3 text-[2.4rem] md:mt-4 md:text-[3.4rem] lg:text-[4.2rem]">
-              Old grains, <em className="text-[#e3c2a8]">happy gut</em>
+              Old grains, <em className="text-[#f0c27a]">happy gut</em>
             </h2>
           </div>
 
@@ -70,7 +70,7 @@ export function AncientGrains() {
           {/* Why sourdough, and a clear note for people with coeliac disease. */}
           <div data-reveal className="mt-10 grid gap-6 border-t border-porcelain/15 pt-8 md:grid-cols-2">
             <div>
-              <h3 className="display text-[1.5rem] italic text-[#e3c2a8]">Why real sourdough?</h3>
+              <h3 className="display text-[1.5rem] italic text-[#f0c27a]">Why real sourdough?</h3>
               <p className="mt-2 text-porcelain/80">
                 The dough rises slowly with wild yeasts and friendly bacteria. That long ferment breaks down some of the
                 carbohydrates that can cause bloating, so many people find it gentler. Look for bread made with just
@@ -78,7 +78,7 @@ export function AncientGrains() {
               </p>
             </div>
             <div>
-              <h3 className="display text-[1.5rem] italic text-[#e3c2a8]">A note on gluten</h3>
+              <h3 className="display text-[1.5rem] italic text-[#f0c27a]">A note on gluten</h3>
               <p className="mt-2 text-porcelain/80">
                 Spelt and einkorn are old forms of wheat, so they contain gluten. Sourdough made from them does too. If
                 you have coeliac disease, choose the gluten-free grains and check the label for a gluten-free mark.

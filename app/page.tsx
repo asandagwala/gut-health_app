@@ -24,7 +24,8 @@ import { Icon } from "@/components/Icon";
 import { RITUALS } from "@/lib/rituals";
 
 // The three ways in. These cards have no photos on purpose: every photo on the site
-// is used once only, and these read well as soft colour blocks with large numbers.
+// is used once only. Instead each card has its own colour from the photo palette
+// (peach, sage and honey), with a large number in a deeper shade of the same colour.
 const WAYS_IN = [
   {
     number: "01",
@@ -32,7 +33,8 @@ const WAYS_IN = [
     text: "Tell us your age and how you've been feeling. We'll suggest whole foods and small habits that suit you.",
     href: "/check-in",
     cta: "Start the check-in",
-    tone: "#efe0d6", // blush
+    tone: "bg-blush", // peach
+    accent: "text-clay-deep",
   },
   {
     number: "02",
@@ -40,7 +42,8 @@ const WAYS_IN = [
     text: "Take a photo of your fridge or pantry, and we'll suggest gut-friendly meals you can make today.",
     href: "/kitchen",
     cta: "Scan your kitchen",
-    tone: "#ede4d8", // oat
+    tone: "bg-sage-soft",
+    accent: "text-sage",
   },
   {
     number: "03",
@@ -48,7 +51,8 @@ const WAYS_IN = [
     text: "Water kefir, milk kefir, kombucha, ginger beer and sauerkraut, explained simply and safely.",
     href: "/ferments",
     cta: "See the recipes",
-    tone: "#e6dccd", // warm sand
+    tone: "bg-honey-soft",
+    accent: "text-[#9a6a12]", // a deep honey, dark enough to read
   },
 ];
 
@@ -104,11 +108,10 @@ export default function HomePage() {
             <li key={way.href} data-reveal style={{ "--delay": `${i * 140}ms` } as React.CSSProperties}>
               <Link
                 href={way.href}
-                style={{ backgroundColor: way.tone }}
-                className="group flex h-full min-h-[19rem] flex-col justify-between rounded-[1.6rem] p-7 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)] md:p-8"
+                className={`group flex h-full min-h-[19rem] ${way.tone} flex-col justify-between rounded-[1.6rem] p-7 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)] md:p-8`}
               >
                 {/* The large number drifts up slightly on hover, a small sign that the card is alive. */}
-                <span className="display text-[4.5rem] italic leading-none text-cocoa/25 transition duration-500 group-hover:-translate-y-1 group-hover:text-clay-deep/60">
+                <span className={`display text-[4.5rem] italic leading-none opacity-70 transition duration-500 group-hover:-translate-y-1 group-hover:opacity-100 ${way.accent}`}>
                   {way.number}
                 </span>
                 <div>

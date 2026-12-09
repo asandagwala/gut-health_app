@@ -28,35 +28,35 @@ const MOMENTS: Moment[] = [
     roughly: "Around 7am",
     sun: 0.15,
     mood: "Start slowly. The first hour sets the tone for your gut and your mood.",
-    sky: ["#f3dfcf", "#fbf3ea"], // pale peach dawn
+    sky: ["#f6bf9c", "#fbe6d8"], // peach sunrise
   },
   {
     when: "Midday",
     roughly: "Around 12pm",
     sun: 0.5,
     mood: "Lunch is a meal, not a task. Give it ten unhurried minutes.",
-    sky: ["#f1e7d6", "#fcfaf6"], // bright, soft cream
+    sky: ["#f4dc95", "#fcf3dc"], // warm midday sun
   },
   {
     when: "Afternoon",
     roughly: "Around 3pm",
     sun: 0.72,
     mood: "The slump is real. Meet it with a walk and something kind to sip.",
-    sky: ["#ead8c2", "#f6ece0"], // warm sand
+    sky: ["#eeb67c", "#f9e3cb"], // golden afternoon
   },
   {
     when: "Evening",
     roughly: "Around 7pm",
     sun: 0.92,
     mood: "Close the kitchen early and let your gut rest while you do.",
-    sky: ["#c99a7c", "#efd9c8"], // dusky clay
+    sky: ["#a8506b", "#f0b9a6"], // berry dusk
   },
   {
     when: "All week",
     roughly: "Little and often",
     sun: 0.5,
     mood: "These are the quiet habits that add up over seven days.",
-    sky: ["#e4e0d2", "#f6f1ea"], // soft sage-grey
+    sky: ["#bcca98", "#eef2e2"], // fresh sage
   },
 ];
 
@@ -74,13 +74,13 @@ function MomentPanel({ moment }: { moment: Moment }) {
     >
       <svg viewBox="0 0 320 240" className="absolute inset-0 h-full w-full" aria-hidden="true">
         {/* The path of the sun, dashed. */}
-        <path d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="#8a5f44" strokeOpacity="0.45" strokeWidth="1" strokeDasharray="3 5" />
+        <path d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="#3e2f25" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="3 5" />
         {/* The horizon. */}
-        <line x1="0" y1="170.5" x2="320" y2="170.5" stroke="#8a5f44" strokeOpacity="0.3" strokeWidth="1" />
+        <line x1="0" y1="170.5" x2="320" y2="170.5" stroke="#3e2f25" strokeOpacity="0.25" strokeWidth="1" />
         {/* A soft glow around the sun, then the sun itself. */}
         <g className="sun-rise">
-          <circle cx={sunX} cy={sunY} r="26" fill="#fcfaf6" opacity="0.55" />
-          <circle cx={sunX} cy={sunY} r="11" fill="#b48a6b" />
+          <circle cx={sunX} cy={sunY} r="28" fill="#fff4e6" opacity="0.6" />
+          <circle cx={sunX} cy={sunY} r="12" fill="#d0673a" />
         </g>
       </svg>
     </div>

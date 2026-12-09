@@ -68,11 +68,11 @@ export function GutPlate() {
                 pathLength={1}
                 points={`${elbowX},${label.labelY} ${label.side === "left" ? elbowX + 12 : elbowX - 12},${label.labelY} ${dotX},${dotY}`}
                 fill="none"
-                stroke="#8a5f44"
+                stroke="#9c4526"
                 strokeWidth="1.2"
                 style={delay}
               />
-              <circle className="plate-dot" cx={dotX} cy={dotY} r="4.5" fill="#fcfaf6" stroke="#8a5f44" strokeWidth="1.5" style={delay} />
+              <circle className="plate-dot" cx={dotX} cy={dotY} r="4.5" fill="#fcfaf6" stroke="#9c4526" strokeWidth="1.5" style={delay} />
               <text
                 className="plate-label"
                 x={textX}

@@ -46,9 +46,9 @@ export function PlanView({
     <div className="pb-6">
       {/* ---------- Opener ---------- */}
       <section className="mx-auto max-w-6xl px-3 pt-4 md:px-8 md:pt-8">
-        <div className="rise relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-blush via-[#f4e9de] to-porcelain px-6 pb-12 pt-16 md:px-14 md:pb-16 md:pt-24">
+        <div className="rise relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-blush via-honey-soft to-sage-soft px-6 pb-12 pt-16 md:px-14 md:pb-16 md:pt-24">
           {/* A soft, slowly breathing glow in the corner, for a little life. */}
-          <div aria-hidden="true" className="breathe absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#e9cdb8] blur-3xl" />
+          <div aria-hidden="true" className="breathe absolute -right-24 -top-24 h-80 w-80 rounded-full bg-apricot blur-3xl" />
 
           <div className="relative max-w-3xl">
             <p className="eyebrow">Your gentle plan</p>
@@ -93,7 +93,7 @@ export function PlanView({
         )}
 
         {plan.cautions.length > 0 && (
-          <section data-reveal className="mt-6 rounded-[1.5rem] bg-oat p-6 md:p-8">
+          <section data-reveal className="mt-6 rounded-[1.5rem] bg-honey-soft p-6 md:p-8">
             <h2 className="eyebrow">Good to know</h2>
             <ul className="mt-3 space-y-3">
               {plan.cautions.map((caution) => (
@@ -132,7 +132,7 @@ export function PlanView({
                 style={stagger(i)}
                 className="rounded-[1.4rem] bg-porcelain p-6 ring-1 ring-cocoa/5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.4)]"
               >
-                <span className="display text-[1.6rem] italic text-clay">{String(i + 1).padStart(2, "0")}</span>
+                <span className="display text-[1.6rem] italic text-clay-deep">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="display mt-2 text-[1.45rem] leading-tight">{food.name}</h3>
                 <p className="mt-2 text-[0.97rem] text-cocoa-soft">{food.why}</p>
               </li>
@@ -144,7 +144,7 @@ export function PlanView({
         {(plan.habits.length > 0 || plan.easeOff.length > 0) && (
           <div className="mt-20 grid gap-6 md:grid-cols-[1.3fr_1fr]">
             {plan.habits.length > 0 && (
-              <section data-reveal className="rounded-[1.75rem] bg-oat p-7 md:p-10" aria-labelledby="habits-title">
+              <section data-reveal className="rounded-[1.75rem] bg-sage-soft p-7 md:p-10" aria-labelledby="habits-title">
                 <p className="eyebrow">Every day</p>
                 <h2 id="habits-title" className="display mt-3 text-[2rem]">
                   Habits to try

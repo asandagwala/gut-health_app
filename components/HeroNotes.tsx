@@ -52,6 +52,9 @@ export function HeroNotes() {
     <div className="mx-auto w-full max-w-[22rem] md:max-w-[26rem]">
       {/* The photo and the note share this box, so the note always sits on the photo. */}
       <div className="relative">
+        {/* Two soft glows of colour behind the arch, slowly breathing, so the hero feels warm and alive. */}
+        <div aria-hidden="true" className="breathe absolute -left-10 top-10 h-56 w-56 rounded-full bg-apricot/70 blur-3xl" />
+        <div aria-hidden="true" className="breathe absolute -right-8 bottom-16 h-48 w-48 rounded-full bg-sage-soft blur-2xl [animation-delay:-4s]" />
         {/* The arch is the one decorative shape on this page. */}
         <div className="relative aspect-[4/5] overflow-hidden rounded-[999px_999px_1.75rem_1.75rem] bg-oat">
           {SLIDES.map((item, i) => (
