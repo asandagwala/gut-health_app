@@ -6,6 +6,17 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: Calmer design after feedback
+- Asanda disliked the pastel colour blocks, the labelled plate diagram, text over photos, the sun drawings on Rituals and the hero slideshow. Lesson: colour should come from the photos; keep layouts calm and editorial; never put body text over a busy photo.
+- Home hero: one photo (`ferment-board.jpg`, moved here from the Sauerkraut recipe) in an arch. `HeroNotes.tsx` and the photos `blueberries`, `figs-yoghurt`, `banana-almonds` were deleted (low resolution, looked blurry).
+- Gut plate: `components/GutPlate.tsx` now shows `plate-warm.jpg` (the whole mood-board plate with its text labels painted out, background warmed to #f7f5f1 to match its card) next to a numbered list of the ten plants. Old `gut-plate-linen.jpg` and the line-drawing CSS were removed.
+- Fact cards: photo on top, text below on porcelain.
+- Ferments list: menu-style rows. Recipe header colours are now quiet hints.
+- Rituals: no pictures; each time of day is a chapter with a sticky heading. Sun-panel CSS removed.
+- Home "ways in" cards: porcelain with terracotta numbers. The sage ribbon stays as the one colour band.
+- Most mood-board photos are only ~736px wide. Ask for larger originals before using any of them big.
+- Not yet deployed.
+
 ### 2026-12-10: More colour, and kombucha and ferment board photos
 - Palette in `app/globals.css` now adds apricot, sage, honey and berry (plus soft versions), taken from the photos. Every text pairing was checked for WCAG AA contrast.
 - Used on: home "ways in" cards (peach, sage, honey), the moving ribbon (sage band), hero glows, ferment cards (each the colour of its drink), ritual skies and a terracotta sun, check-in panels, plan opener, lock screen sunset, gut plate lines.
