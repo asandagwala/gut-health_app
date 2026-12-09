@@ -125,16 +125,40 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* 3. Did you know */}
+      {/* 3. A feeling, not a feature: the beach photo with words in the open sky.
+             The text sits where the sky is empty, so it never covers the dancer. */}
+      <section className="mx-auto max-w-6xl px-3 py-10 md:px-8">
+        <div className="relative overflow-hidden rounded-[2rem]">
+          <Image
+            src="/images/beach-twirl.jpg"
+            alt="A woman twirling on the beach at sunset, arms open"
+            width={1122}
+            height={505}
+            sizes="(min-width: 1152px) 72rem, 100vw"
+            className="h-[26rem] w-full object-cover object-[55%_100%] md:h-auto"
+          />
+          <div className="absolute inset-x-0 top-0 px-6 pt-10 text-center md:pt-14">
+            <p className="display text-[1.65rem] text-cocoa sm:text-[2.2rem] md:text-[3.2rem]">When your gut is happy,</p>
+            <p className="font-[family-name:var(--font-script)] text-[2.2rem] leading-tight text-clay-deep sm:text-[3rem] md:text-[4.4rem]">
+              the rest of you follows.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Did you know.
+             "mix-blend-multiply" makes the photo's white studio background take on the card's
+             colour, so the plate looks like it is resting right on the card. */}
       <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-        <div className="grid overflow-hidden rounded-[1.75rem] bg-oat md:grid-cols-2">
-          <div className="relative min-h-[16rem]">
+        <div className="grid items-center overflow-hidden rounded-[1.75rem] bg-porcelain ring-1 ring-cocoa/5 md:grid-cols-2">
+          <div className="flex justify-center p-8 md:p-12">
             <Image
-              src="/images/walnuts.jpg"
-              alt="A ceramic bowl of walnuts on a wooden table"
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
+              src="/images/gut-plate.jpg"
+              alt="A plate shaped like a stomach, filled with banana, ginger, berries, kimchi, papaya, pomegranate, oats and chia"
+              width={425}
+              height={580}
+              sizes="(min-width: 768px) 24rem, 80vw"
+              className="h-auto w-4/5 max-w-[22rem] mix-blend-multiply"
             />
           </div>
           <div className="flex flex-col justify-center p-8 md:p-14">
@@ -144,14 +168,14 @@ export default function HomePage() {
             </p>
             <p className="mt-5 text-cocoa-soft">
               People who eat thirty or more different plant foods a week tend to have more varied gut bacteria than
-              people who eat ten or fewer. Nuts, seeds, herbs and spices all count, so a handful of walnuts is a quiet
-              win.
+              people who eat ten or fewer. Nuts, seeds, herbs and spices all count. The plate in this picture already has
+              at least ten.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 4. Rituals preview */}
+      {/* 5. Rituals preview */}
       <section className="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="rituals-title">
         <Ornament />
         <h2 id="rituals-title" className="display mt-10 text-center text-[2.2rem] md:text-[2.8rem]">

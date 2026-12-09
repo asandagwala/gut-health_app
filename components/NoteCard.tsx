@@ -31,7 +31,7 @@ export function NoteCard({ className = "" }: { className?: string }) {
     <figure className={`glass overflow-hidden rounded-[1.4rem] ${className}`}>
       <div className="flex items-center justify-between px-5 pt-4">
         <p className="display text-[1.05rem] text-cocoa">
-          A note for <span className="font-[family-name:var(--font-script)] text-[1.5rem] text-clay-deep">today</span>
+          A note for <em className="text-clay-deep">today</em>
         </p>
         <Icon name="bell" className="h-[1.1rem] w-[1.1rem] text-cocoa-soft" />
       </div>
