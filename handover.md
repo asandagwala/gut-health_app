@@ -6,6 +6,12 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: Mood-board images and motion
+- Asanda's feedback: the assets were ignored, there was no movement, and the site felt bland.
+- Went back through all 20 mood-board images and rebuilt their ideas in our own fonts and words (see Design system). New clean crops: `bowl-in-hands`, `dates-close`, `pumpkin-close`, `gut-plate-linen`.
+- Added a motion system (see Motion). Home page rebuilt; Kitchen and Ferments open on photo heroes (`components/PhotoHero.tsx`); Reminders shows a lock screen (`components/LockScreen.tsx`). `NoteCard` was removed.
+- Not yet deployed. Live site still shows the previous version.
+
 ### 2026-12-10: First live deploy
 - Created the live Convex backend (`hallowed-bat-998`) with its own push keys, set Vercel production env vars, and deployed to https://gut-health-pi.vercel.app. Checked: pages load publicly, security headers are present, no console errors.
 - Undo: in Vercel, promote an earlier deployment or remove the project; in Convex, the prod deployment can be paused in the dashboard.
@@ -81,14 +87,25 @@ The home page also shows a "note for today" card, picked on the device, which wo
 
 ## Design system
 
-- Fonts (via `next/font`, self-hosted): **Bodoni Moda** for headings, **Jost** for body text, and **Pinyon Script** used once (the word "today" on the note card).
+- Fonts (via `next/font`, self-hosted): **Bodoni Moda** for headings, **Jost** for body text, and **Pinyon Script** used once (the home page beach band).
 - Colours live in `app/globals.css` under `@theme`. Linen background, porcelain cards, cocoa text, clay accent. Text colours meet WCAG AA contrast.
 - One decorative shape: the arch on the home page, which is echoed in the app icon.
+- Mood-board patterns we rebuilt in our own fonts and words: frosted reminder notes on food photos (home hero), the phone lock screen with "08:00" (Reminders), the labelled gut plate (home), and short facts over food close-ups (home "Little things worth knowing").
 - Mobile has a floating glass tab bar at the bottom. Desktop has the links in the header. The bell icon (top right) opens Reminders.
+
+## Motion
+
+All motion lives in `components/motion/` and the "Motion" block at the end of `app/globals.css`.
+- **Scroll reveals:** add `data-reveal` to any element and it eases in when scrolled into view. `data-reveal="fade"` or `"zoom"` change the style, and `style={{ "--delay": "200ms" }}` staggers it. `RevealObserver` (mounted in `app/layout.tsx`) does the watching. Elements are only hidden once that script runs, so nothing disappears if JavaScript fails.
+- **Parallax:** wrap a photo in `<Parallax>` and it drifts slightly slower than the page.
+- **Marquee:** the drifting ribbon of words under the home hero.
+- **Ken Burns:** the `kenburns` class gives a photo a slow zoom-out.
+- **Hero notes:** `components/HeroNotes.tsx` cycles photos and reminder notes every 6 seconds, with a pause button.
+- Everything switches off for people who set "reduce motion" on their device.
 
 ## Images
 
-`public/images/` holds crops of the mood-board photos, with all overlaid text and creator handles cut out. **These photos belong to other people.** They are fine as placeholders while we build, but **replace them with your own or properly licensed photos (for example from Unsplash or Pexels) before the app goes public.** Each image is used in one place, so search the code for the file name to swap it.
+`public/images/` holds crops of the mood-board photos, with all overlaid text and creator handles cut out. Asanda confirmed on 2026-12-10 that these mood-board images are free to use. To swap one, search the code for its file name. `gut-plate-linen.jpg` has the page colour baked into its white background (made with a small CoreGraphics script that multiplies the photo onto #f6f1ea).
 
 ## Running it locally
 
