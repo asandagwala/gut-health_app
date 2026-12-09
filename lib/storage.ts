@@ -41,6 +41,30 @@ export function clearProfile(): void {
   }
 }
 
+// ---------- The ritual someone chose to try this week ----------
+
+const RITUAL_KEY = "belly.ritual.v1";
+
+export type ChosenRitual = { title: string; startedOn: string }; // startedOn is "YYYY-MM-DD"
+
+export function loadRitual(): ChosenRitual | null {
+  try {
+    const raw = window.localStorage.getItem(RITUAL_KEY);
+    return raw ? (JSON.parse(raw) as ChosenRitual) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveRitual(ritual: ChosenRitual | null): void {
+  try {
+    if (ritual) window.localStorage.setItem(RITUAL_KEY, JSON.stringify(ritual));
+    else window.localStorage.removeItem(RITUAL_KEY);
+  } catch {
+    // Storage unavailable: the choice just won't be remembered.
+  }
+}
+
 // A random ID for this browser. It isn't linked to a name or email.
 // The server uses it only to stop one device from using up the photo-scan limit.
 export function getDeviceId(): string {

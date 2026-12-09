@@ -1,51 +1,58 @@
 /*
-  Daily rituals, grouped by time of day, so the page reads like a gentle day.
+  Daily rituals, laid out as a gentle walk through the day.
+  The hero photo sets the mood. Each time of day then gets its own photo
+  (shown whole, never cropped by the layout) and its rituals.
+
+  Hero layout:
+  - Phones: photo on top, title underneath, so the title never covers the dancer.
+  - Wider screens: the title rests on the photo, over a soft shadow.
 */
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PageIntro } from "@/components/ui";
-import { RITUALS, type Ritual } from "@/lib/rituals";
+import { RitualDay } from "./RitualDay";
 
 export const metadata: Metadata = { title: "Rituals" };
 
-const ORDER: Ritual["when"][] = ["Morning", "Midday", "Afternoon", "Evening", "All week"];
-
 export default function RitualsPage() {
   return (
-    <div className="mx-auto max-w-5xl px-5 pt-10 md:px-8 md:pt-16">
-      <PageIntro eyebrow="Daily rituals" title={<>A kinder day, <em className="text-clay-deep">for your gut</em></>}>
-        <p>None of these cost anything. Pick one that feels easy and do it for a week before adding another.</p>
-      </PageIntro>
+    <>
+      <section className="mx-auto max-w-6xl px-3 pt-4 md:px-8 md:pt-8">
+        <div className="relative overflow-hidden rounded-[2rem]">
+          <Image
+            src="/images/arms-to-sun.jpg"
+            alt="A woman raising her arms to the sun on a beach at golden hour"
+            width={736}
+            height={440}
+            priority
+            sizes="(min-width: 1152px) 72rem, 100vw"
+            className="h-[19rem] w-full object-cover object-[50%_85%] md:h-[34rem] md:object-bottom"
+          />
+          {/* Shadow only behind the text on wider screens. Cocoa-to-transparent keeps the gold warm. */}
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-cocoa/60 via-cocoa/15 to-transparent md:block" />
+          <div className="rise hidden md:absolute md:inset-y-0 md:left-0 md:flex md:max-w-xl md:flex-col md:justify-end md:px-14 md:pb-24 md:pt-14">
+            <p className="eyebrow !text-porcelain/85">Daily rituals</p>
+            <h1 className="display mt-4 text-[4.4rem] text-porcelain">
+              A kinder day, <em>for your gut</em>
+            </h1>
+            <p className="mt-4 text-[1.05rem] text-porcelain/90">
+              None of these cost a cent. Pick one that feels easy, do it for a week, and only then add another.
+            </p>
+          </div>
+        </div>
 
-      <div className="relative mt-12 h-48 overflow-hidden rounded-[1.75rem] md:h-64">
-        <Image src="/images/figs-yoghurt.jpg" alt="Fresh figs drizzled with honey in a clay bowl" fill sizes="(min-width: 1024px) 64rem, 100vw" className="object-cover" />
-      </div>
+        {/* The same words for phones, sitting under the photo */}
+        <div className="rise px-2 pt-8 md:hidden">
+          <p className="eyebrow">Daily rituals</p>
+          <h1 className="display mt-3 text-[2.7rem]">
+            A kinder day, <em className="text-clay-deep">for your gut</em>
+          </h1>
+          <p className="mt-3 text-cocoa-soft">
+            None of these cost a cent. Pick one that feels easy, do it for a week, and only then add another.
+          </p>
+        </div>
+      </section>
 
-      <div className="mt-14 space-y-14">
-        {ORDER.map((when) => {
-          const items = RITUALS.filter((ritual) => ritual.when === when);
-          if (items.length === 0) return null;
-          return (
-            <section key={when} aria-labelledby={`when-${when}`} className="grid gap-6 md:grid-cols-[12rem_1fr]">
-              <h2 id={`when-${when}`} className="display text-[1.8rem] italic text-clay-deep">
-                {when}
-              </h2>
-              <ul className="space-y-8">
-                {items.map((ritual) => (
-                  <li key={ritual.title} className="border-b border-cocoa/10 pb-8 last:border-0">
-                    <h3 className="display text-[1.55rem]">{ritual.title}</h3>
-                    <p className="mt-2">{ritual.why}</p>
-                    <p className="mt-2 text-cocoa-soft">
-                      <span className="eyebrow mr-2">Try</span>
-                      {ritual.how}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
-    </div>
+      <RitualDay />
+    </>
   );
 }
