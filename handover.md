@@ -10,7 +10,7 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 - Asanda's feedback: the assets were ignored, there was no movement, and the site felt bland.
 - Went back through all 20 mood-board images and rebuilt their ideas in our own fonts and words (see Design system). New clean crops: `bowl-in-hands`, `dates-close`, `pumpkin-close`, `gut-plate-linen`.
 - Added a motion system (see Motion). Home page rebuilt; Kitchen and Ferments open on photo heroes (`components/PhotoHero.tsx`); Reminders shows a lock screen (`components/LockScreen.tsx`). `NoteCard` was removed.
-- Not yet deployed. Live site still shows the previous version.
+- Deployed to https://gut-health-pi.vercel.app the same day (Convex and Vercel). Checked live: new hero and sections load, no console errors.
 
 ### 2026-12-10: First live deploy
 - Created the live Convex backend (`hallowed-bat-998`) with its own push keys, set Vercel production env vars, and deployed to https://gut-health-pi.vercel.app. Checked: pages load publicly, security headers are present, no console errors.
