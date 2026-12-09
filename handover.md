@@ -1,0 +1,126 @@
+# Handover: belly.
+
+Read this first. It should let anyone (another agent, or Asanda on another device) pick up the project without any chat history.
+
+---
+
+## Work log (newest first)
+
+### 2026-12-09: v1 foundation (branch `feature/v1-foundation`)
+- Wrote the whole first version by hand. Node.js wasn't installed on this Mac yet, so **nothing has been installed, built or run so far**. The first job for the next session is to install the packages and run the checks (see "Unfinished").
+- Pages: Today (home), Check-in (3 steps, then a personal plan), Kitchen (photo scan), Ferments (6 recipes), Rituals, Reminders.
+- Gut guidance is rule-based and written by hand (`lib/guidance.ts`). It is not AI. Warning-sign symptoms tell people to see a doctor first.
+- Convex backend: photo scan through Gemini (`convex/scan.ts`) with daily limits, and push reminders sent hourly by a cron job (`convex/pushSender.ts`).
+- Installable app: manifest, icons drawn in code, and a service worker for notifications.
+- Images: cropped text-free areas from the mood-board photos into `public/images/` (see "Images" below).
+
+---
+
+## How the app works (plain language)
+
+**What it is.** A website that behaves like an app. On a phone, people can "Add to Home Screen" and it opens full-screen with its own icon. This is called a PWA (Progressive Web App). We chose this over a native app because:
+- it is one codebase (Next.js), using skills we already have
+- the camera and push notifications work in the browser, including on iPhone (iOS 16.4 or later) once the app is on the home screen
+- there is no app store review or fees
+
+If we later want an App Store listing, we can wrap this, or rebuild the screens in Expo (React Native) and keep the same Convex backend.
+
+**The pieces.**
+
+| Part | What it does | Where |
+| --- | --- | --- |
+| Next.js website | All the pages and design | `app/`, `components/` |
+| Content | Symptoms → foods and habits, ferment recipes, rituals, reminder messages | `lib/guidance.ts`, `lib/ferments.ts`, `lib/rituals.ts`, `lib/reminderMessages.ts` |
+| Convex | Our backend: database, server functions and scheduled jobs | `convex/` |
+| Gemini | Looks at kitchen photos and suggests meals | called only from `convex/scan.ts` |
+| Service worker | Shows notifications on the phone, even when the app is closed | `public/sw.js` |
+
+**Check-in flow.** The person picks an age group, sex, symptoms, anything we should know (like pregnancy), and any warning signs. `buildPlan()` in `lib/guidance.ts` merges the advice for each symptom and adds age and sex notes and safety notes. If any warning sign is ticked, a "please see a doctor first" box shows at the top. If they're pregnant or have a weakened immune system, homemade ferments aren't suggested.
+
+**Privacy.** The check-in answers are saved only in the person's own browser (localStorage). They never go to our server, so there is no health database that could leak. The only health-related thing sent to the server is the symptom IDs during a kitchen scan, to tailor the ideas. They are not stored.
+
+**Kitchen scan.** The browser shrinks the photo to 1024 px (which also removes hidden location data), then sends it to `convex/scan.ts`. That function checks the file, applies the limits (10 scans per device per day, 500 per day in total), asks Gemini for JSON in a fixed shape, then cleans the answer and returns it. Photos are never stored.
+
+**Reminders.**
+1. On the Reminders page, the person picks times (morning 8:00, midday 12:00, afternoon 15:00, evening 19:00) and a style (kind, funny or both).
+2. The browser asks for notification permission and creates a push subscription.
+3. `convex/push.ts` saves it with their time zone.
+4. Every hour, `convex/crons.ts` runs `convex/pushSender.ts`. This checks each subscriber's local time and sends a message if a slot is due.
+
+The home page also shows a "note for today" card, picked on the device, which works without the backend.
+
+**Security choices.**
+- Secrets (Gemini key, VAPID private key) live only in Convex environment variables, never in the browser or in git.
+- Strict security headers, including a Content Security Policy, are set in `next.config.ts`.
+- Every public Convex function checks its inputs. Changing or deleting a push subscription needs its secret `auth` key.
+- AI output is forced into a fixed JSON shape and trimmed. React escapes all text, so AI output can't inject HTML.
+- Known limit: the device ID used for scan limits is stored in the browser, so a determined person could reset it. The 500-per-day total cap protects the bill. Add real sign-in later if this becomes a problem.
+
+## Design system
+
+- Fonts (via `next/font`, self-hosted): **Bodoni Moda** for headings, **Jost** for body text, and **Pinyon Script** used once (the word "today" on the note card).
+- Colours live in `app/globals.css` under `@theme`. Linen background, porcelain cards, cocoa text, clay accent. Text colours meet WCAG AA contrast.
+- One decorative shape: the arch on the home page, which is echoed in the app icon.
+- Mobile has a floating glass tab bar at the bottom. Desktop has the links in the header. The bell icon (top right) opens Reminders.
+
+## Images
+
+`public/images/` holds crops of the mood-board photos, with all overlaid text and creator handles cut out. **These photos belong to other people.** They are fine as placeholders while we build, but **replace them with your own or properly licensed photos (for example from Unsplash or Pexels) before the app goes public.** Each image is used in one place, so search the code for the file name to swap it.
+
+## Running it locally
+
+One-time setup (on a new machine):
+
+```bash
+pnpm install
+cp .env.example .env.local
+pnpm dev:convex          # first time: log in or create a project. It writes NEXT_PUBLIC_CONVEX_URL to .env.local
+```
+
+Set the secrets in Convex (they never go in git):
+
+```bash
+pnpm convex env set GEMINI_API_KEY <your Google AI Studio key>
+pnpm dlx web-push generate-vapid-keys      # prints a public and private key
+pnpm convex env set VAPID_PUBLIC_KEY <public key>
+pnpm convex env set VAPID_PRIVATE_KEY <private key>
+pnpm convex env set VAPID_SUBJECT mailto:<your email>
+```
+
+Then put the **public** VAPID key in `.env.local` as `NEXT_PUBLIC_VAPID_PUBLIC_KEY`.
+
+Every day: run these in two terminals.
+
+```bash
+pnpm dev:convex
+pnpm dev
+```
+
+Open http://localhost:3000.
+
+Checks: `pnpm typecheck`, `pnpm lint` and `pnpm build`.
+
+Without Convex set up, the check-in, ferments, rituals and home pages still work. Kitchen and Reminders show a friendly "almost ready" note.
+
+## Deploying (not done yet)
+
+Planned: **Vercel** for the website and **Convex** production for the backend.
+1. `pnpm convex deploy` creates the production backend. Set the same env vars there with `pnpm convex env set --prod ...`.
+2. In Vercel, import the repo and set `NEXT_PUBLIC_CONVEX_URL` (the production URL) and `NEXT_PUBLIC_VAPID_PUBLIC_KEY`. Alternatively, set the build command to `pnpm convex deploy --cmd 'pnpm build'` with a `CONVEX_DEPLOY_KEY`.
+3. Push notifications need HTTPS, which Vercel provides.
+
+## Unfinished / next steps
+
+1. **Install and verify.** Install Node + pnpm, then run `pnpm add next react react-dom convex web-push` and `pnpm add -D typescript @types/node @types/react @types/react-dom @types/web-push tailwindcss @tailwindcss/postcss eslint eslint-config-next`. Then run the typecheck, lint and build, and fix anything they find. The code has never been compiled.
+2. Run `pnpm dev:convex` once to generate `convex/_generated/` (the kitchen and reminders code imports from it).
+3. Replace the placeholder photos (see Images).
+4. Test push on a real iPhone (installed to the home screen) and on Android.
+5. Ideas for later: sign-in so plans sync across devices, a "plants this week" counter, a dark mode, saving favourite recipes, and translations (isiZulu, Afrikaans).
+6. The working name "belly." is set in `lib/brand.ts` (and as the wordmark in `components/Navigation.tsx`, `app/layout.tsx` and `public/sw.js`).
+
+## Undoing risky changes
+
+- Everything is on the branch `feature/v1-foundation`. `main` still holds only the initial commit. To throw the branch away: `git checkout main && git branch -D feature/v1-foundation`.
+- To switch off reminders for everyone, comment out the line in `convex/crons.ts` and run `pnpm convex deploy`.
+- To switch off the kitchen scan, remove `GEMINI_API_KEY` from Convex (`pnpm convex env remove GEMINI_API_KEY`). The page then shows a calm error.
+- Lower the scan limits in `convex/limits.ts`.
