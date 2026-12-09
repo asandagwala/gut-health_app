@@ -6,6 +6,13 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: More colour, and kombucha and ferment board photos
+- Palette in `app/globals.css` now adds apricot, sage, honey and berry (plus soft versions), taken from the photos. Every text pairing was checked for WCAG AA contrast.
+- Used on: home "ways in" cards (peach, sage, honey), the moving ribbon (sage band), hero glows, ferment cards (each the colour of its drink), ritual skies and a terracotta sun, check-in panels, plan opener, lock screen sunset, gut plate lines.
+- Recipe pages accept an optional `photo` (see `lib/ferments.ts`) shown in an arch beside the title. `kombucha-jar.jpg` is on Kombucha (a second jar's label cropped off), `ferment-board.jpg` on Sauerkraut (a corner watermark cropped off).
+- Still waiting for photos: water kefir, milk kefir, ginger beer, beet kvass, the Rituals moments, the Reminders lock screen and the check-in plan opener.
+- Not yet deployed.
+
 ### 2026-12-10: Ancient grains and two new photos
 - New photos from Asanda: `ferment-shelf.jpg` (jars on a wooden shelf, now the Ferments opener with rising bubbles via `components/motion/Bubbles.tsx`) and `sourdough.jpg` (home ancient grains band).
 - New home section `components/AncientGrains.tsx`, content in `lib/grains.ts`: sorghum (mabele, fermented into ting), millet, teff, buckwheat, spelt, einkorn, each marked gluten-free or "has gluten", plus why real sourdough is gentler and a note for people with coeliac disease.
