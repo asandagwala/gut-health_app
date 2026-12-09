@@ -1,62 +1,55 @@
 /*
-  "Ten plants, one plate": the stomach-shaped plate photo, shown whole and clean,
-  with a simple numbered list of what's on it beside it.
+  "Ten plants, one plate": the stomach-shaped plate photo, centred on its own,
+  with the ten plants named in a single quiet line underneath.
 
-  Why no labels on the photo: lines and names drawn over the food made it busy
-  and hard to read. A calm list next to the photo reads better on every screen.
+  Why so simple: labels, lines and lists beside the photo made it look like a
+  diagram. The photo speaks for itself; the caption just names what's on it.
 
-  The photo's background was warmed slightly (plate-warm.jpg) to exactly #f7f5f1,
-  and the card uses that same colour, so the photo has no visible box around it.
+  The photo's white background was tinted to the page colour (linen, #f6f1ea),
+  so it sits straight on the page. The photo is lit a little brighter at the top
+  left, so its outer edges also fade out (the two gradient masks, combined with
+  "intersect") to hide any hint of a box.
 */
 import Image from "next/image";
 
 // The ten plants on the plate. Kimchi counts through its cabbage.
 const PLANTS = [
-  "Banana",
-  "Ginger",
-  "Blueberries",
-  "Raspberries",
-  "Papaya",
-  "Pomegranate",
-  "Kiwi",
-  "Chia seeds",
-  "Oats",
-  "Cabbage, in the kimchi",
+  "banana",
+  "ginger",
+  "blueberries",
+  "raspberries",
+  "papaya",
+  "pomegranate",
+  "kiwi",
+  "chia seeds",
+  "oats",
+  "the cabbage in the kimchi",
 ];
 
 export function GutPlate() {
   return (
-    <div className="grid items-center gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
-      <div data-reveal="zoom" className="rounded-[2rem] bg-[#f7f5f1] p-6 md:p-10">
+    <figure className="mx-auto max-w-2xl text-center">
+      <div data-reveal="zoom">
         <Image
-          src="/images/plate-warm.jpg"
+          src="/images/plate-whole-linen.jpg"
           alt="A plate shaped like a stomach, filled with banana, ginger, blueberries, raspberries, papaya, pomegranate, oats, chia seeds and kimchi, with kiwi and yoghurt beside it"
-          width={590}
-          height={690}
-          sizes="(min-width: 768px) 30rem, 90vw"
-          className="mx-auto h-auto w-full max-w-[28rem]"
+          width={740}
+          height={750}
+          sizes="(min-width: 768px) 34rem, 90vw"
+          className="mx-auto h-auto w-full max-w-[34rem] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,black_9%,black_91%,transparent),linear-gradient(to_bottom,transparent,black_7%,black_93%,transparent)]"
         />
       </div>
-
-      <div>
-        <ol className="grid grid-cols-1 border-t border-cocoa/15 sm:grid-cols-2 sm:gap-x-10">
-          {PLANTS.map((plant, i) => (
-            <li
-              key={plant}
-              data-reveal
-              style={{ "--delay": `${i * 60}ms` } as React.CSSProperties}
-              className="flex items-baseline gap-4 border-b border-cocoa/15 py-3.5"
-            >
-              <span className="display w-7 text-[1.1rem] italic text-clay-deep">{String(i + 1).padStart(2, "0")}</span>
-              <span className="text-[1.05rem]">{plant}</span>
-            </li>
-          ))}
-        </ol>
-        <p data-reveal className="mt-6 text-cocoa-soft">
-          The yoghurt isn&apos;t a plant, so it doesn&apos;t count towards the ten. It&apos;s there for its live cultures,
-          just like the kimchi.
-        </p>
-      </div>
-    </div>
+      {/* One plain sentence naming the ten plants, with small terracotta dots between them. */}
+      <figcaption data-reveal className="mx-auto mt-8 max-w-xl text-[1.05rem] leading-loose text-cocoa-soft">
+        <span className="eyebrow mb-2 block">On the plate</span>
+        {PLANTS.map((plant, i) => (
+          <span key={plant}>
+            {plant}
+            {i < PLANTS.length - 1 ? <span className="mx-2 text-clay" aria-hidden="true">·</span> : null}
+          </span>
+        ))}
+        <span className="mt-3 block text-[0.95rem]">Plus yoghurt, which isn&apos;t a plant, for its live cultures.</span>
+      </figcaption>
+    </figure>
   );
 }

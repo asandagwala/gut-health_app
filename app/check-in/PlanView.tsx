@@ -46,9 +46,9 @@ export function PlanView({
     <div className="pb-6">
       {/* ---------- Opener ---------- */}
       <section className="mx-auto max-w-6xl px-3 pt-4 md:px-8 md:pt-8">
-        <div className="rise relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-blush via-honey-soft to-sage-soft px-6 pb-12 pt-16 md:px-14 md:pb-16 md:pt-24">
+        <div className="rise relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-sage-soft via-blush to-porcelain px-6 pb-12 pt-16 md:px-14 md:pb-16 md:pt-24">
           {/* A soft, slowly breathing glow in the corner, for a little life. */}
-          <div aria-hidden="true" className="breathe absolute -right-24 -top-24 h-80 w-80 rounded-full bg-apricot blur-3xl" />
+          <div aria-hidden="true" className="breathe absolute -right-24 -top-24 h-80 w-80 rounded-full bg-porcelain blur-3xl" />
 
           <div className="relative max-w-3xl">
             <p className="eyebrow">Your gentle plan</p>
@@ -93,7 +93,7 @@ export function PlanView({
         )}
 
         {plan.cautions.length > 0 && (
-          <section data-reveal className="mt-6 rounded-[1.5rem] bg-honey-soft p-6 md:p-8">
+          <section data-reveal className="mt-6 rounded-[1.5rem] bg-sage-soft p-6 md:p-8">
             <h2 className="eyebrow">Good to know</h2>
             <ul className="mt-3 space-y-3">
               {plan.cautions.map((caution) => (

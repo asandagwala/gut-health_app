@@ -36,9 +36,9 @@ export function LockScreen() {
 
   return (
     <div className="relative mx-auto aspect-[9/16] w-full max-w-[22rem] overflow-hidden rounded-[2.6rem] bg-cocoa shadow-[0_40px_80px_-40px_rgba(62,47,37,0.6)] ring-[6px] ring-cocoa/90">
-      {/* The wallpaper: a warm sunset gradient with a soft glow, drawn in CSS so no photo is repeated. */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#6e2a40] via-[#c0603a] to-[#f2b98f]" />
-      <div className="kenburns absolute -left-1/4 top-[55%] h-[70%] w-[150%] rounded-full bg-[#ffd9a8] opacity-70 blur-3xl" />
+      {/* The wallpaper: a deep-to-soft sage gradient (the theme colour) with a soft glow, drawn in CSS so no photo is repeated. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#46512d] via-[#7d8c5a] to-[#dfe6cb]" />
+      <div className="kenburns absolute -left-1/4 top-[55%] h-[70%] w-[150%] rounded-full bg-[#f6f1ea] opacity-60 blur-3xl" />
       {/* A little extra shade at the top so the clock reads clearly. */}
       <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-cocoa/40 to-transparent" />
 
