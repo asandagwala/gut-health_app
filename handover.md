@@ -6,6 +6,10 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: First live deploy
+- Created the live Convex backend (`hallowed-bat-998`) with its own push keys, set Vercel production env vars, and deployed to https://gut-health-pi.vercel.app. Checked: pages load publicly, security headers are present, no console errors.
+- Undo: in Vercel, promote an earlier deployment or remove the project; in Convex, the prod deployment can be paused in the dashboard.
+
 ### 2026-12-10: Rituals redesign, more photos, Convex account linked
 - Asanda's feedback: Rituals felt bland and its banner photo was cropped to an empty plate edge. Asanda also confirmed the mood-board images are free to use.
 - Rituals is now a walk through the day. It has a full-width hero photo (title under the photo on phones, on the photo on wider screens) and one section per time of day. Each photo is shown at its natural shape, never cropped by the layout. A "this week you're trying" card lets people pick one ritual and see day 1 to 7 (saved in the browser, `lib/storage.ts`).
@@ -123,16 +127,34 @@ Checks: `pnpm typecheck`, `pnpm lint` and `pnpm build`.
 
 Without Convex set up, the check-in, ferments, rituals and home pages still work. Kitchen and Reminders show a friendly "almost ready" note.
 
-## Deploying (not done yet)
+## Deploying
 
-Planned: **Vercel** for the website and **Convex** production for the backend.
-1. `pnpm convex deploy` creates the production backend. Set the same env vars there with `pnpm convex env set --prod ...`.
-2. In Vercel, import the repo and set `NEXT_PUBLIC_CONVEX_URL` (the production URL) and `NEXT_PUBLIC_VAPID_PUBLIC_KEY`. Alternatively, set the build command to `pnpm convex deploy --cmd 'pnpm build'` with a `CONVEX_DEPLOY_KEY`.
-3. Push notifications need HTTPS, which Vercel provides.
+**Live site:** https://gut-health-pi.vercel.app (public, share this with the client).
+
+| Part | Where | Notes |
+| --- | --- | --- |
+| Website | Vercel project **gut-health** (team "Asanda Dunn") | Env vars (Production): `NEXT_PUBLIC_CONVEX_URL`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY` |
+| Live backend | Convex project **gut-health**, prod deployment **hallowed-bat-998** | Env vars: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`. Still needs `GEMINI_API_KEY`. |
+| Dev backend | Convex dev deployment **loyal-goldfish-697** | Used by `pnpm dev:convex` on this computer |
+
+Deploys are run by hand from this computer (the GitHub repo isn't connected to Vercel yet). To publish changes, run these two commands, backend first:
+
+```bash
+pnpm exec convex deploy -y
+pnpm exec vercel deploy --prod
+```
+
+Add a secret to the live backend (keep real keys in your own terminal, never in chat or git):
+
+```bash
+pnpm exec convex env set --prod GEMINI_API_KEY PASTE_REAL_KEY
+```
+
+Push notifications need HTTPS, which Vercel provides.
 
 ## Unfinished / next steps
 
-1. **Add the real Gemini key to the cloud dev deployment** (`pnpm exec convex env set GEMINI_API_KEY ...`) and try a real kitchen photo. The key set earlier was the placeholder text, on the old local backend.
+1. **Add the real Gemini key to both Convex deployments** (dev: `pnpm exec convex env set GEMINI_API_KEY ...`; live: add `--prod`). Until then the kitchen scan says it isn't switched on. The key set earlier was placeholder text on the old local backend, so it doesn't count.
 2. Set `VAPID_SUBJECT` to a real contact (`mailto:` plus your email) on dev and prod. It's a placeholder right now.
 3. Replace the placeholder photos (see Images).
 4. Test push on a real iPhone (installed to the home screen) and on Android.
