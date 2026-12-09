@@ -13,7 +13,7 @@
 */
 import Image from "next/image";
 import Link from "next/link";
-import { KombuchaJar } from "@/components/KombuchaJar";
+import { HeroVideo } from "@/components/HeroVideo";
 import { GutPlate } from "@/components/GutPlate";
 import { FactStories } from "@/components/FactStories";
 import { AncientGrains } from "@/components/AncientGrains";
@@ -55,28 +55,8 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Welcome: fills the first screen. The illustrated kombucha jar fills and foams over
-          beside the headline (on phones it sits above it). 4rem is the header's height. */}
-      <section className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-6 px-5 pb-28 pt-6 md:grid-cols-[1fr_1fr] md:gap-10 md:px-8 md:pb-12">
-        <div className="order-2 md:order-1">
-          <p className="eyebrow rise">Gut care, made gentle</p>
-          <h1 className="display rise mt-5 text-[2.7rem] leading-[1.05] text-cocoa sm:text-[3.4rem] lg:text-[4.4rem]">
-            Look after your gut, <em className="text-clay-deep">and it will look after you.</em>
-          </h1>
-          <p className="rise mt-6 max-w-md text-[1.08rem] text-cocoa-soft" style={{ animationDelay: "120ms" }}>
-            Tell us how you feel, and we&apos;ll suggest real foods, simple ferments and small daily habits that help.
-          </p>
-          <div className="rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: "200ms" }}>
-            <ButtonLink href="/check-in">Start your check-in</ButtonLink>
-            <ButtonLink href="/kitchen" variant="quiet">
-              Scan your kitchen
-            </ButtonLink>
-          </div>
-        </div>
-        <div className="order-1 mx-auto h-[42svh] w-full max-w-[34rem] md:order-2 md:h-[78svh]">
-          <KombuchaJar />
-        </div>
-      </section>
+      {/* 1. Welcome: a full-screen video of a fermented drink foaming over (see HeroVideo). */}
+      <HeroVideo />
 
       {/* 2. A ribbon of words, drifting slowly */}
       <Marquee
