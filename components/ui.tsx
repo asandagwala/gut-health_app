@@ -12,11 +12,12 @@ export function ButtonLink({
 }: {
   href: string;
   children: React.ReactNode;
-  variant?: "solid" | "quiet" | "onDark"; // onDark: an outline button for photos and dark backgrounds
+  variant?: "solid" | "quiet";
 }) {
-  let styles = "border border-cocoa/20 text-cocoa hover:bg-oat";
-  if (variant === "solid") styles = "bg-clay-deep text-porcelain hover:bg-cocoa";
-  if (variant === "onDark") styles = "border border-porcelain/50 text-porcelain hover:bg-porcelain/15";
+  const styles =
+    variant === "solid"
+      ? "bg-clay-deep text-porcelain hover:bg-cocoa"
+      : "border border-cocoa/20 text-cocoa hover:bg-oat";
   return (
     <Link
       href={href}

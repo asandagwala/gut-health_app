@@ -6,6 +6,14 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: Illustrated kombucha jar replaces the video hero
+- Stock clips looked like beer or soda, and Veo needs paid API access (a Gemini Pro subscription doesn't cover it), so the home opener is now an original animated illustration.
+- `components/KombuchaJar.tsx` draws the jar in SVG: amber tea fills it, the SCOBY floats on top with yeast strands, bubbles rise, foam swells over the rim and runs down the glass, with ginger and lemon beside it. It loops every 14 seconds.
+- The timings live in `app/globals.css` under "Kombucha jar". The plain styles are the finished picture, which is what reduced-motion users see. The animation only runs inside `prefers-reduced-motion: no-preference`. A Pause/Play button covers WCAG 2.2.2.
+- The home hero (`app/page.tsx`) fills the first screen: headline and buttons on the left, the jar on the right (the jar sits above the text on phones).
+- `components/HeroVideo.tsx` and the `onDark` button variant were removed. To go back to a video hero, restore them from commit 3928beb.
+- The Veo script stays in `scripts/` in case a real clip is wanted later.
+
 ### 2026-12-10: Veo script for the hero video
 - Stock clips looked like beer or soda, so Asanda chose to generate a gut-health-specific clip.
 - `scripts/make-hero-video.mjs` (run: `pnpm video:hero [kombucha|kefir|gingerbeer] [wide|tall|both]`) calls Google's Veo API with plain fetch. It reads GEMINI_API_KEY from the terminal only (`read -s GEMINI_API_KEY && export GEMINI_API_KEY`), picks the newest Veo model the key can use (or `VEO_MODEL=...`), and saves clips to `video-drafts/` (git-ignored).
