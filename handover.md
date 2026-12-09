@@ -6,6 +6,16 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-10: Check-in redesign, one photo per place, "Happy gut, happy life"
+- Asanda's rules, now followed everywhere: **each photo appears in one place only**, ferment spots must show fermented drinks (not juice or yoghurt bowls), and the beach line reads **"Happy gut, happy life."**
+- Many earlier crops came from the same original photo, so the spares were deleted. Current one-photo-per-place map:
+  - Home: hero notes (blueberries, figs-yoghurt, banana-almonds), beach band (beach-twirl), labelled plate (gut-plate-linen), fact cards (dates-close, pumpkin-close, walnuts, green-juice), rituals preview (sculpted-linen)
+  - Rituals hero: arms-to-sun. Kitchen hero: bowl-in-hands. Check-in panel: apple-plate.
+- Places waiting for new photos, shown as designed panels for now: Ferments opener (`FizzHero`, rising bubbles), the five Rituals moments (drawn sun paths), the three home "ways in" cards (colour blocks), the Reminders lock screen (gradient wallpaper), the check-in plan opener (soft gradient).
+- Check-in redesigned: answer cards (`components/OptionCard.tsx`) with a short hint per symptom (`SYMPTOM_HINTS` in `lib/guidance.ts`), labelled progress, a step panel with a "so far" card, and a new plan page.
+- `RevealObserver` now also reveals content that appears without a page change (it uses a MutationObserver).
+- Not yet deployed.
+
 ### 2026-12-10: Mood-board images and motion
 - Asanda's feedback: the assets were ignored, there was no movement, and the site felt bland.
 - Went back through all 20 mood-board images and rebuilt their ideas in our own fonts and words (see Design system). New clean crops: `bowl-in-hands`, `dates-close`, `pumpkin-close`, `gut-plate-linen`.
@@ -87,7 +97,8 @@ The home page also shows a "note for today" card, picked on the device, which wo
 
 ## Design system
 
-- Fonts (via `next/font`, self-hosted): **Bodoni Moda** for headings, **Jost** for body text, and **Pinyon Script** used once (the home page beach band).
+- Fonts (via `next/font`, self-hosted): **Bodoni Moda** for headings, **Jost** for body text, and **Pinyon Script** used once (the home page beach band, "happy life.").
+- **One photo, one place.** Never reuse a photo, or a crop of the same original, anywhere on the site. Ferment pages show only fermented drinks or foods.
 - Colours live in `app/globals.css` under `@theme`. Linen background, porcelain cards, cocoa text, clay accent. Text colours meet WCAG AA contrast.
 - One decorative shape: the arch on the home page, which is echoed in the app icon.
 - Mood-board patterns we rebuilt in our own fonts and words: frosted reminder notes on food photos (home hero), the phone lock screen with "08:00" (Reminders), the labelled gut plate (home), and short facts over food close-ups (home "Little things worth knowing").
