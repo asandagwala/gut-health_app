@@ -18,8 +18,8 @@ type Slide = { src: string; text: string };
 
 // Each photo is paired with a note that suits it. Photos are decorative, so alt text is empty.
 const SLIDES: Slide[] = [
-  { src: "/images/figs-top.jpg", text: "Good morning. A glass of water before the coffee, please. Your gut will thank you all day." },
   { src: "/images/blueberries.jpg", text: "Frozen blueberries count. They're just as good as fresh, and often cheaper." },
+  { src: "/images/bowl-in-hands.jpg", text: "Reminder: your stomach has no teeth. Chew like you mean it." },
   { src: "/images/dates-close.jpg", text: "3pm sugar craving? Try two dates with a spoon of peanut butter. You can thank us later." },
   { src: "/images/green-juice.jpg", text: "Your gut bacteria have asked for a vegetable. Any vegetable. They're not fussy." },
   { src: "/images/pumpkin-close.jpg", text: "A small handful of seeds today adds another plant to your week." },
@@ -50,37 +50,40 @@ export function HeroNotes() {
   const slide = SLIDES[index];
 
   return (
-    <div className="relative mx-auto w-full max-w-[26rem]">
-      {/* The arch is the one decorative shape on this page. */}
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[999px_999px_1.75rem_1.75rem] bg-oat">
-        {SLIDES.map((item, i) => (
-          <Image
-            key={item.src}
-            src={item.src}
-            alt=""
-            fill
-            priority={i === 0}
-            sizes="(min-width: 768px) 26rem, 90vw"
-            className={`object-cover transition-opacity duration-[1400ms] ease-out ${
-              i === index ? "kenburns opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
-        {/* A soft shadow at the bottom so the note always reads well. */}
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-cocoa/35 to-transparent" />
-      </div>
-
-      {/* The note. `key={index}` makes React draw a fresh card each time, which replays the slide-in animation. */}
-      <figure key={index} className="notify-in glass absolute inset-x-4 bottom-6 overflow-hidden rounded-[1.4rem] sm:inset-x-6">
-        <div className="flex items-center justify-between px-5 pt-4">
-          <p className="flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.2em] text-cocoa-soft">
-            <Icon name="bell" className="h-3.5 w-3.5" />
-            Reminder
-          </p>
-          <p className="text-[0.75rem] text-cocoa-soft">now</p>
+    <div className="mx-auto w-full max-w-[22rem] md:max-w-[26rem]">
+      {/* The photo and the note share this box, so the note always sits on the photo. */}
+      <div className="relative">
+        {/* The arch is the one decorative shape on this page. */}
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[999px_999px_1.75rem_1.75rem] bg-oat">
+          {SLIDES.map((item, i) => (
+            <Image
+              key={item.src}
+              src={item.src}
+              alt=""
+              fill
+              priority={i === 0}
+              sizes="(min-width: 768px) 26rem, 90vw"
+              className={`object-cover transition-opacity duration-[1400ms] ease-out ${
+                i === index ? "kenburns opacity-100" : "opacity-0"
+              }`}
+            />
+          ))}
+          {/* A soft shadow at the bottom so the note always reads well. */}
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-cocoa/35 to-transparent" />
         </div>
-        <blockquote className="px-5 pb-4 pt-2 text-[1rem] leading-relaxed text-cocoa">{slide.text}</blockquote>
-      </figure>
+
+        {/* The note. `key={index}` makes React draw a fresh card each time, which replays the slide-in animation. */}
+        <figure key={index} className="notify-in glass absolute inset-x-4 bottom-4 overflow-hidden rounded-[1.4rem] sm:inset-x-6">
+          <div className="flex items-center justify-between px-5 pt-4">
+            <p className="flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.2em] text-cocoa-soft">
+              <Icon name="bell" className="h-3.5 w-3.5" />
+              Reminder
+            </p>
+            <p className="text-[0.75rem] text-cocoa-soft">now</p>
+          </div>
+          <blockquote className="px-5 pb-4 pt-2 text-[0.98rem] leading-relaxed text-cocoa">{slide.text}</blockquote>
+        </figure>
+      </div>
 
       {/* Controls: progress dots, plus pause or next. */}
       <div className="mt-5 flex items-center justify-center gap-4">

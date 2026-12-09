@@ -54,7 +54,7 @@ const MOMENTS: {
     roughly: "Little and often",
     sun: 0.5,
     mood: "These are the quiet habits that add up over seven days.",
-    image: { src: "/images/gut-plate.jpg", alt: "A plate shaped like a stomach, filled with fruit, kimchi, oats and seeds", width: 425, height: 580 },
+    image: { src: "/images/gut-plate-linen.jpg", alt: "A plate shaped like a stomach, filled with fruit, kimchi, oats and seeds", width: 425, height: 580 },
   },
 ];
 

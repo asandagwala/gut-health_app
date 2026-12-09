@@ -1,14 +1,22 @@
 /*
   Home ("Today").
   The flow of the page:
-  1. A calm welcome, with today's note resting on a soft image.
-  2. Three ways to begin: check-in, kitchen scan, ferments.
-  3. One "did you know" fact.
-  4. A taste of the daily rituals.
+  1. A welcome, beside food photos with reminder notes arriving on them.
+  2. A slow ribbon of words, for movement.
+  3. Three ways to begin: check-in, kitchen scan, ferments.
+  4. The beach photo, drifting as you scroll.
+  5. The labelled gut plate ("ten plants on one plate").
+  6. Swipeable "did you know" cards.
+  7. A taste of the daily rituals, over the sculpted linen photo.
+  Sections marked `data-reveal` ease in as they scroll into view (see RevealObserver).
 */
 import Image from "next/image";
 import Link from "next/link";
-import { NoteCard } from "@/components/NoteCard";
+import { HeroNotes } from "@/components/HeroNotes";
+import { GutPlate } from "@/components/GutPlate";
+import { FactStories } from "@/components/FactStories";
+import { Marquee } from "@/components/motion/Marquee";
+import { Parallax } from "@/components/motion/Parallax";
 import { ButtonLink, Ornament } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { RITUALS } from "@/lib/rituals";
@@ -29,8 +37,8 @@ const WAYS_IN = [
     text: "Take a photo of your fridge or pantry, and we'll suggest gut-friendly meals you can make today.",
     href: "/kitchen",
     cta: "Scan your kitchen",
-    image: "/images/banana-almonds.jpg",
-    alt: "Banana slices with cinnamon next to a pile of almonds",
+    image: "/images/bowl-in-hands.jpg",
+    alt: "Hands holding a bright bowl of salmon, tomatoes, broccoli and lime",
   },
   {
     number: "03",
@@ -49,7 +57,7 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Welcome */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 md:grid-cols-[1.1fr_0.9fr] md:px-8 md:pt-20">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-6 md:grid-cols-[1.1fr_0.9fr] md:gap-12 md:px-8 md:pt-20">
         <div className="rise">
           <p className="eyebrow">Gut care, made gentle</p>
           <h1 className="display mt-5 text-[2.9rem] text-cocoa sm:text-[3.6rem] lg:text-[4.4rem]">
@@ -69,25 +77,21 @@ export default function HomePage() {
           </p>
         </div>
 
-        {/* The arch is our one decorative shape on this page. */}
-        <div className="rise relative mx-auto w-full max-w-[26rem]" style={{ animationDelay: "120ms" }}>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[999px_999px_1.75rem_1.75rem] bg-oat">
-            <Image
-              src="/images/sculpted-linen.jpg"
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 768px) 26rem, 90vw"
-              className="object-cover"
-            />
-          </div>
-          <NoteCard className="absolute inset-x-4 bottom-6 sm:inset-x-6" />
+        {/* On phones the picture comes first, so the page opens on something beautiful. */}
+        <div className="rise order-first md:order-none" style={{ animationDelay: "120ms" }}>
+          <HeroNotes />
         </div>
       </section>
 
-      {/* 2. Three ways to begin */}
+      {/* 2. A ribbon of words, drifting slowly */}
+      <Marquee
+        label="Things this app helps with"
+        items={["Kefir", "Kombucha", "Thirty plants a week", "Water before coffee", "Sauerkraut", "Slow mornings", "Ginger beer", "Chew like you mean it"]}
+      />
+
+      {/* 3. Three ways to begin */}
       <section className="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="ways-title">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div data-reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <h2 id="ways-title" className="display text-[2.2rem] md:text-[2.8rem]">
             Three gentle ways to begin
           </h2>
@@ -95,8 +99,8 @@ export default function HomePage() {
         </div>
 
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {WAYS_IN.map((way) => (
-            <li key={way.href}>
+          {WAYS_IN.map((way, i) => (
+            <li key={way.href} data-reveal style={{ "--delay": `${i * 140}ms` } as React.CSSProperties}>
               <Link
                 href={way.href}
                 className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-porcelain ring-1 ring-cocoa/5 transition hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)]"
@@ -125,77 +129,104 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* 3. A feeling, not a feature: the beach photo with words in the open sky.
-             The text sits where the sky is empty, so it never covers the dancer. */}
+      {/* 4. A feeling, not a feature. The photo drifts as you scroll.
+             The words sit in the open sky, so they never cover the dancer. */}
       <section className="mx-auto max-w-6xl px-3 py-10 md:px-8">
-        <div className="relative overflow-hidden rounded-[2rem]">
+        <Parallax strength={50} className="h-[26rem] rounded-[2rem] md:h-[34rem]">
           <Image
             src="/images/beach-twirl.jpg"
             alt="A woman twirling on the beach at sunset, arms open"
-            width={1122}
-            height={505}
+            fill
             sizes="(min-width: 1152px) 72rem, 100vw"
-            className="h-[26rem] w-full object-cover object-[55%_100%] md:h-auto"
+            className="object-cover object-[55%_100%]"
           />
-          <div className="absolute inset-x-0 top-0 px-6 pt-10 text-center md:pt-14">
-            <p className="display text-[1.65rem] text-cocoa sm:text-[2.2rem] md:text-[3.2rem]">When your gut is happy,</p>
-            <p className="font-[family-name:var(--font-script)] text-[2.2rem] leading-tight text-clay-deep sm:text-[3rem] md:text-[4.4rem]">
+          <div className="absolute inset-x-0 top-0 px-6 pt-20 text-center md:pt-24">
+            <p data-reveal className="display text-[1.65rem] text-cocoa sm:text-[2.2rem] md:text-[3.2rem]">
+              When your gut is happy,
+            </p>
+            <p
+              data-reveal
+              style={{ "--delay": "350ms" } as React.CSSProperties}
+              className="font-[family-name:var(--font-script)] text-[2.2rem] leading-tight text-clay-deep sm:text-[3rem] md:text-[4.4rem]"
+            >
               the rest of you follows.
             </p>
           </div>
+        </Parallax>
+      </section>
+
+      {/* 5. The labelled gut plate */}
+      <section className="mx-auto max-w-6xl px-5 py-20 md:px-8" aria-labelledby="plate-heading">
+        <div data-reveal className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Did you know?</p>
+          <h2 id="plate-heading" className="display mt-4 text-[2.2rem] md:text-[2.8rem]">
+            Ten plants, <em className="text-clay-deep">one plate</em>
+          </h2>
+          <p className="mt-4 text-cocoa-soft">
+            People who eat thirty or more different plant foods a week tend to have more varied gut bacteria than
+            people who eat ten or fewer. Fruit, grains, seeds, herbs and spices all count. This plate gets you a third
+            of the way there.
+          </p>
+        </div>
+        <div className="mt-10">
+          <GutPlate />
         </div>
       </section>
 
-      {/* 4. Did you know.
-             "mix-blend-multiply" makes the photo's white studio background take on the card's
-             colour, so the plate looks like it is resting right on the card. */}
-      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-        <div className="grid items-center overflow-hidden rounded-[1.75rem] bg-porcelain ring-1 ring-cocoa/5 md:grid-cols-2">
-          <div className="flex justify-center p-8 md:p-12">
-            <Image
-              src="/images/gut-plate.jpg"
-              alt="A plate shaped like a stomach, filled with banana, ginger, berries, kimchi, papaya, pomegranate, oats and chia"
-              width={425}
-              height={580}
-              sizes="(min-width: 768px) 24rem, 80vw"
-              className="h-auto w-4/5 max-w-[22rem] mix-blend-multiply"
-            />
-          </div>
-          <div className="flex flex-col justify-center p-8 md:p-14">
-            <p className="eyebrow">Did you know?</p>
-            <p className="display mt-5 text-[1.9rem] md:text-[2.3rem]">
-              Variety matters more than perfection.
-            </p>
-            <p className="mt-5 text-cocoa-soft">
-              People who eat thirty or more different plant foods a week tend to have more varied gut bacteria than
-              people who eat ten or fewer. Nuts, seeds, herbs and spices all count. The plate in this picture already has
-              at least ten.
-            </p>
-          </div>
+      {/* 6. Little things worth knowing */}
+      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="facts-heading">
+        <div data-reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <h2 id="facts-heading" className="display text-[2.2rem] md:text-[2.8rem]">
+            Little things <em className="text-clay-deep">worth knowing</em>
+          </h2>
+          <p className="max-w-sm text-cocoa-soft">Small food facts you can use today. Swipe through them on your phone.</p>
+        </div>
+        <div className="mt-10">
+          <FactStories />
         </div>
       </section>
 
-      {/* 5. Rituals preview */}
-      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="rituals-title">
-        <Ornament />
-        <h2 id="rituals-title" className="display mt-10 text-center text-[2.2rem] md:text-[2.8rem]">
-          Small rituals, <em>big difference</em>
-        </h2>
-        <ol className="mx-auto mt-10 grid max-w-5xl gap-8 md:grid-cols-3">
-          {ritualPreview.map((ritual, index) => (
-            <li key={ritual.title} className="text-center">
-              <span className="eyebrow">
-                {String(index + 1).padStart(2, "0")} · {ritual.when}
-              </span>
-              <h3 className="display mt-3 text-[1.5rem]">{ritual.title}</h3>
-              <p className="mt-2 text-cocoa-soft">{ritual.why}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-10 flex justify-center">
-          <ButtonLink href="/rituals" variant="quiet">
-            All rituals
-          </ButtonLink>
+      {/* 7. Rituals preview, on the sculpted linen photo (used once on this page).
+             The photo fills the card behind the words and drifts as you scroll. */}
+      <section className="mx-auto max-w-6xl px-3 py-16 md:px-8" aria-labelledby="rituals-title">
+        <div className="relative overflow-hidden rounded-[2rem]">
+          <div className="absolute inset-0">
+            <Parallax strength={60} className="h-full">
+              <Image src="/images/sculpted-linen.jpg" alt="" fill sizes="(min-width: 1152px) 72rem, 100vw" className="object-cover" />
+            </Parallax>
+            {/* A pale wash over the fabric keeps the text easy to read. */}
+            <div className="absolute inset-0 bg-linen/60" />
+          </div>
+
+          <div className="relative px-6 py-16 md:px-12 md:py-24">
+            <div data-reveal>
+              <Ornament />
+              <h2 id="rituals-title" className="display mt-10 text-center text-[2.2rem] md:text-[2.8rem]">
+                Small rituals, <em>big difference</em>
+              </h2>
+            </div>
+            <ol className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-3">
+              {ritualPreview.map((ritual, index) => (
+                <li
+                  key={ritual.title}
+                  data-reveal
+                  style={{ "--delay": `${index * 140}ms` } as React.CSSProperties}
+                  className="glass rounded-[1.5rem] p-7 text-center"
+                >
+                  <span className="eyebrow">
+                    {String(index + 1).padStart(2, "0")} · {ritual.when}
+                  </span>
+                  <h3 className="display mt-3 text-[1.5rem]">{ritual.title}</h3>
+                  <p className="mt-2 text-cocoa-soft">{ritual.why}</p>
+                </li>
+              ))}
+            </ol>
+            <div data-reveal className="mt-10 flex justify-center">
+              <ButtonLink href="/rituals" variant="quiet">
+                All rituals
+              </ButtonLink>
+            </div>
+          </div>
         </div>
       </section>
     </>

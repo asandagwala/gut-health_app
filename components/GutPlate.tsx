@@ -3,7 +3,7 @@
   We drew our own labels so they match our fonts and carry no one else's branding.
 
   How it is built:
-  - One SVG drawing, 800 units wide and 600 tall. The photo sits in the middle
+  - One SVG drawing, 830 units wide (from -15 to 815) and 600 tall. The photo sits in the middle
     (x 187 to 612), with room on both sides for the labels.
   - Each label has a dot on the food and a thin line out to its name.
   - The lines draw themselves when the plate scrolls into view (see .plate-line in globals.css).
@@ -36,13 +36,24 @@ const LABELS: Label[] = [
 export function GutPlate() {
   return (
     <div data-reveal="fade" className="relative mx-auto w-full max-w-[44rem]">
-      <svg viewBox="0 0 800 600" className="h-auto w-full" role="img" aria-labelledby="plate-title">
+      <svg viewBox="-15 0 830 600" className="h-auto w-full" role="img" aria-labelledby="plate-title">
         <title id="plate-title">
           A plate shaped like a stomach, holding yoghurt, kimchi, kiwi, chia seeds, oats, ginger, banana,
           blueberries, raspberries, papaya and pomegranate.
         </title>
-        {/* The photo. Its white background blends into the page with "multiply". */}
-        <image href="/images/gut-plate.jpg" x="187" y="10" width="425" height="580" style={{ mixBlendMode: "multiply" }} />
+        {/* Feathered edges: the mask is a white box, blurred, so the photo fades softly into the page
+            instead of showing a hard rectangle. (In a mask, white shows and black hides.) */}
+        <defs>
+          <filter id="plate-feather" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="16" />
+          </filter>
+          <mask id="plate-mask">
+            <rect x="207" y="26" width="385" height="548" rx="40" fill="white" filter="url(#plate-feather)" />
+          </mask>
+        </defs>
+        {/* The photo. This copy has the page colour baked into its white background, which gets it close;
+            the feathered mask does the rest. */}
+        <image href="/images/gut-plate-linen.jpg" x="187" y="10" width="425" height="580" mask="url(#plate-mask)" />
 
         {LABELS.map((label, i) => {
           const [dotX, dotY] = label.dot;
@@ -69,7 +80,7 @@ export function GutPlate() {
                 textAnchor={label.side === "left" ? "end" : "start"}
                 fontFamily="var(--font-display)"
                 fontStyle="italic"
-                fontSize="27"
+                fontSize="29"
                 fill="#3e2f25"
                 style={delay}
               >

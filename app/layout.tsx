@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header, TabBar } from "@/components/Navigation";
 import { ConvexClientProvider } from "@/components/ConvexClientProvider";
 import { ServiceWorker } from "@/components/ServiceWorker";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 import { BRAND, DISCLAIMER } from "@/lib/brand";
 
 /*
@@ -64,6 +65,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <TabBar />
         </ConvexClientProvider>
         <ServiceWorker />
+        {/* Eases sections into view as you scroll. */}
+        <RevealObserver />
       </body>
     </html>
   );
