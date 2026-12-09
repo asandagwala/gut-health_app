@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/*
+  The belly. palette.
+  Warm, quiet neutrals taken from linen, oat milk, clay bowls and cocoa.
+  Clay is our one accent. Olive appears only in tiny touches.
+  Text colours were checked for contrast so they stay easy to read.
+*/
+@theme {
+  --color-linen: #f6f1ea; /* page background */
+  --color-porcelain: #fcfaf6; /* cards */
+  --color-oat: #ede4d8; /* soft panels */
+  --color-sand: #dccbb6; /* borders, quiet fills */
+  --color-clay: #b48a6b; /* decorative accent only, not for text */
+  --color-clay-deep: #8a5f44; /* buttons and links (5.5:1 with white) */
+  --color-cocoa: #3e2f25; /* main text */
+  --color-cocoa-soft: #6e5b4d; /* secondary text (5.7:1 on linen) */
+  --color-olive: #5f6148; /* rare highlight */
+  --color-blush: #efe0d6; /* warm tint for notes */
+
+  /* Font variables are filled in by next/font in app/layout.tsx */
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, Georgia, serif;
+  --font-sans: var(--font-jost), "Avenir Next", system-ui, sans-serif;
+  --font-script: var(--font-pinyon), "Snell Roundhand", cursive;
+
+  --radius-soft: 1.25rem;
+  --radius-arch: 999px 999px 1.5rem 1.5rem;
+}
+
+html {
+  background: var(--color-linen);
+  color: var(--color-cocoa);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 350;
+  line-height: 1.65;
+  min-height: 100dvh;
+  background: var(--color-linen);
+}
+
+/* Big headings use the high-contrast serif, set slightly tight. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+/* Small spaced-out capitals, used for labels above headings. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 450;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-cocoa-soft);
+}
+
+/* Frosted-glass card, like a phone notification resting on a photo. */
+.glass {
+  background: rgba(252, 250, 246, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 20px 50px -24px rgba(62, 47, 37, 0.35);
+}
+
+/* A visible focus ring for keyboard users. Never remove this. */
+:focus-visible {
+  outline: 2px solid var(--color-clay-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Gentle entrance for content. Switched off for people who prefer less motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Leaves room at the bottom on phones for the tab bar and the home indicator. */
+.pb-safe {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .pb-safe {
+    padding-bottom: 0;
+  }
+}
