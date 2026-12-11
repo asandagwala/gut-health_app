@@ -6,6 +6,17 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-12: "Unvibe" pass: removing template habits
+- Asanda shared a design rule sheet, saved as `docs/UNVIBE.md`. Read it before designing or restyling a page. The site was audited against it and fixed:
+  - **No eyebrows.** The small spaced-out capitals above headings are gone everywhere (`PageIntro` and `PhotoHero` no longer take an `eyebrow` prop). Labels that do a job (form questions, list titles, "Makes / Time / Level") use the new `.label` class in `app/globals.css`: sentence case, no letter-spacing.
+  - **No spaced capitals anywhere.** Buttons and links are now sentence case (`text-[0.95rem] font-medium`).
+  - **No decorative numbers.** The big 01/02/03 on Rebuild, home steps, ferments and the check-in plan are gone. The order is now in the words: "First, settle", "Then, welcome food back", "Last, ferment and keep going".
+  - **No gradients or glow blobs.** Photo shades are flat (`bg-cocoa/55` on the hero video, `bg-cocoa/40` on photo heroes, `bg-cocoa/35` on rituals). The check-in plan opener is flat blush, and the lock-screen mock-up is flat clay. The `breathe` animation was deleted.
+  - **No middots or side borders.** Ferment details read "Easy, ready in 1 to 3 days, makes 1 litre." Thick left borders on lists were removed.
+  - **Small fixes.** The diary note field keeps the site focus ring (no `outline-none`), and the check-in progress bar animates only its width.
+- Kept on purpose: the warm palette (the rule sheet prefers cool colours, but this is the client's approved brand), and the looping marquee and ferment bubbles (they carry the brand idea and stop under reduced motion).
+- Not yet deployed.
+
 ### 2026-12-12: Kitchen scan fails on the live site (wrong key stored)
 - Every live scan showed "We couldn't read your kitchen just now". The production Convex logs (`pnpm exec convex logs --prod`) show Google answering 401 "API key not valid" (`ACCESS_TOKEN_TYPE_UNSUPPORTED`).
 - The code is fine (it sends the key in the `x-goog-api-key` header). The value saved as `GEMINI_API_KEY` in the production Convex deployment is not a Gemini API key: a real one is 39 characters and starts with `AIza`; the stored one is 159 characters, which looks like a temporary Google sign-in token.
