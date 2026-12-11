@@ -14,7 +14,6 @@
 
   Answers are saved in this browser only (see lib/storage.ts).
 */
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { OptionCard } from "@/components/OptionCard";
 import { PlanView } from "./PlanView";
@@ -66,11 +65,6 @@ function toggle<T>(list: T[], item: T): T[] {
   return [...list, item];
 }
 
-// Finds the label for an answer id, for the "so far" card.
-function labelFor(options: { id: string; label: string }[], id: string | null) {
-  return options.find((option) => option.id === id)?.label;
-}
-
 export function CheckIn() {
   const [profile, setProfile] = useState<Profile>(EMPTY_PROFILE);
   const [step, setStep] = useState(0); // 0, 1, 2 are questions. 3 is the plan.
@@ -110,49 +104,9 @@ export function CheckIn() {
   const canContinue = step !== 0 || profile.ageGroup !== null;
   const current = STEPS[step];
 
-  // What we show in the "so far" card.
-  const ageLabel = labelFor(AGE_OPTIONS, profile.ageGroup);
-  const symptomLabels = profile.symptoms.map((id) => labelFor(SYMPTOM_OPTIONS, id)).filter(Boolean);
-
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-5 pt-4 md:grid-cols-[0.8fr_1.2fr] md:gap-14 md:px-8 md:pt-10">
-      {/* ---------- The photo panel ---------- */}
-      <aside className="self-start md:sticky md:top-24">
-        {/* One photo for the whole check-in: the "gut reset" plate, framed as a rounded tile.
-            (Each photo on the site is used in one place only.) */}
-        <div className="relative h-[12rem] overflow-hidden rounded-[2rem] bg-sage-soft md:h-[34rem]">
-          <Image
-            src="/images/apple-plate.jpg"
-            alt=""
-            width={368}
-            height={520}
-            priority
-            sizes="(min-width: 768px) 22rem, 40vw"
-            className="absolute bottom-3 right-3 top-3 h-[calc(100%-1.5rem)] w-auto rounded-[1.5rem] shadow-[0_20px_40px_-28px_rgba(62,47,37,0.5)] md:bottom-auto md:left-1/2 md:right-auto md:top-8 md:h-[68%] md:-translate-x-1/2"
-          />
-          {/* Big step number and name, in the corner of the panel. `key` replays the entrance on each step. */}
-          <div key={step} className="rise absolute bottom-0 left-0 p-6 md:p-8">
-            <p className="display text-[3.4rem] italic leading-none text-clay-deep md:text-[5rem]">0{step + 1}</p>
-            <p className="mt-1 text-[0.95rem] font-medium text-cocoa-soft">{current.short}</p>
-          </div>
-
-          {/* "So far": a frosted card that fills in as you answer. Wider screens only. */}
-          {(ageLabel || symptomLabels.length > 0) && (
-            <div className="glass notify-in absolute right-5 top-5 hidden max-w-[15rem] rounded-[1.2rem] px-4 py-3 md:block">
-              <p className="text-[0.95rem] font-medium text-cocoa-soft">So far</p>
-              <ul className="mt-1.5 space-y-1 text-[0.88rem] text-cocoa">
-                {ageLabel ? <li>Age: {ageLabel.toLowerCase()}</li> : null}
-                {symptomLabels.length > 0 ? (
-                  <li>
-                    {symptomLabels.length === 1 ? "1 thing" : `${symptomLabels.length} things`} you&apos;d like to feel better
-                  </li>
-                ) : null}
-              </ul>
-            </div>
-          )}
-        </div>
-      </aside>
-
+    <div className="mx-auto max-w-3xl px-5 pt-4 md:px-8 md:pt-10">
+      {/* One calm column. The progress bar and "Step x of 3" show where you are, so no side panel is needed. */}
       {/* ---------- The questions ---------- */}
       <div>
         {/* Progress: three labelled steps with a line that fills as you go. */}

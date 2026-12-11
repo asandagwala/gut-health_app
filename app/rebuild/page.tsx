@@ -173,17 +173,33 @@ export default function RebuildPage() {
 
       {/* ---------- 4. Welcome back ---------- */}
       <section id="welcome-back" className="mt-28 scroll-mt-24" aria-labelledby="welcome-title">
-        <div data-reveal>
-          <div>
+        {/* Heading on the left, the apple-shaped plate on the right (stacked on phones), like stage one. */}
+        <div className="grid gap-10 md:grid-cols-[1fr_18rem] md:items-end md:gap-14">
+          <div data-reveal>
             <h2 id="welcome-title" className="display text-[2.2rem] md:text-[2.8rem]">
               Then, <em className="text-clay-deep">welcome food back</em>
             </h2>
             <p className="mt-3 max-w-2xl text-cocoa-soft">
-              Over the next few weeks, at your own pace, bring back the high-FODMAP foods one family at a time. Try a small portion one day. The next day,
-              go back to your settle foods and notice how you feel. That way you know exactly which food did what. Then
-              move on to the next family when you&apos;re ready.
+              Over the next few weeks, at your own pace, bring back the high-FODMAP foods one family at a time. Try a
+              small portion one day. The next day, go back to your settle foods and notice how you feel. That way you
+              know exactly which food did what. Then move on to the next family when you&apos;re ready.
             </p>
           </div>
+
+          {/*
+            Apple and artichoke are harder foods worth bringing back; yoghurt and miso are ferments that
+            help. The photo has a white background, so it sits on a white rounded tile to look intentional.
+          */}
+          <figure data-reveal="zoom" className="overflow-hidden rounded-[1.75rem] bg-white p-4">
+            <Image
+              src="/images/gut-reset-plate.jpg"
+              alt="An apple-shaped plate with yoghurt, chia seeds, sliced green apple, artichoke hearts and a small bowl of miso"
+              width={680}
+              height={665}
+              sizes="(min-width: 768px) 18rem, 100vw"
+              className="mx-auto h-auto w-full max-w-[22rem]"
+            />
+          </figure>
         </div>
 
         {/* The food families, in a suggested order, set like a numbered list. */}
