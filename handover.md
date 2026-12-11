@@ -6,6 +6,14 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-12: Home is now the hero alone; its sections moved to the tabs they belong with
+Asanda asked for the home page to be just the hero. Nothing was redesigned; each section moved as it was:
+- **Home** (`app/page.tsx`): only `HeroVideo` (full-screen ferment-board photo, "Heal your gut with simple food."). Buttons: "Get started" / "See the plan" for new visitors, "Log today" / "Your plan" once set up. The "Your day" strip and the three step cards were removed (the Plan tab already covers both).
+- **Plan**: "Your gut knows where you grew up" with the region food lists sits in step 1, and "Happy gut, happy life." on the beach photo closes the page.
+- **Meals**: the word ribbon and the dark ancient grains band (sourdough photo) sit between the fridge ideas and the ferment recipes.
+- **How it works** (`/learn`, from More): Low FODMAP / high FODMAP with the plate, and "Did you know?".
+- **More**: opens on the sculpted linen photo with the title on it. The habits preview cards were dropped (the Habits page is the full version).
+
 ### 2026-12-12: The original home page is back, with the words cut down
 Asanda: the brief was to trim the information overload, not to replace the beautiful home page with something basic. So:
 - `app/page.tsx` is the original home page again (hero, word ribbon, three steps, "Happy gut, happy life." beach band, "Your gut knows where you grew up", Low/high FODMAP with the plate, "Did you know?", the dark ancient grains band, habits over sculpted linen). The design is unchanged; only the words were cut: one short line per idea, no long paragraphs, grain cards show just the name and a gluten note, habit cards just the time and title.
@@ -244,7 +252,7 @@ If we later want an App Store listing, we can wrap this, or rebuild the screens 
 | Gemini | Looks at kitchen photos and suggests meals | called only from `convex/scan.ts` |
 | Service worker | Shows notifications on the phone, even when the app is closed | `public/sw.js` |
 
-**The five tabs.** The bottom bar (`components/Navigation.tsx`) has Home (`app/page.tsx`, the designed home page plus the `YourDay` strip), Diary (`app/diary`), Plan (`app/plan`), Meals (`app/meals`) and More (`app/more`). Inner pages keep a tab lit: Setup, Reminders and Habits belong to More, and ferment recipes belong to Meals (the `BELONGS_TO` list).
+**The five tabs.** The bottom bar (`components/Navigation.tsx`) has Home (`app/page.tsx`, the full-screen hero only), Diary (`app/diary`), Plan (`app/plan`), Meals (`app/meals`) and More (`app/more`). Inner pages keep a tab lit: Setup, Reminders, Habits and How it works belong to More, and ferment recipes belong to Meals (the `BELONGS_TO` list).
 
 **What's saved on the device** (`lib/storage.ts`, all in localStorage): setup answers (`belly.profile.v1`), diary (`belly.diary.v1`), plan progress (`belly.plan.v1`), settings such as region (`belly.settings.v1`) and the weekly habit. Each is checked for the right shape when it's read, so broken data is ignored rather than crashing the app. Dates are stored as "YYYY-MM-DD" in local time (`lib/dates.ts`).
 

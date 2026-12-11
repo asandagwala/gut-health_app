@@ -25,6 +25,7 @@ const BELONGS_TO: Record<string, string> = {
   "/ferments": "/meals",
   "/reminders": "/more",
   "/habits": "/more",
+  "/learn": "/more",
   "/setup": "/more",
 };
 

@@ -232,11 +232,22 @@ export function PlanTracker() {
             </ul>
           </div>
 
-          {/* Extras that not everyone needs: tucked away, one tap to open. */}
-          <div className="border-t border-cocoa/15">
-            <Extra title="Foods from where you live">
+          {/* Start close to home: your gut is used to the food that grows near you.
+              (This section used to be on the home page.) */}
+          <section aria-labelledby="home-food-title" className="border-t border-cocoa/15 pt-8">
+            <h3 id="home-food-title" data-reveal className="display text-[2.2rem] leading-[1.05] md:text-[2.8rem]">
+              Your gut knows <em className="text-clay-deep">where you grew up</em>
+            </h3>
+            <p data-reveal className="mt-4 text-cocoa-soft">
+              Your gut bacteria are used to the food that grows near you. Start there, then add the rest slowly.
+            </p>
+            <div data-reveal className="mt-8">
               <RegionFoods />
-            </Extra>
+            </div>
+          </section>
+
+          {/* An extra that not everyone needs: tucked away, one tap to open. */}
+          <div className="border-t border-cocoa/15">
             <Extra title="Cooking without onion and garlic">
               <ul className="space-y-2 text-cocoa-soft">
                 {FLAVOUR_TIPS.map((tip) => (

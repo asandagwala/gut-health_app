@@ -2,10 +2,10 @@
   The Meals tab.
   1. A photo opening and a one-line promise.
   2. Meal ideas from what's in your fridge (KitchenScan: a photo or a typed list).
-  3. The ferment recipes, set like a menu. (The sourdough photo and the dark band
-     belong to the home page, so they aren't repeated here.)
+  3. The word ribbon and the dark ancient grains band (both moved here from the home page).
+  4. The ferment recipes, set like a menu.
 
-  Photo used here and nowhere else: bowl-in-hands.
+  Photos used here and nowhere else: bowl-in-hands, sourdough (in AncientGrains).
 */
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -13,6 +13,8 @@ import Link from "next/link";
 import { ScreenTitle } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { FERMENTS } from "@/lib/ferments";
+import { AncientGrains } from "@/components/AncientGrains";
+import { Marquee } from "@/components/motion/Marquee";
 import { KitchenScan } from "./KitchenScan";
 
 export const metadata: Metadata = { title: "Meals" };
@@ -48,8 +50,17 @@ export default function MealsPage() {
         </div>
       </div>
 
+      {/* ---------- The word ribbon and the ancient grains band ---------- */}
+      <div className="mt-20">
+        <Marquee
+          label="Simple food that helps"
+          items={["No food left behind", "Warm meals first", "Pumpkin and rice", "Small portions", "Beans, slowly", "Rooibos", "Chew slowly", "Sauerkraut"]}
+        />
+      </div>
+      <AncientGrains />
+
       {/* ---------- Ferments, set like a menu ---------- */}
-      <section id="ferments" className="mx-auto mt-20 max-w-3xl scroll-mt-20 px-5 md:px-8" aria-labelledby="ferments-title">
+      <section id="ferments" className="mx-auto mt-4 max-w-3xl scroll-mt-20 px-5 md:px-8" aria-labelledby="ferments-title">
         <h2 id="ferments-title" className="display text-[2.4rem] leading-[1.05] md:text-[3rem]">
           Slow food, <em className="text-clay-deep">made at home</em>
         </h2>
