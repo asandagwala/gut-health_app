@@ -6,6 +6,10 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-11: Region picker added to Rebuild
+- Asanda couldn't see where the client's "start with your own region" idea lived: it was only on the home page. Stage one (Settle) on `/rebuild` now opens with "Start with the food of home" and the same `RegionFoods` picker, followed by "Easy foods from anywhere" (the general list). The region's "Then bring back" list leads into stage two.
+- Not yet deployed.
+
 ### 2026-12-11: Working on main from now on
 - Asanda is the only one on this project, so all work now goes straight to `main`. `feature/v1-foundation` was fast-forwarded into `main` (no merge commit) and pushed. Vercel production deploys still need Asanda's yes.
 

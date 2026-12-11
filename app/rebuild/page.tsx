@@ -22,6 +22,7 @@ import Link from "next/link";
 import { PageIntro, Ornament } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { EASY_FOODS, FERMENT_SWAPS, FLAVOUR_TIPS, FOOD_FAMILIES } from "@/lib/rebuild";
+import { RegionFoods } from "@/components/RegionFoods";
 import { GutDiary } from "./GutDiary";
 
 export const metadata: Metadata = {
@@ -105,13 +106,32 @@ export default function RebuildPage() {
               Settle
             </h2>
             <p className="mt-3 max-w-2xl text-cocoa-soft">
-              Eat mostly from the list below. These are low-FODMAP foods: they have few of the sugars and fibres that
+              Eat mostly from the lists below. These are low-FODMAP foods: they have few of the sugars and fibres that
               ferment fast and cause gas. Keep portions normal, eat slowly, and drink plenty of water.
             </p>
           </div>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/*
+          The client's "start close to home" idea: your gut bacteria are used to the food you grew up
+          with, so stage one begins with the easy foods of your own region. The picker guesses the
+          region from the device's time zone, and people can change it.
+        */}
+        <div data-reveal className="mt-14">
+          <h3 className="display text-[1.7rem] md:text-[2rem]">Start with the food of home</h3>
+          <p className="mt-3 max-w-2xl text-cocoa-soft">
+            Your gut bacteria are used to the food you grew up with, so begin there. Choose your region to see its
+            easy foods, and the harder ones you&apos;ll bring back in stage two.
+          </p>
+          <div className="mt-8">
+            <RegionFoods />
+          </div>
+        </div>
+
+        <h3 data-reveal className="display mt-16 text-[1.7rem] md:text-[2rem]">
+          Easy foods from anywhere
+        </h3>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {EASY_FOODS.map((group, index) => (
             <div key={group.title} data-reveal style={stagger(index)} className="rounded-[1.5rem] bg-porcelain p-7 ring-1 ring-cocoa/5">
               <h3 className="display text-[1.45rem]">{group.title}</h3>
