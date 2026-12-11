@@ -8,7 +8,13 @@ export const metadata: Metadata = { title: "Diary" };
 export default function DiaryPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 pt-8 md:px-8 md:pt-12">
-      <ScreenTitle title="Diary">
+      <ScreenTitle
+        title={
+          <>
+            Your <em className="text-clay-deep">diary</em>
+          </>
+        }
+      >
         <p>Log how you felt and what you ate. It takes about 30 seconds, and it stays on this device.</p>
       </ScreenTitle>
       <div className="mt-8">

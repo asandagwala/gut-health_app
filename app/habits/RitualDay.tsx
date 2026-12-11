@@ -88,8 +88,8 @@ export function RitualDay() {
   return (
     <>
       {/* This week's ritual: the one thing they're focusing on */}
-      <section className="mx-auto max-w-3xl px-5 md:px-8" aria-live="polite">
-        <div className="relative z-10 mt-8 rounded-[1.6rem] bg-porcelain p-6 shadow-[0_30px_60px_-35px_rgba(62,47,37,0.5)] ring-1 ring-cocoa/5 md:p-8">
+      <section className="mx-auto max-w-4xl px-5 md:px-8" aria-live="polite">
+        <div className="relative z-10 mt-8 rounded-[1.6rem] bg-porcelain p-6 shadow-[0_30px_60px_-35px_rgba(62,47,37,0.5)] ring-1 ring-cocoa/5 md:-mt-14 md:p-8">
           {chosen ? (
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <div>
@@ -121,7 +121,7 @@ export function RitualDay() {
       </section>
 
       {/* The day, one moment at a time, like chapters. */}
-      <div className="mx-auto mt-12 max-w-6xl px-5 md:px-8">
+      <div className="mx-auto mt-20 max-w-6xl px-5 md:mt-28 md:px-8">
         {MOMENTS.map((moment, index) => {
           const rituals = RITUALS.filter((r) => r.when === moment.when);
           return (

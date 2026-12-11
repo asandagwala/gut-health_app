@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "More" };
 export default function MorePage() {
   return (
     <div className="mx-auto max-w-3xl px-5 pt-8 md:px-8 md:pt-12">
-      <ScreenTitle title="More" />
+      <ScreenTitle title={<>A little <em className="text-clay-deep">more</em></>} />
       <div className="mt-8">
         <MoreList />
       </div>

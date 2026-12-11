@@ -57,18 +57,19 @@ export function MoreList() {
     <div className="space-y-8">
       {GROUPS.map((group) => (
         <section key={group.title} aria-labelledby={`more-${group.title}`}>
-          <h2 id={`more-${group.title}`} className="label">
+          <h2 id={`more-${group.title}`} className="display text-[1.2rem] italic text-clay-deep">
             {group.title}
           </h2>
-          <ul className="mt-2 overflow-hidden rounded-[1.5rem] bg-porcelain ring-1 ring-cocoa/5">
-            {group.rows.map((row, index) => (
-              <li key={row.href} className={index > 0 ? "border-t border-cocoa/10" : ""}>
-                <Link href={row.href} className="flex min-h-16 items-center justify-between gap-4 px-5 py-3 transition hover:bg-oat/60">
+          {/* A menu: serif labels on fine rules, no boxes. */}
+          <ul className="mt-2 border-t border-cocoa/15">
+            {group.rows.map((row) => (
+              <li key={row.href} className="border-b border-cocoa/15">
+                <Link href={row.href} className="group flex min-h-16 items-center justify-between gap-4 py-4">
                   <span>
-                    <span className="block font-medium text-cocoa">{row.label}</span>
+                    <span className="display block text-[1.45rem] leading-tight text-cocoa">{row.label}</span>
                     <span className="block text-sm text-cocoa-soft">{row.hint}</span>
                   </span>
-                  <Icon name="arrow" className="h-5 w-5 shrink-0 text-cocoa-soft" />
+                  <Icon name="arrow" className="h-5 w-5 shrink-0 text-clay-deep transition group-hover:translate-x-1" />
                 </Link>
               </li>
             ))}
@@ -77,17 +78,17 @@ export function MoreList() {
       ))}
 
       <section aria-labelledby="more-data">
-        <h2 id="more-data" className="label">
+        <h2 id="more-data" className="display text-[1.2rem] italic text-clay-deep">
           Your data
         </h2>
-        <div className="mt-2 space-y-4 rounded-[1.5rem] bg-porcelain p-5 ring-1 ring-cocoa/5">
+        <div className="mt-2 space-y-4 border-t border-cocoa/15 pt-5">
           <label className="block">
-            <span className="font-medium text-cocoa">Where you live</span>
+            <span className="display text-[1.45rem] leading-tight text-cocoa">Where you live</span>
             <span className="block text-sm text-cocoa-soft">Food lists start with foods from your region.</span>
             <select
               value={region}
               onChange={(event) => chooseRegion(event.target.value)}
-              className="mt-3 min-h-12 w-full rounded-[1rem] border border-cocoa/15 bg-linen px-4 text-cocoa focus:border-clay-deep sm:max-w-xs"
+              className="mt-3 min-h-12 w-full rounded-[1rem] border border-cocoa/15 bg-porcelain px-4 text-cocoa focus:border-clay-deep sm:max-w-xs"
             >
               {REGIONS.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -96,7 +97,7 @@ export function MoreList() {
               ))}
             </select>
           </label>
-          <div className="border-t border-cocoa/10 pt-4">
+          <div className="border-t border-cocoa/15 pt-5">
             <p className="text-sm text-cocoa-soft">
               Your diary and answers are saved only on this device. We never see them.
             </p>

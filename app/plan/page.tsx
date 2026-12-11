@@ -8,11 +8,14 @@ export const metadata: Metadata = { title: "Plan" };
 export default function PlanPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 pt-8 md:px-8 md:pt-12">
-      <ScreenTitle title="Your plan">
-        <p>
-          Three steps to a calmer gut, without cutting food out for good. Go at your own pace. Your progress is saved on
-          this device.
-        </p>
+      <ScreenTitle
+        title={
+          <>
+            Your <em className="text-clay-deep">plan</em>
+          </>
+        }
+      >
+        <p>Three steps to a calmer gut. Go at your own pace.</p>
       </ScreenTitle>
       <div className="mt-8">
         <PlanTracker />

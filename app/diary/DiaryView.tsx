@@ -96,7 +96,7 @@ export function DiaryView() {
   return (
     <div className="space-y-10">
       {/* ---------- 1 and 2: the day and its log ---------- */}
-      <form onSubmit={save} className="rounded-[1.75rem] bg-porcelain p-5 ring-1 ring-cocoa/5 md:p-8">
+      <form onSubmit={save}>
         {/* Day switcher */}
         <div className="flex items-center justify-between gap-3">
           <button
@@ -107,10 +107,10 @@ export function DiaryView() {
           >
             <Icon name="arrow" className="h-4 w-4 rotate-180" />
           </button>
-          <h2 className="display text-center text-[1.6rem]" aria-live="polite">
+          <h2 className="display text-center text-[2rem] italic text-clay-deep" aria-live="polite">
             {friendlyDate(date)}
             {date === today || date === addDays(today, -1) ? (
-              <span className="block text-[0.9rem] text-cocoa-soft">{shortDate(date)}</span>
+              <span className="block text-[0.9rem] not-italic text-cocoa-soft">{shortDate(date)}</span>
             ) : null}
           </h2>
           <button
@@ -125,11 +125,11 @@ export function DiaryView() {
         </div>
 
         {/* The three scores */}
-        <div className="mt-8 space-y-7">
+        <div className="mt-6">
           {JOURNAL_SCALES.map((scale) => (
-            <fieldset key={scale.id}>
-              <legend className="text-[1.05rem] font-medium text-cocoa">{scale.question}</legend>
-              <div className="mt-3 grid grid-cols-5 gap-2 sm:max-w-sm">
+            <fieldset key={scale.id} className="border-t border-cocoa/15 py-6">
+              <legend className="float-left w-full display text-[1.45rem] leading-tight text-cocoa">{scale.question}</legend>
+              <div className="clear-both grid grid-cols-5 gap-2 pt-4 sm:max-w-sm">
                 {[1, 2, 3, 4, 5].map((score) => (
                   <label key={score} className="cursor-pointer">
                     <input
@@ -141,7 +141,7 @@ export function DiaryView() {
                       className="peer sr-only"
                     />
                     <span
-                      className="grid h-12 place-items-center rounded-[0.9rem] border border-cocoa/15 text-[1rem] transition
+                      className="display grid h-12 place-items-center rounded-full border border-cocoa/20 text-[1.2rem] transition
                       hover:border-cocoa/40 peer-checked:border-clay-deep peer-checked:bg-clay-deep peer-checked:text-porcelain
                       peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-clay-deep"
                     >
@@ -160,26 +160,28 @@ export function DiaryView() {
         </div>
 
         {/* What they ate, and anything else */}
-        <label className="mt-8 block">
-          <span className="text-[1.05rem] font-medium text-cocoa">What did you eat?</span>
+        <label className="block border-t border-cocoa/15 pt-6">
+          <span className="display text-[1.45rem] text-cocoa">What did you eat?</span>
           <textarea
             value={draft.ate}
             maxLength={200}
             rows={2}
             onChange={(event) => setDraft({ ...draft, ate: event.target.value })}
             placeholder="For example: oats porridge, pumpkin soup with rice"
-            className="mt-2 w-full resize-y rounded-[1rem] border border-cocoa/15 bg-linen px-4 py-3 text-cocoa placeholder:text-cocoa-soft/70 focus:border-clay-deep"
+            className="mt-3 w-full resize-y rounded-[1rem] border border-cocoa/15 bg-porcelain px-4 py-3 text-cocoa placeholder:text-cocoa-soft/70 focus:border-clay-deep"
           />
         </label>
         <label className="mt-5 block">
-          <span className="text-[1.05rem] font-medium text-cocoa">Anything else? (optional)</span>
+          <span className="display text-[1.45rem] text-cocoa">
+            Anything else? <span className="font-sans text-[0.95rem] text-cocoa-soft">(optional)</span>
+          </span>
           <input
             type="text"
             value={draft.note}
             maxLength={140}
             onChange={(event) => setDraft({ ...draft, note: event.target.value })}
             placeholder="For example: a bit gassy after lunch, better by evening"
-            className="mt-2 w-full rounded-[1rem] border border-cocoa/15 bg-linen px-4 py-3 text-cocoa placeholder:text-cocoa-soft/70 focus:border-clay-deep"
+            className="mt-3 w-full rounded-[1rem] border border-cocoa/15 bg-porcelain px-4 py-3 text-cocoa placeholder:text-cocoa-soft/70 focus:border-clay-deep"
           />
         </label>
 
@@ -204,7 +206,7 @@ export function DiaryView() {
 
       {/* ---------- 3: the last 7 days ---------- */}
       <section aria-labelledby="week-title">
-        <h2 id="week-title" className="display text-[1.6rem]">
+        <h2 id="week-title" className="display text-[1.9rem]">
           Last 7 days
         </h2>
         <p className="mt-1 text-sm text-cocoa-soft">The number is how your belly felt. Tap a day to open it.</p>
@@ -241,14 +243,14 @@ export function DiaryView() {
 
         {/* ---------- 4: averages ---------- */}
         {diary && average(diary, "belly", weekStart, today) !== null ? (
-          <dl className="mt-6 grid grid-cols-3 gap-3">
+          <dl className="mt-8 grid grid-cols-3 divide-x divide-cocoa/15 border-y border-cocoa/15 py-5">
             {JOURNAL_SCALES.map((scale) => {
               const now = average(diary, scale.id, weekStart, today);
               const before = average(diary, scale.id, previousStart, previousEnd);
               return (
-                <div key={scale.id} className="rounded-[1.25rem] bg-porcelain p-4 ring-1 ring-cocoa/5">
+                <div key={scale.id} className="px-3 first:pl-0">
                   <dt className="text-sm text-cocoa-soft">{scale.label}</dt>
-                  <dd className="display mt-1 text-[1.6rem]">{now ?? "–"}</dd>
+                  <dd className="display mt-1 text-[2.2rem] leading-none">{now ?? "–"}</dd>
                   {now !== null && before !== null ? (
                     <dd className="text-[0.8rem] text-cocoa-soft">
                       {now > before ? `Up from ${before}` : now < before ? `Down from ${before}` : "Same as the week before"}
@@ -264,10 +266,10 @@ export function DiaryView() {
       {/* ---------- 5: past days ---------- */}
       {pastDays.length > 0 ? (
         <section aria-labelledby="past-title">
-          <h2 id="past-title" className="display text-[1.6rem]">
+          <h2 id="past-title" className="display text-[1.9rem]">
             Past days
           </h2>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-4 border-t border-cocoa/15">
             {pastDays.map((day) => {
               const entry = diary!.entries[day];
               return (
@@ -278,10 +280,10 @@ export function DiaryView() {
                       openDay(day);
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
-                    className="w-full rounded-[1.25rem] bg-porcelain p-4 text-left ring-1 ring-cocoa/5 transition hover:ring-cocoa/20"
+                    className="w-full border-b border-cocoa/15 py-4 text-left transition hover:bg-porcelain/60"
                   >
                     <span className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="font-medium text-cocoa">{friendlyDate(day)}</span>
+                      <span className="display text-[1.25rem] text-cocoa">{friendlyDate(day)}</span>
                       <span className="text-sm text-cocoa-soft">
                         Belly {entry.belly}, energy {entry.energy}, sleep {entry.sleep}
                       </span>

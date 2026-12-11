@@ -10,7 +10,13 @@ export const metadata: Metadata = { title: "How it works" };
 export default function LearnPage() {
   return (
     <div className="mx-auto max-w-5xl px-5 pt-8 md:px-8 md:pt-12">
-      <ScreenTitle title="How it works" />
+      <ScreenTitle
+        title={
+          <>
+            How it <em className="text-clay-deep">works</em>
+          </>
+        }
+      />
 
       {/* Why we never cut food out for good: the client's exercise comparison. */}
       <section className="mt-8 max-w-2xl" aria-labelledby="why-title">

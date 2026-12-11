@@ -1,10 +1,7 @@
 import { TodayView } from "./TodayView";
 
-// The Today tab (the home screen). See TodayView for what it shows.
+// The Today tab (the home screen). TodayView sets its own width, because the
+// first-visit welcome runs edge to edge while the daily screen is a narrow column.
 export default function TodayPage() {
-  return (
-    <div className="mx-auto max-w-3xl px-5 pt-8 md:px-8 md:pt-12">
-      <TodayView />
-    </div>
-  );
+  return <TodayView />;
 }

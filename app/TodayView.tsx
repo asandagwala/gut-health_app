@@ -2,13 +2,17 @@
 /*
   The Today tab: the screen people see every time they open the app.
 
-  Like a fitness app's home screen, it answers three questions at a glance:
-  1. Have I logged today? (and a big button to do it)
-  2. What should I do in my plan right now?
-  3. Where do I go for meal ideas, my daily habit, reminders?
+  Two versions:
+  - First visit (nothing saved yet): <Welcome />, a full-screen photo opening, the three steps
+    in a line each, and "Happy gut, happy life." on the beach photo. One clear button: Get started.
+  - Every visit after that: the daily screen, laid out like a magazine cover rather than a dashboard.
+    Date and greeting, a cover photo, then three quiet sections divided by fine lines:
+    1. Have I logged today? (and the button to do it)
+    2. What should I do in my plan right now? (on the sculpted linen photo)
+    3. Where else can I go? (a menu-style list)
 
-  First-time visitors (nothing saved yet) see a short welcome with one button instead.
-  Everything is read from this device only (lib/storage.ts).
+  Photos used here and nowhere else: ferment-board, beach-twirl, pumpkin-close, sculpted-linen.
+  Everything shown is read from this device only (lib/storage.ts).
 */
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -24,23 +28,25 @@ import {
   type PlanProgress,
 } from "@/lib/storage";
 import { addDays, daysBetween, fromDateString, todayString } from "@/lib/dates";
-import { Icon, type IconName } from "@/components/Icon";
+import { Icon } from "@/components/Icon";
+import { ButtonLink } from "@/components/ui";
+import { Parallax } from "@/components/motion/Parallax";
 
 type Saved = { diary: Diary | null; plan: PlanProgress | null; ritual: ChosenRitual | null; hasProfile: boolean };
 
-// "Good morning" and friends, from the device's clock.
-function greeting(): string {
+// "morning", "afternoon" or "evening", from the device's clock.
+function partOfDay(): string {
   const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 17) return "Good afternoon";
-  return "Good evening";
+  if (hour < 12) return "morning";
+  if (hour < 17) return "afternoon";
+  return "evening";
 }
 
-// The three shortcuts at the bottom of Today.
-const SHORTCUTS: { href: string; label: string; icon: IconName }[] = [
-  { href: "/meals", label: "Meal ideas from my fridge", icon: "camera" },
-  { href: "/habits", label: "Pick a daily habit", icon: "sun" },
-  { href: "/reminders", label: "Set reminders", icon: "bell" },
+// The menu at the bottom of Today: plain rows, like a restaurant menu.
+const SHORTCUTS: { href: string; label: string; hint: string }[] = [
+  { href: "/meals", label: "Meal ideas", hint: "From what's in your fridge" },
+  { href: "/habits", label: "Daily habits", hint: "One small thing this week" },
+  { href: "/reminders", label: "Reminders", hint: "A gentle nudge at times you choose" },
 ];
 
 export function TodayView() {
@@ -57,7 +63,7 @@ export function TodayView() {
     });
   }, []);
 
-  if (!saved) return <div className="min-h-[60vh]" aria-busy="true" />;
+  if (!saved) return <div className="min-h-[80vh]" aria-busy="true" />;
 
   const isNew = !saved.hasProfile && !saved.plan && !saved.diary;
   if (isNew) return <Welcome />;
@@ -66,36 +72,65 @@ export function TodayView() {
   const todayEntry = saved.diary?.entries[today];
   const lastSeven = Array.from({ length: 7 }, (_, index) => addDays(today, index - 6));
   const loggedThisWeek = lastSeven.filter((day) => saved.diary?.entries[day]).length;
+  const dateLine = fromDateString(today).toLocaleDateString("en-ZA", { weekday: "long", day: "numeric", month: "long" });
 
   return (
-    <div className="space-y-5">
-      <h1 className="display rise text-[2.2rem] leading-tight md:text-[2.8rem]">{greeting()}</h1>
+    <div className="mx-auto max-w-3xl px-5 pt-8 md:px-8 md:pt-12">
+      {/* ---------- The cover: date, greeting, photo ---------- */}
+      <header className="rise">
+        <p className="text-cocoa-soft">{dateLine}</p>
+        <h1 className="display mt-1 text-[2.8rem] leading-[1.05] md:text-[3.6rem]">
+          Good <em className="text-clay-deep">{partOfDay()}</em>
+        </h1>
+      </header>
+      <figure className="rise mt-6 overflow-hidden rounded-[2rem]" style={{ animationDelay: "120ms" }}>
+        <Image
+          src="/images/pumpkin-close.jpg"
+          alt="A bowl of green pumpkin seeds"
+          width={736}
+          height={360}
+          priority
+          sizes="(min-width: 768px) 44rem, 100vw"
+          className="aspect-[2/1] h-auto w-full object-cover"
+        />
+      </figure>
 
       {/* ---------- 1. Today's diary ---------- */}
-      <section aria-labelledby="today-log" className="rounded-[1.75rem] bg-porcelain p-5 ring-1 ring-cocoa/5 md:p-7">
-        <h2 id="today-log" className="font-medium text-cocoa-soft">
+      <section aria-labelledby="today-log" className="mt-10 border-t border-cocoa/15 pt-6">
+        <h2 id="today-log" className="text-cocoa-soft">
           Today&apos;s diary
         </h2>
         {todayEntry ? (
-          <>
-            <p className="display mt-1 text-[1.5rem]">
-              Belly {todayEntry.belly}, energy {todayEntry.energy}, sleep {todayEntry.sleep}
-            </p>
-            <Link href="/diary" className="mt-3 inline-block text-clay-deep underline underline-offset-4">
+          <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+            {/* Three scores side by side, set large like the numbers in a magazine spread. */}
+            <dl className="flex gap-8">
+              {(["belly", "energy", "sleep"] as const).map((key) => (
+                <div key={key}>
+                  <dt className="text-sm capitalize text-cocoa-soft">{key}</dt>
+                  <dd className="display text-[2.4rem] leading-none">
+                    {todayEntry[key]}
+                    <span className="text-[1rem] text-cocoa-soft">/5</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/diary" className="text-clay-deep underline underline-offset-4">
               Edit today
             </Link>
-          </>
+          </div>
         ) : (
-          <>
-            <p className="display mt-1 text-[1.5rem]">How do you feel today?</p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
+            <p className="display text-[1.8rem] leading-tight">
+              How do you <em>feel</em> today?
+            </p>
             <Link
               href="/diary"
-              className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-clay-deep px-6 font-medium text-porcelain transition hover:bg-cocoa"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-clay-deep px-6 font-medium text-porcelain transition hover:bg-cocoa"
             >
               <Icon name="plus" className="h-4 w-4" />
               Log today
             </Link>
-          </>
+          </div>
         )}
 
         {/* The week at a glance: a filled dot for each day logged. */}
@@ -104,8 +139,7 @@ export function TodayView() {
             {lastSeven.map((day) => (
               <li
                 key={day}
-                title={fromDateString(day).toLocaleDateString("en-ZA", { weekday: "short" })}
-                className={`h-2.5 w-2.5 rounded-full ${saved.diary?.entries[day] ? "bg-clay-deep" : "bg-cocoa/15"}`}
+                className={`h-2 w-2 rounded-full ${saved.diary?.entries[day] ? "bg-clay-deep" : "bg-cocoa/15"}`}
               />
             ))}
           </ol>
@@ -113,39 +147,43 @@ export function TodayView() {
         </div>
       </section>
 
-      {/* ---------- 2. Your plan, right now ---------- */}
-      <section aria-labelledby="today-plan" className="rounded-[1.75rem] bg-oat p-5 md:p-7">
-        <h2 id="today-plan" className="font-medium text-cocoa-soft">
-          Your plan
-        </h2>
-        <PlanNow plan={saved.plan} />
+      {/* ---------- 2. Your plan, on the sculpted linen photo ---------- */}
+      <section aria-labelledby="today-plan" className="relative mt-10 overflow-hidden rounded-[2rem]">
+        <Image src="/images/sculpted-linen.jpg" alt="" fill sizes="(min-width: 768px) 44rem, 100vw" className="object-cover" />
+        {/* A pale wash over the fabric keeps the words easy to read. */}
+        <div className="absolute inset-0 bg-linen/70" />
+        <div className="relative px-6 py-10 md:px-10 md:py-12">
+          <h2 id="today-plan" className="text-cocoa-soft">
+            Your plan
+          </h2>
+          <PlanNow plan={saved.plan} />
+        </div>
       </section>
 
       {/* This week's habit, if they picked one. */}
       {saved.ritual ? (
-        <Link
-          href="/habits"
-          className="flex items-center justify-between gap-4 rounded-[1.75rem] bg-porcelain p-5 ring-1 ring-cocoa/5 transition hover:ring-cocoa/25 md:p-7"
-        >
-          <span>
-            <span className="block font-medium text-cocoa-soft">This week&apos;s habit</span>
-            <span className="display mt-1 block text-[1.4rem]">{saved.ritual.title}</span>
-          </span>
-          <Icon name="arrow" className="h-5 w-5 shrink-0 text-clay-deep" />
-        </Link>
+        <section aria-labelledby="today-habit" className="mt-10 border-t border-cocoa/15 pt-6">
+          <h2 id="today-habit" className="text-cocoa-soft">
+            This week&apos;s habit
+          </h2>
+          <Link href="/habits" className="group mt-1 flex items-center justify-between gap-4">
+            <span className="display text-[1.8rem] leading-tight">{saved.ritual.title}</span>
+            <Icon name="arrow" className="h-5 w-5 shrink-0 text-clay-deep transition group-hover:translate-x-1" />
+          </Link>
+        </section>
       ) : null}
 
-      {/* ---------- 3. Shortcuts ---------- */}
-      <nav aria-label="Shortcuts">
-        <ul className="grid gap-2 sm:grid-cols-3">
+      {/* ---------- 3. The menu ---------- */}
+      <nav aria-label="Shortcuts" className="mt-10 border-t border-cocoa/15">
+        <ul>
           {SHORTCUTS.map((shortcut) => (
-            <li key={shortcut.href}>
-              <Link
-                href={shortcut.href}
-                className="flex min-h-14 items-center gap-3 rounded-[1.25rem] bg-porcelain px-4 py-3 ring-1 ring-cocoa/5 transition hover:ring-cocoa/25"
-              >
-                <Icon name={shortcut.icon} className="h-5 w-5 shrink-0 text-clay-deep" />
-                <span className="text-cocoa">{shortcut.label}</span>
+            <li key={shortcut.href} className="border-b border-cocoa/10">
+              <Link href={shortcut.href} className="group flex min-h-16 items-center justify-between gap-4 py-4">
+                <span>
+                  <span className="display block text-[1.35rem] leading-tight">{shortcut.label}</span>
+                  <span className="block text-sm text-cocoa-soft">{shortcut.hint}</span>
+                </span>
+                <Icon name="arrow" className="h-5 w-5 shrink-0 text-clay-deep transition group-hover:translate-x-1" />
               </Link>
             </li>
           ))}
@@ -155,101 +193,140 @@ export function TodayView() {
   );
 }
 
-// What to do in the plan today, in one or two lines and one link.
+// What to do in the plan today: the step, one line of advice, one link.
 function PlanNow({ plan }: { plan: PlanProgress | null }) {
-  if (!plan) {
-    return (
-      <>
-        <p className="display mt-1 text-[1.5rem]">You haven&apos;t started yet.</p>
-        <p className="mt-1 text-cocoa-soft">It begins with a week of simple, warm meals.</p>
-        <PlanLink>See the plan</PlanLink>
-      </>
-    );
-  }
+  let title = "You haven't started yet";
+  let advice = "It begins with a week of simple, warm meals.";
+  let link = "See the plan";
 
-  if (plan.step === 1) {
+  if (plan?.step === 1) {
     const day = daysBetween(plan.startedOn, todayString()) + 1;
-    return (
-      <>
-        <p className="display mt-1 text-[1.5rem]">
-          Step 1: {STEP_NAMES[1]}, day {day}
-        </p>
-        <p className="mt-1 text-cocoa-soft">
-          {day >= 7 ? "Feeling calmer? You can move on to step 2." : "Keep meals warm, simple and cooked."}
-        </p>
-        <PlanLink>{day >= 7 ? "Go to step 2" : "See what to eat"}</PlanLink>
-      </>
-    );
-  }
-
-  if (plan.step === 2) {
+    title = STEP_NAMES[1];
+    advice =
+      day >= 7
+        ? `Day ${day}. Feeling calmer? You can move on to step 2.`
+        : `Day ${day} of about 7. Keep meals warm, simple and cooked.`;
+    link = day >= 7 ? "Go to step 2" : "See what to eat";
+  } else if (plan?.step === 2) {
     const next = FOOD_FAMILIES.find((family) => !plan.families[family.family]);
-    return (
-      <>
-        <p className="display mt-1 text-[1.5rem]">Step 2: {STEP_NAMES[2]}</p>
-        <p className="mt-1 text-cocoa-soft">
-          {next ? `Next to try: ${next.family.toLowerCase()}. ${next.tryThis}` : "You've tried every food group. Well done."}
-        </p>
-        <PlanLink>{next ? "Mark how it went" : "Go to step 3"}</PlanLink>
-      </>
-    );
+    title = STEP_NAMES[2];
+    advice = next ? `Next to try: ${next.family.toLowerCase()}. ${next.tryThis}` : "You've tried every food group. Well done.";
+    link = next ? "Mark how it went" : "Go to step 3";
+  } else if (plan?.step === 3) {
+    title = STEP_NAMES[3];
+    advice = "Add one fermented food this week, like sauerkraut or kefir.";
+    link = "See fermented swaps";
   }
 
   return (
     <>
-      <p className="display mt-1 text-[1.5rem]">Step 3: {STEP_NAMES[3]}</p>
-      <p className="mt-1 text-cocoa-soft">Add one fermented food this week, like sauerkraut or kefir.</p>
-      <PlanLink>See fermented swaps</PlanLink>
+      {plan ? <p className="display mt-3 text-[1.2rem] italic text-clay-deep">Step {plan.step}</p> : null}
+      <p className="display mt-1 text-[2rem] leading-tight md:text-[2.4rem]">{title}</p>
+      <p className="mt-2 max-w-md text-cocoa">{advice}</p>
+      <Link
+        href="/plan"
+        className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-cocoa/25 bg-porcelain/70 px-5 font-medium text-cocoa transition hover:bg-porcelain"
+      >
+        {link}
+        <Icon name="arrow" className="h-4 w-4" />
+      </Link>
     </>
   );
 }
 
-function PlanLink({ children }: { children: React.ReactNode }) {
-  return (
-    <Link href="/plan" className="mt-3 inline-flex items-center gap-2 text-clay-deep underline underline-offset-4">
-      {children}
-      <Icon name="arrow" className="h-4 w-4" />
-    </Link>
-  );
-}
+// The three steps, as the welcome describes them.
+const WELCOME_STEPS = [
+  { title: "Calm your gut", text: "A week of warm, simple, cooked meals." },
+  { title: "Bring foods back", text: "One food group at a time, in small amounts." },
+  { title: "Ferment and keep going", text: "Fermented foods for the ones that still bother you." },
+];
 
-// The first-visit screen: what this is, in two sentences, and one button.
+// The first-visit screen: a full-screen opening, the three steps, and the beach band.
 function Welcome() {
   return (
-    <div className="grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-12">
-      <div className="rise">
-        <h1 className="display text-[2.6rem] leading-[1.05] md:text-[3.6rem]">
-          Heal your gut with <em className="text-clay-deep">simple food.</em>
-        </h1>
-        <p className="mt-4 max-w-md text-[1.08rem] text-cocoa-soft">
-          Eat warm, simple meals for a week. Then bring everyday foods back one at a time, and log how you feel. No
-          strict diet, and no cutting foods out for good.
-        </p>
-        <div className="mt-7 flex flex-wrap items-center gap-4">
-          <Link
-            href="/setup"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-clay-deep px-7 font-medium text-porcelain transition hover:bg-cocoa"
-          >
-            Get started
-            <Icon name="arrow" className="h-4 w-4" />
-          </Link>
-          <Link href="/plan" className="text-cocoa-soft underline underline-offset-4 hover:text-cocoa">
-            Look around first
-          </Link>
-        </div>
-        <p className="mt-4 text-sm text-cocoa-soft">Setting up takes about a minute. Your answers stay on this device.</p>
-      </div>
-      <figure className="rise overflow-hidden rounded-[2rem]">
+    <>
+      {/* Full screen below the 4rem header. "svh" ignores the phone's sliding address bar.
+          The flat cocoa shade keeps the white headline easy to read on the photo. */}
+      <section className="relative h-[calc(100svh-4rem)] min-h-[34rem] overflow-hidden bg-cocoa text-porcelain">
         <Image
-          src="/images/bowl-in-hands.jpg"
-          alt="Hands holding a bowl of salmon, tomatoes, broccoli and lime"
-          width={736}
-          height={345}
+          src="/images/ferment-board.jpg"
+          alt=""
+          fill
           priority
-          sizes="(min-width: 768px) 28rem, 100vw"
-          className="h-auto w-full"
+          sizes="100vw"
+          className="kenburns object-cover object-[50%_45%]"
         />
-      </figure>
-    </div>
+        <div className="absolute inset-0 bg-cocoa/55" />
+        <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-28 md:px-8 md:pb-20">
+          <h1 className="display rise max-w-3xl text-[2.8rem] leading-[1.05] sm:text-[3.8rem] lg:text-[5rem]">
+            Heal your gut with <em className="text-[#f0c9a8]">simple food.</em>
+          </h1>
+          <p className="rise mt-5 max-w-md text-[1.08rem] text-porcelain/85" style={{ animationDelay: "120ms" }}>
+            Eat warm, simple meals for a week. Then bring everyday foods back, one at a time, and notice how you feel.
+          </p>
+          <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: "200ms" }}>
+            <ButtonLink href="/setup">Get started</ButtonLink>
+            <ButtonLink href="/plan" variant="onDark">
+              Look around first
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      {/* The three steps, each a line, divided by fine rules. */}
+      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24" aria-labelledby="welcome-steps">
+        <h2 id="welcome-steps" data-reveal className="display max-w-xl text-[2.2rem] leading-tight md:text-[2.8rem]">
+          No strict diet. <em className="text-clay-deep">Just three steps.</em>
+        </h2>
+        <ol className="mt-10 grid gap-8 md:grid-cols-3">
+          {WELCOME_STEPS.map((step, index) => (
+            <li
+              key={step.title}
+              data-reveal
+              style={{ "--delay": `${index * 140}ms` } as React.CSSProperties}
+              className="border-t border-cocoa/15 pt-5"
+            >
+              <h3 className="display text-[1.6rem] leading-tight">{step.title}</h3>
+              <p className="mt-2 text-cocoa-soft">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Happy gut, happy life. The words sit in the open sky, so they never cover the dancer. */}
+      <section className="mx-auto max-w-6xl px-3 md:px-8">
+        <Parallax strength={50} className="h-[26rem] rounded-[2rem] md:h-[34rem]">
+          <Image
+            src="/images/beach-twirl.jpg"
+            alt="A woman twirling on the beach at sunset, arms open"
+            fill
+            sizes="(min-width: 1152px) 72rem, 100vw"
+            className="object-cover object-[55%_100%]"
+          />
+          <div className="absolute inset-x-0 top-0 px-6 pt-20 text-center md:pt-24">
+            <p data-reveal className="display text-[2.6rem] text-cocoa sm:text-[3.2rem] md:text-[4.4rem]">
+              Happy gut,
+            </p>
+            <p
+              data-reveal
+              style={{ "--delay": "350ms" } as React.CSSProperties}
+              className="mt-1 font-[family-name:var(--font-script)] text-[3rem] leading-tight text-clay-deep sm:text-[3.8rem] md:text-[5.4rem]"
+            >
+              happy life.
+            </p>
+          </div>
+        </Parallax>
+      </section>
+
+      {/* One last, quiet invitation. */}
+      <section className="mx-auto max-w-6xl px-5 py-16 text-center md:px-8">
+        <p data-reveal className="text-cocoa-soft">
+          Setting up takes about a minute. Your answers stay on this device.
+        </p>
+        <div data-reveal className="mt-5 flex justify-center">
+          <ButtonLink href="/setup">Get started</ButtonLink>
+        </div>
+      </section>
+    </>
   );
 }

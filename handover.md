@@ -6,6 +6,17 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-12: Editorial design brought back into the five tabs
+The five-tab rebuild had turned most screens into plain stacked cards and dropped the photo heroes. Asanda rightly called this out. The structure stays; the look is back:
+- **Welcome** (first visit, on Today): full-screen ferment-board opening, the three steps on fine rules, and "Happy gut, happy life." on the beach photo (with parallax).
+- **Today**: date and "Good morning" in Bodoni, the pumpkin-seed photo as a cover, diary scores set large, the plan on the sculpted linen photo, shortcuts as a menu list.
+- **Plan**: chapter-style tabs with a fine underline, a large photo opening each step, serif headings with an italic turn, food lists set like a menu (no boxes).
+- **Meals**: bowl-in-hands photo opening, and the ferment recipes on the dark cocoa band with the sourdough photo (the one dark moment in the app).
+- **Habits**: the original sunrise hero is back as it was.
+- **Diary** and **More**: open journal page and menu-style rows instead of boxes.
+- Restored photos: beach-twirl, ferment-board, pumpkin-close, sculpted-linen, sourdough; and `components/motion/Parallax.tsx`.
+- Design rule going forward: usability changes must not strip the photos, serif headings and fine-rule layouts. Boxes only where something is a real control.
+
 ### 2026-12-12: Rebuilt as a simple five-tab app, with simple healing food
 Feedback: the app looked pretty but was hard to use, the menu and wording made no sense, the foods were too "health-trendy", and there was too much information. We reorganised it like a simple tracking app (think MyFitnessPal):
 - **Five tabs:** Today, Diary, Plan, Meals, More. The old home page, Rebuild, Kitchen, Ferments list and Rituals pages are gone or folded in.
@@ -17,7 +28,7 @@ Feedback: the app looked pretty but was hard to use, the menu and wording made n
 - **More:** Reminders, Daily habits, Your answers and tips, How it works (FODMAP explainer and "Did you know"), your region, and "Clear all my data".
 - Old addresses (`/check-in`, `/rebuild`, `/kitchen`, `/rituals`, `/ferments`) redirect to the new pages (`next.config.ts`).
 - Deleted unused parts: HeroVideo, PhotoHero, AncientGrains, Marquee, Parallax, Bubbles, `lib/grains.ts`.
-- Removed photos nothing uses any more: beach-twirl, ferment-board, pumpkin-close, sculpted-linen, sourdough. To get one back: `git checkout <older commit> -- public/images/<name>.jpg`.
+- Removed photos nothing used at the time (all restored in the next entry).
 - Not deployed yet.
 
 ### 2026-12-12: Kitchen: type what's in your fridge, and a working Gemini model
@@ -263,6 +274,7 @@ The home page also shows a "note for today" card, picked on the device, which wo
 
 All motion lives in `components/motion/` and the "Motion" block at the end of `app/globals.css`.
 - **Scroll reveals:** add `data-reveal` to any element and it eases in when scrolled into view. `data-reveal="fade"` or `"zoom"` change the style, and `style={{ "--delay": "200ms" }}` staggers it. `RevealObserver` (mounted in `app/layout.tsx`) does the watching. Elements are only hidden once that script runs, so nothing disappears if JavaScript fails.
+- **Parallax:** wrap a photo in `<Parallax>` (`components/motion/Parallax.tsx`) and it drifts slightly slower than the page. Used once, on the welcome's beach band.
 - **Ken Burns:** the `kenburns` class gives a photo a slow zoom-out.
 - Everything switches off for people who set "reduce motion" on their device.
 
