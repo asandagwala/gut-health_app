@@ -71,7 +71,8 @@ export function saveRitual(ritual: ChosenRitual | null): void {
 
 const DIARY_KEY = "belly.diary.v1";
 
-export type DiaryEntry = { belly: number; energy: number; sleep: number; note: string };
+// "ate" is a short free-text list of what they ate, so they can spot links between food and feelings.
+export type DiaryEntry = { belly: number; energy: number; sleep: number; ate: string; note: string };
 export type Diary = { startedOn: string; entries: Record<string, DiaryEntry> }; // entries are keyed by date, "YYYY-MM-DD"
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -97,6 +98,7 @@ export function loadDiary(): Diary | null {
         belly: cleanScore(entry.belly),
         energy: cleanScore(entry.energy),
         sleep: cleanScore(entry.sleep),
+        ate: String(entry.ate ?? "").slice(0, 200), // older entries have no "ate", so it becomes ""
         note: String(entry.note ?? "").slice(0, 140),
       };
     }
@@ -112,6 +114,87 @@ export function saveDiary(diary: Diary | null): void {
     else window.localStorage.removeItem(DIARY_KEY);
   } catch {
     // Storage unavailable: the diary just won't be remembered.
+  }
+}
+
+// ---------- Plan progress ----------
+// Which step of the plan someone is on, and how each food family went when they brought it back.
+
+const PLAN_KEY = "belly.plan.v1";
+
+export type PlanStep = 1 | 2 | 3; // 1 calm your gut, 2 bring foods back, 3 ferment and keep going
+export type FamilyResult = "fine" | "bothered";
+export type PlanProgress = {
+  step: PlanStep;
+  startedOn: string; // the day they started step 1, "YYYY-MM-DD"
+  families: Record<string, { result: FamilyResult; triedOn: string }>; // keyed by family name
+};
+
+export function loadPlan(): PlanProgress | null {
+  try {
+    const raw = window.localStorage.getItem(PLAN_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<PlanProgress>;
+    // Check the shape before trusting it, like the diary.
+    const step = parsed.step === 2 || parsed.step === 3 ? parsed.step : 1;
+    if (typeof parsed.startedOn !== "string" || !DATE_PATTERN.test(parsed.startedOn)) return null;
+    const families: PlanProgress["families"] = {};
+    for (const [name, value] of Object.entries(parsed.families ?? {})) {
+      if (!value || (value.result !== "fine" && value.result !== "bothered")) continue;
+      if (typeof value.triedOn !== "string" || !DATE_PATTERN.test(value.triedOn)) continue;
+      families[name.slice(0, 60)] = { result: value.result, triedOn: value.triedOn };
+    }
+    return { step, startedOn: parsed.startedOn, families };
+  } catch {
+    return null;
+  }
+}
+
+export function savePlan(plan: PlanProgress | null): void {
+  try {
+    if (plan) window.localStorage.setItem(PLAN_KEY, JSON.stringify(plan));
+    else window.localStorage.removeItem(PLAN_KEY);
+  } catch {
+    // Storage unavailable: progress just won't be remembered.
+  }
+}
+
+// ---------- Settings ----------
+
+const SETTINGS_KEY = "belly.settings.v1";
+
+export type Settings = { region: string | null }; // a region id from lib/rebuild.ts, or null if not chosen
+
+export function loadSettings(): Settings {
+  try {
+    const raw = window.localStorage.getItem(SETTINGS_KEY);
+    const parsed = raw ? (JSON.parse(raw) as Partial<Settings>) : {};
+    const region = typeof parsed.region === "string" ? parsed.region.slice(0, 40) : null;
+    return { region };
+  } catch {
+    return { region: null };
+  }
+}
+
+export function saveSettings(settings: Settings): void {
+  try {
+    window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  } catch {
+    // Storage unavailable.
+  }
+}
+
+// ---------- Clear everything ----------
+
+// Removes everything this app has saved on this device (used by "Clear all my data" in More).
+// The device ID stays, because it only protects the daily photo limit and holds no personal data.
+export function clearAllData(): void {
+  for (const key of [PROFILE_KEY, RITUAL_KEY, DIARY_KEY, PLAN_KEY, SETTINGS_KEY]) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      // Nothing to do.
+    }
   }
 }
 

@@ -36,7 +36,7 @@ export default async function FermentPage({ params }: Props) {
           }`}
         >
           <div>
-            <Link href="/ferments" className="inline-flex items-center gap-2 text-[0.95rem] font-medium text-cocoa-soft hover:text-cocoa">
+            <Link href="/meals#ferments" className="inline-flex items-center gap-2 text-[0.95rem] font-medium text-cocoa-soft hover:text-cocoa">
               <Icon name="arrow" className="h-4 w-4 rotate-180" />
               All ferments
             </Link>

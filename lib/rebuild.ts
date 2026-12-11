@@ -1,75 +1,61 @@
 /*
-  The content for "Rebuild", the heart of the app.
+  The content for the Plan, the heart of the app.
 
-  The idea, in plain words. It is not a quick fix or a challenge with an end date.
-  It's a way of eating that people move through at their own pace:
-  - Settle: eat mostly low-FODMAP foods for about a week. These are foods most guts break
-    down easily, so bloating and cramps calm down.
-  - Welcome back: bring the harder, high-FODMAP foods back one family at a time, in small
-    portions, with a rest day after each to see how you feel. This takes a few weeks.
-  - Ferment and keep going: lean on fermented versions of the foods that are still hard,
-    and keep adding variety for good.
+  The thinking, in plain words. Healing the gut starts with simple eating, the way
+  grandmothers and traditional food healers have always done it: warm, cooked, plain food
+  from close to home, eaten slowly at regular times. Nothing fancy, nothing you need a
+  speciality shop for.
 
-  What is FODMAP? A group of carbohydrates (types of sugar and fibre) that some guts find
-  hard to break down. The letters stand for Fermentable Oligosaccharides, Disaccharides,
-  Monosaccharides And Polyols. "High FODMAP" foods have lots of them, "low" have few.
+  Three steps, at your own pace:
+  1. Calm your gut: about a week of simple, warm, cooked meals that are easy to digest.
+     (Most of these are also "low FODMAP": low in the sugars and fibres that cause gas.)
+  2. Bring foods back: everyday foods like onion, beans and bread come back one group at a
+     time, in small portions, so you can see what your gut is ready for. Nothing is cut out
+     for good, because the good bacteria in your gut live on these foods.
+  3. Ferment and keep going: fermented foods like sauerkraut and kefir make hard foods
+     easier, and you keep eating a wide mix of plants.
 
-  Why we don't stay low for long: the bacteria in our gut live on exactly these foods.
-  Cutting them out for months starves the very bacteria we want to grow.
-
-  Portions are rough household measures, kept small on purpose. Some foods (like butternut)
-  are only low FODMAP in a small serving. If you change a food here, check it against a
-  trusted FODMAP list (Monash University's app is the standard one).
-
-  Everything here is plain data, so the pages stay simple and the words are easy to edit.
+  Keep the lists short. People should be able to read a list in a few seconds and cook from it
+  tonight. Everything here is plain data, so the pages stay simple and the words are easy to edit.
 */
 
-// ---------- Settle: foods your gut finds easy ----------
+// The three steps' names, used by Today and Plan so they always match.
+export const STEP_NAMES = {
+  1: "Calm your gut",
+  2: "Bring foods back",
+  3: "Ferment and keep going",
+} as const;
+
+// ---------- Step 1: calm your gut ----------
 
 export type FoodGroup = { title: string; foods: string[] };
 
-export const EASY_FOODS: FoodGroup[] = [
-  {
-    title: "Vegetables",
-    foods: [
-      "Pumpkin",
-      "Sweet potato (half a cup)",
-      "Butternut (a quarter cup)",
-      "Carrots",
-      "Baby spinach",
-      "Green beans",
-      "Tomatoes",
-      "Cucumber",
-      "Red pepper",
-      "Courgette or zucchini (half a cup)",
-    ],
-  },
-  {
-    title: "Grains and starches",
-    foods: ["Rice, brown or white", "Oats (half a cup)", "Potatoes", "Quinoa", "Sorghum", "Millet", "Buckwheat"],
-  },
-  {
-    title: "Fruit",
-    foods: ["Oranges and mandarins", "Firm bananas", "Strawberries", "Pineapple", "Grapes", "Kiwi", "Blueberries"],
-  },
-  {
-    title: "Protein and dairy",
-    foods: ["Eggs", "Chicken", "Fish, including sardines", "Beef", "Firm tofu", "Hard cheese", "Lactose-free milk"],
-  },
-  {
-    title: "Nuts, seeds and drinks",
-    foods: ["Peanuts", "Pumpkin seeds", "Walnuts", "Macadamias", "Rooibos or peppermint tea", "Water, and plenty of it"],
-  },
+// Simple, warm, whole foods most people can find anywhere. Cooked rather than raw,
+// because cooked food takes less work to digest.
+export const CALMING_FOODS: FoodGroup[] = [
+  { title: "Warm grains", foods: ["Rice porridge (congee)", "Oats, cooked as porridge", "Sorghum or millet porridge", "Potatoes"] },
+  { title: "Cooked vegetables", foods: ["Pumpkin", "Carrots", "Sweet potato", "Courgette", "Spinach, wilted"] },
+  { title: "Gentle protein", foods: ["Eggs", "Fish", "Chicken, in a soup or stew"] },
+  { title: "Soothing extras", foods: ["Broth, chicken or vegetable", "Fresh ginger", "Rooibos or peppermint tea", "A ripe banana"] },
 ];
 
-// Onion and garlic are in almost every pot, so people need another way to add flavour while they settle.
+// How to eat, not just what. These simple habits matter as much as the food.
+export const CALMING_HABITS = [
+  "Eat warm, cooked meals.",
+  "Eat at the same times each day.",
+  "Chew slowly, and put your fork down between bites.",
+  "Stop when you're comfortably full, not stuffed.",
+  "Sip warm water or tea instead of ice-cold drinks.",
+];
+
+// Onion and garlic are in almost every pot, so people need another way to add flavour for now.
 export const FLAVOUR_TIPS = [
-  "Use the green tops of spring onions and chives instead of onion.",
-  "Garlic-infused oil gives you the taste of garlic without the part that bloats. Just don't eat the garlic pieces.",
-  "Lean on fresh ginger, herbs, lemon, chilli and a good pinch of salt.",
+  "Fresh ginger, herbs, lemon and a pinch of salt.",
+  "The green tops of spring onions instead of onion.",
+  "Garlic-infused oil, for the taste of garlic without the part that bloats.",
 ];
 
-// ---------- Welcome back: bringing foods back ----------
+// ---------- Step 2: bring foods back ----------
 
 export type FoodFamily = {
   family: string; // the plain-language name of the FODMAP group
@@ -97,13 +83,13 @@ export const FOOD_FAMILIES: FoodFamily[] = [
     tryThis: "Half a cup of ordinary milk, or a small tub of yoghurt.",
   },
   {
-    family: "Fruit sugars",
+    family: "Sweet fruit",
     foods: "Apples, pears, mango, watermelon and honey.",
     tryThis: "Half an apple, or a few slices of mango.",
   },
   {
-    family: "Wheat",
-    foods: "Ordinary bread, pasta and wholewheat crackers.",
+    family: "Bread and pasta",
+    foods: "Ordinary wheat bread, pasta and crackers.",
     tryThis: "One slice of ordinary bread.",
   },
   {
@@ -118,14 +104,15 @@ export const FOOD_FAMILIES: FoodFamily[] = [
   },
 ];
 
-// ---------- Ferment the hard ones ----------
+// ---------- Step 3: ferment and keep going ----------
 
 // Fermenting lets bacteria break down some of the hard-to-digest carbohydrates before you eat
 // the food. So a food that bloats you fresh is often kinder once it has been fermented.
-export const FERMENT_SWAPS = [
+// href is the recipe page, or null when it's something to buy rather than make.
+export const FERMENT_SWAPS: { hard: string; easier: string; href: string | null }[] = [
   { hard: "Cabbage", easier: "Sauerkraut", href: "/ferments/sauerkraut" },
-  { hard: "Wheat bread", easier: "Slow sourdough", href: "/ferments" },
   { hard: "Fresh milk", easier: "Milk kefir", href: "/ferments/milk-kefir" },
+  { hard: "Ordinary bread", easier: "Real sourdough from a bakery", href: null },
 ];
 
 // ---------- Start close to home ----------
@@ -140,50 +127,50 @@ export const REGIONS: Region[] = [
   {
     id: "southern-africa",
     name: "Southern Africa",
-    easy: ["Sorghum porridge", "Sweet potato", "Pumpkin", "Naartjies", "Peanuts", "Pilchards", "Rooibos"],
-    bringBack: ["Sugar beans", "Cabbage", "The onion in your stew", "Fresh milk", "Mango"],
+    easy: ["Sorghum porridge", "Pumpkin", "Sweet potato", "Pilchards", "Rooibos tea"],
+    bringBack: ["Sugar beans", "Cabbage", "Onion", "Amasi (sour milk)"],
   },
   {
     id: "west-africa",
     name: "West Africa",
-    easy: ["Rice", "Yam", "Cassava", "Plantain", "Okra", "Fish", "Peanuts"],
-    bringBack: ["Black-eyed beans", "Onion", "Garlic", "Ripe mango", "Fresh milk"],
+    easy: ["Rice", "Yam", "Plantain", "Okra soup", "Fish"],
+    bringBack: ["Black-eyed beans", "Onion", "Garlic", "Fresh milk"],
   },
   {
     id: "east-africa",
     name: "East Africa",
-    easy: ["Green bananas (matoke)", "Rice", "Sweet potato", "Potatoes", "Tilapia", "Eggs", "Ginger tea"],
-    bringBack: ["Beans", "Green grams (ndengu)", "Onion", "Garlic", "Fresh milk"],
+    easy: ["Matoke (green bananas)", "Rice", "Sweet potato", "Tilapia", "Ginger tea"],
+    bringBack: ["Beans", "Green grams (ndengu)", "Onion", "Fresh milk"],
   },
   {
     id: "mediterranean",
     name: "The Mediterranean",
-    easy: ["Olive oil", "Tomatoes", "Aubergine", "Olives", "Fish", "Feta", "Oranges"],
-    bringBack: ["Chickpeas and hummus", "Garlic", "Onion", "Figs", "Artichokes"],
+    easy: ["Fish", "Olive oil", "Cooked tomatoes", "Courgette", "Potatoes"],
+    bringBack: ["Chickpeas", "Garlic", "Onion", "Fresh figs"],
   },
   {
     id: "northern-europe",
     name: "Northern Europe",
-    easy: ["Potatoes", "Carrots", "Oats", "Eggs", "Fish", "Strawberries", "Spelt sourdough"],
-    bringBack: ["Rye bread", "Apples and pears", "Leeks", "Cabbage", "Fresh milk"],
+    easy: ["Oat porridge", "Potatoes", "Carrots", "Fish", "Eggs"],
+    bringBack: ["Rye bread", "Apples", "Leeks", "Cabbage"],
   },
   {
     id: "south-asia",
     name: "South Asia",
-    easy: ["Basmati rice", "Potatoes", "Spinach", "Carrots", "Eggs", "Ginger", "Asafoetida (hing)"],
-    bringBack: ["Dal and chickpeas", "Onion", "Garlic", "Wheat roti", "Mango"],
+    easy: ["Rice with ghee", "Potatoes", "Spinach", "Carrots", "Ginger tea"],
+    bringBack: ["Dal", "Onion", "Garlic", "Wheat roti"],
   },
   {
     id: "east-asia",
     name: "East and Southeast Asia",
-    easy: ["Rice and rice noodles", "Bok choy", "Firm tofu", "Bean sprouts", "Fish", "Eggs", "Ginger"],
-    bringBack: ["Garlic", "Spring onion bulbs", "Shiitake mushrooms", "Soy milk", "Wheat noodles"],
+    easy: ["Rice porridge (congee)", "Bok choy", "Fish", "Eggs", "Ginger"],
+    bringBack: ["Garlic", "Shiitake mushrooms", "Soy milk", "Wheat noodles"],
   },
   {
     id: "americas",
     name: "The Americas",
-    easy: ["Corn tortillas", "Rice", "Potatoes", "Quinoa", "Eggs", "Tomatoes", "Pineapple"],
-    bringBack: ["Black beans", "Onion", "Garlic", "Avocado in big portions", "Apples"],
+    easy: ["Rice", "Potatoes", "Squash", "Corn tortillas", "Eggs"],
+    bringBack: ["Black beans", "Onion", "Garlic", "Apples"],
   },
 ];
 
@@ -212,10 +199,11 @@ export function guessRegion(timeZone: string): string {
 // ---------- The gut diary ----------
 
 // Three things people can feel change, scored 1 to 5 on the days they write in it.
+// "question" is what the diary asks; "label" is the short name used in summaries.
 export const JOURNAL_SCALES = [
-  { id: "belly", label: "Belly comfort", low: "Sore and bloated", high: "Calm" },
-  { id: "energy", label: "Energy", low: "Flat", high: "Bright" },
-  { id: "sleep", label: "Sleep", low: "Restless", high: "Deep" },
+  { id: "belly", label: "Belly", question: "How did your belly feel?", low: "Sore and bloated", high: "Calm" },
+  { id: "energy", label: "Energy", question: "How was your energy?", low: "Flat", high: "Bright" },
+  { id: "sleep", label: "Sleep", question: "How did you sleep last night?", low: "Badly", high: "Deeply" },
 ] as const;
 
 export type ScaleId = (typeof JOURNAL_SCALES)[number]["id"];

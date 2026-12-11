@@ -1,11 +1,12 @@
 "use client";
 /*
-  The check-in: three short steps, then a personal plan.
+  Set up: three short steps on someone's first visit, then on to Today.
 
   Step 1: about you (age group, sex)
   Step 2: how you've been feeling (symptoms)
   Step 3: anything we should know (pregnancy, conditions, warning signs)
-  Then: the plan, built by buildPlan() in lib/guidance.ts.
+  Then: straight to Today. Coming back to this page later shows their personal tips
+  (PlanView, built by buildPlan() in lib/guidance.ts), with a way to change their answers.
 
   Layout:
   - Wider screens: a panel on the left with the "gut reset" plate photo, the step number, and a
@@ -15,6 +16,7 @@
   Answers are saved in this browser only (see lib/storage.ts).
 */
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { OptionCard } from "@/components/OptionCard";
 import { PlanView } from "./PlanView";
 import {
@@ -26,7 +28,11 @@ import {
   SYMPTOM_OPTIONS,
   type Profile,
 } from "@/lib/guidance";
-import { clearProfile, loadProfile, saveProfile } from "@/lib/storage";
+import { clearProfile, loadPlan, loadProfile, loadSettings, savePlan, saveProfile, saveSettings } from "@/lib/storage";
+import { REGIONS } from "@/lib/rebuild";
+import { buildPlan } from "@/lib/guidance";
+import { todayString } from "@/lib/dates";
+import { startingRegion } from "@/components/RegionFoods";
 
 // Everything that changes from step to step, in one place.
 const STEPS = [
@@ -67,7 +73,9 @@ function toggle<T>(list: T[], item: T): T[] {
 
 export function CheckIn() {
   const [profile, setProfile] = useState<Profile>(EMPTY_PROFILE);
-  const [step, setStep] = useState(0); // 0, 1, 2 are questions. 3 is the plan.
+  const [step, setStep] = useState(0); // 0, 1, 2 are questions. 3 is the tips page.
+  const [region, setRegion] = useState(REGIONS[0].id);
+  const router = useRouter();
 
   // On first load, show the saved plan if there is one.
   useEffect(() => {
@@ -77,6 +85,7 @@ export function CheckIn() {
       setProfile(saved);
       setStep(3);
     }
+    setRegion(startingRegion());
   }, []);
 
   // Move between steps and scroll back to the top, so the new step is in view.
@@ -85,9 +94,19 @@ export function CheckIn() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // Save the answers and the region, and start step 1 of the plan if it hasn't started yet.
+  // Then go to Today. The one exception: if they ticked a warning sign, show the tips page
+  // first, because it opens with "please see a doctor" and that must never be skipped.
   function finish() {
     saveProfile(profile);
-    goTo(3);
+    saveSettings({ ...loadSettings(), region });
+    if (!loadPlan()) savePlan({ step: 1, startedOn: todayString(), families: {} });
+
+    if (buildPlan(profile).hasRedFlags) {
+      goTo(3);
+    } else {
+      router.push("/");
+    }
   }
 
   function startOver() {
@@ -158,6 +177,24 @@ export function CheckIn() {
                     ))}
                   </div>
                 </fieldset>
+                {/* Where they live, so food lists start with foods from home. */}
+                <label className="block">
+                  <span className="label">Where do you live?</span>
+                  <span className="mt-2 block text-sm text-cocoa-soft">
+                    We&apos;ll start you on foods from your part of the world.
+                  </span>
+                  <select
+                    value={region}
+                    onChange={(event) => setRegion(event.target.value)}
+                    className="mt-4 min-h-12 w-full rounded-[1rem] border border-cocoa/15 bg-porcelain px-4 text-cocoa focus:border-clay-deep sm:max-w-xs"
+                  >
+                    {REGIONS.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
                 <fieldset>
                   <legend className="label">Your sex</legend>
                   <p className="mt-2 text-sm text-cocoa-soft">Hormones affect digestion, so this helps us tailor a few notes.</p>
@@ -257,7 +294,7 @@ export function CheckIn() {
                 disabled={!canContinue}
                 className="rounded-full bg-clay-deep px-7 py-3.5 text-[0.95rem] font-medium text-porcelain transition hover:bg-cocoa disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {step < 2 ? "Continue" : "See my plan"}
+                {step < 2 ? "Continue" : "Finish"}
               </button>
             </div>
             {!canContinue && <p className="-mt-8 text-right text-sm text-cocoa-soft">Pick your age group to continue.</p>}

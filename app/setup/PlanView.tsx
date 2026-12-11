@@ -50,7 +50,7 @@ export function PlanView({
 
           <div className="relative max-w-3xl">
             <h1 className="display text-[2.8rem] md:text-[4.4rem]">
-              Here&apos;s where <em className="text-clay-deep">we&apos;d start.</em>
+              Your <em className="text-clay-deep">tips</em>
             </h1>
             {firstHeadline ? <p className="mt-5 max-w-2xl text-[1.1rem] text-cocoa-soft">{firstHeadline}</p> : null}
 
@@ -239,23 +239,23 @@ export function PlanView({
           </section>
         )}
 
-        {/* The next step for everyone: the Rebuild method (settle, then welcome food back). */}
+        {/* The next step for everyone: the plan (eat simply, then bring foods back). */}
         <section data-reveal className="mt-20 rounded-[1.75rem] bg-oat p-7 md:p-10" aria-labelledby="next-title">
           <h2 id="next-title" className="display text-[2rem] md:text-[2.4rem]">
-            Settle for a week, <em className="text-clay-deep">then bring food back</em>
+            Next, <em className="text-clay-deep">follow your plan</em>
           </h2>
           <p className="mt-3 max-w-2xl text-cocoa-soft">
-            The ideas above are a good start. To really rebuild your gut, start with easy foods, then bring the harder
-            ones back in small amounts, at your own pace. That way you never have to cut food out for good.
+            Eat simple, warm meals for about a week. Then bring everyday foods back one at a time, so you never have to
+            cut food out for good.
           </p>
           <div className="mt-6">
-            <ButtonLink href="/rebuild">Start rebuilding</ButtonLink>
+            <ButtonLink href="/plan">See your plan</ButtonLink>
           </div>
         </section>
 
         <div data-reveal className="mt-12 flex flex-wrap items-center gap-4 border-t border-cocoa/10 pt-10">
-          <ButtonLink href="/kitchen" variant="quiet">
-            Cook from my kitchen
+          <ButtonLink href="/meals" variant="quiet">
+            Meal ideas from my fridge
           </ButtonLink>
           <button
             type="button"

@@ -44,3 +44,14 @@ export function PageIntro({
     </div>
   );
 }
+
+// The title at the top of an app screen (Today, Diary, Plan, Meals, More).
+// Smaller than PageIntro on purpose: on everyday screens the content matters more than the heading.
+export function ScreenTitle({ title, children }: { title: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <div className="rise">
+      <h1 className="display text-[2.2rem] leading-tight text-cocoa md:text-[2.8rem]">{title}</h1>
+      {children ? <div className="mt-2 max-w-xl text-cocoa-soft">{children}</div> : null}
+    </div>
+  );
+}

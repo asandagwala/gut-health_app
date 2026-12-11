@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Jost, Pinyon_Script } from "next/font/google";
-import Link from "next/link";
 import "./globals.css";
 import { Header, TabBar } from "@/components/Navigation";
 import { ConvexClientProvider } from "@/components/ConvexClientProvider";
@@ -60,15 +59,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p className="display text-2xl text-cocoa">
                 belly<span className="text-clay">.</span>
               </p>
-              {/* Pages that aren't in the main navigation are linked here, so nothing is hidden. */}
-              <nav aria-label="More" className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                <Link href="/rituals" className="underline-offset-4 hover:text-cocoa hover:underline">
-                  Daily rituals
-                </Link>
-                <Link href="/reminders" className="underline-offset-4 hover:text-cocoa hover:underline">
-                  Reminders
-                </Link>
-              </nav>
               <p className="mt-4 max-w-xl">{DISCLAIMER}</p>
             </div>
           </footer>

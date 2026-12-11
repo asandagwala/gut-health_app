@@ -1,30 +1,42 @@
 "use client";
 /*
-  Site navigation.
-  - On phones: a slim header with the wordmark and a bell, plus a tab bar
-    at the bottom (where thumbs reach easily), like a native app.
-  - On larger screens: the links sit in the header and the tab bar hides.
+  App navigation.
+  - On phones: a slim header with the wordmark, plus a tab bar at the bottom
+    (where thumbs reach easily), like a native app.
+  - On larger screens: the same five links sit in the header and the tab bar hides.
 */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "./Icon";
 import { BRAND } from "@/lib/brand";
 
-// "Rebuild" (the settle-then-welcome-back method) is the heart of the app, so it sits
-// second. Rituals moved out of the tab bar to make room (five tabs is the most a phone
-// bar can hold comfortably); it is still linked from the home page and the footer.
+// Five tabs with plain names, like a fitness app: what's happening today, a daily log,
+// your plan, food ideas, and everything else. Each name says exactly where it leads.
 const LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/", label: "Today", icon: "today" },
-  { href: "/rebuild", label: "Rebuild", icon: "sprout" },
-  { href: "/check-in", label: "Check-in", icon: "leaf" },
-  { href: "/ferments", label: "Ferments", icon: "jar" },
-  { href: "/kitchen", label: "Kitchen", icon: "camera" },
+  { href: "/diary", label: "Diary", icon: "book" },
+  { href: "/plan", label: "Plan", icon: "sprout" },
+  { href: "/meals", label: "Meals", icon: "bowl" },
+  { href: "/more", label: "More", icon: "dots" },
 ];
+
+// Pages that live inside a tab, so that tab stays lit while you're on them.
+const BELONGS_TO: Record<string, string> = {
+  "/ferments": "/meals",
+  "/reminders": "/more",
+  "/habits": "/more",
+  "/learn": "/more",
+  "/setup": "/more",
+};
 
 // A link is "active" if we're on that page or one inside it.
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(href + "/");
+  if (pathname === href || pathname.startsWith(href + "/")) return true;
+  // A page inside a tab (for example a ferment recipe inside Meals).
+  return Object.entries(BELONGS_TO).some(
+    ([inner, tab]) => tab === href && (pathname === inner || pathname.startsWith(inner + "/")),
+  );
 }
 
 export function Header() {
@@ -51,15 +63,6 @@ export function Header() {
             ))}
           </ul>
         </nav>
-
-        <Link
-          href="/reminders"
-          aria-label="Reminders"
-          aria-current={isActive(pathname, "/reminders") ? "page" : undefined}
-          className="grid h-10 w-10 place-items-center rounded-full border border-cocoa/15 text-cocoa transition hover:bg-oat aria-[current=page]:bg-oat"
-        >
-          <Icon name="bell" />
-        </Link>
       </div>
     </header>
   );
@@ -81,7 +84,7 @@ export function TabBar() {
               <Link
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 py-2.5 text-[0.66rem] tracking-wide transition-colors ${
+                className={`flex flex-col items-center gap-1 min-h-14 justify-center py-2 text-[0.75rem] transition-colors ${
                   active ? "text-cocoa" : "text-cocoa-soft"
                 }`}
               >

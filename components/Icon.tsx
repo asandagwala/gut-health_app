@@ -4,7 +4,21 @@
   aria-hidden hides them from screen readers, because the text next to
   each icon already says what it means.
 */
-export type IconName = "today" | "leaf" | "camera" | "jar" | "sun" | "bell" | "arrow" | "close" | "check" | "sprout";
+export type IconName =
+  | "today"
+  | "leaf"
+  | "camera"
+  | "jar"
+  | "sun"
+  | "bell"
+  | "arrow"
+  | "close"
+  | "check"
+  | "sprout"
+  | "book"
+  | "bowl"
+  | "dots"
+  | "plus";
 
 const PATHS: Record<IconName, React.ReactNode> = {
   today: (
@@ -46,7 +60,30 @@ const PATHS: Record<IconName, React.ReactNode> = {
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
-  // A seedling: used for Rebuild, because the gut grows back slowly, like a plant.
+  // An open notebook: the Diary tab.
+  book: (
+    <>
+      <path d="M12 6.5C10 5 7.5 4.5 4.5 5v13c3-.5 5.5 0 7.5 1.5 2-1.5 4.5-2 7.5-1.5V5c-3-.5-5.5 0-7.5 1.5Z" />
+      <path d="M12 6.5v13" />
+    </>
+  ),
+  // A bowl with steam: the Meals tab.
+  bowl: (
+    <>
+      <path d="M4 12h16a8 8 0 0 1-16 0Z" />
+      <path d="M9.5 8.5c0-1 1-1.5 1-2.5M13.5 8.5c0-1 1-1.5 1-2.5" />
+    </>
+  ),
+  // Three dots: the More tab.
+  dots: (
+    <>
+      <circle cx="6" cy="12" r="1.1" />
+      <circle cx="12" cy="12" r="1.1" />
+      <circle cx="18" cy="12" r="1.1" />
+    </>
+  ),
+  plus: <path d="M12 5v14M5 12h14" />,
+  // A seedling: used for the Plan, because the gut grows back slowly, like a plant.
   sprout: (
     <>
       <path d="M12 20v-8" />

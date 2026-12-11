@@ -143,7 +143,7 @@ export const SYMPTOMS: Record<SymptomId, SymptomGuide> = {
     ],
     easeOff: [
       "Fizzy drinks and chewing gum, because both add air.",
-      "Onion, garlic, beans and wheat are common triggers. Don't cut them out for good: ease off for a week, then bring them back slowly (see Rebuild).",
+      "Onion, garlic, beans and wheat are common triggers. Don't cut them out for good: ease off for a week, then bring them back slowly (see Plan).",
     ],
   },
   constipation: {
@@ -192,7 +192,7 @@ export const SYMPTOMS: Record<SymptomId, SymptomGuide> = {
       { name: "Berries", why: "Naturally sweet and full of fibre and polyphenols your gut bacteria love." },
       { name: "Plain yoghurt with cinnamon", why: "It tastes like a treat, with protein to keep you full." },
       { name: "A handful of nuts", why: "Healthy fats and protein that settle a snacky afternoon." },
-      { name: "Dark chocolate (70% or more)", why: "Two squares count. It has less sugar and more polyphenols." },
+      { name: "A warm cup of cinnamon or rooibos tea", why: "A warm drink often settles a sweet craving, and both are caffeine-free." },
     ],
     habits: [
       "Eat regular meals. Skipping lunch is the fastest route to a 3pm biscuit raid.",

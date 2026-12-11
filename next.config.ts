@@ -27,6 +27,18 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // The app was reorganised into five tabs on 12 December 2026. These send old addresses
+  // (bookmarks, links people shared) to the new pages instead of a "not found" page.
+  async redirects() {
+    return [
+      { source: "/check-in", destination: "/setup", permanent: true },
+      { source: "/rebuild", destination: "/plan", permanent: true },
+      { source: "/two-weeks", destination: "/plan", permanent: true },
+      { source: "/kitchen", destination: "/meals", permanent: true },
+      { source: "/rituals", destination: "/habits", permanent: true },
+      { source: "/ferments", destination: "/meals#ferments", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
