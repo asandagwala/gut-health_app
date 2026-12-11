@@ -4,7 +4,7 @@
   aria-hidden hides them from screen readers, because the text next to
   each icon already says what it means.
 */
-export type IconName = "today" | "leaf" | "camera" | "jar" | "sun" | "bell" | "arrow" | "close" | "check";
+export type IconName = "today" | "leaf" | "camera" | "jar" | "sun" | "bell" | "arrow" | "close" | "check" | "calendar";
 
 const PATHS: Record<IconName, React.ReactNode> = {
   today: (
@@ -46,6 +46,12 @@ const PATHS: Record<IconName, React.ReactNode> = {
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  calendar: (
+    <>
+      <rect x="4.5" y="6" width="15" height="13.5" rx="2" />
+      <path d="M4.5 10.5h15M9 4v3.5M15 4v3.5" />
+    </>
+  ),
 };
 
 export function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {

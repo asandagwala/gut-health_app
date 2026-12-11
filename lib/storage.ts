@@ -65,6 +65,53 @@ export function saveRitual(ritual: ChosenRitual | null): void {
   }
 }
 
+// ---------- The two-week journal ----------
+// How someone felt each day of their two weeks. Like the check-in, this stays on their device.
+
+const JOURNAL_KEY = "belly.twoweeks.v1";
+
+export type JournalEntry = { belly: number; energy: number; sleep: number; note: string };
+export type Journal = { startedOn: string; entries: Record<string, JournalEntry> }; // entries are keyed by day number, "1" to "14"
+
+// Makes sure a score is a whole number from 1 to 5, whatever was stored.
+function cleanScore(value: unknown): number {
+  const number = Math.round(Number(value));
+  if (number >= 1 && number <= 5) return number;
+  return 3;
+}
+
+export function loadJournal(): Journal | null {
+  try {
+    const raw = window.localStorage.getItem(JOURNAL_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<Journal>;
+    // Stored data can be old or edited by hand, so we check its shape before trusting it.
+    if (typeof parsed.startedOn !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(parsed.startedOn)) return null;
+    const entries: Record<string, JournalEntry> = {};
+    for (const [day, entry] of Object.entries(parsed.entries ?? {})) {
+      if (!/^\d{1,2}$/.test(day) || !entry) continue;
+      entries[day] = {
+        belly: cleanScore(entry.belly),
+        energy: cleanScore(entry.energy),
+        sleep: cleanScore(entry.sleep),
+        note: String(entry.note ?? "").slice(0, 140),
+      };
+    }
+    return { startedOn: parsed.startedOn, entries };
+  } catch {
+    return null;
+  }
+}
+
+export function saveJournal(journal: Journal | null): void {
+  try {
+    if (journal) window.localStorage.setItem(JOURNAL_KEY, JSON.stringify(journal));
+    else window.localStorage.removeItem(JOURNAL_KEY);
+  } catch {
+    // Storage unavailable: the journal just won't be remembered.
+  }
+}
+
 // A random ID for this browser. It isn't linked to a name or email.
 // The server uses it only to stop one device from using up the photo-scan limit.
 export function getDeviceId(): string {

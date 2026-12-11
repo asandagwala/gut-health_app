@@ -1,6 +1,7 @@
 /*
   "Did you know" story cards, inspired by the mood board posts where a short fact
-  sits on a close-up of food (dates, pumpkin seeds, walnuts, blueberries).
+  sits on a close-up of food (dates, walnuts, green juice).
+  The pumpkin seed photo moved to the "Your two weeks" page, so each photo stays in one place.
   We wrote our own facts and set them in our own fonts.
 
   The photo sits on top and the words sit below on a light card. (Text laid over
@@ -21,13 +22,6 @@ const FACTS = [
     text: "Dates are sweet, but they bring fibre with them, which slows the sugar down. Try them with a spoon of peanut butter and a pinch of salt.",
   },
   {
-    src: "/images/pumpkin-close.jpg",
-    alt: "A bowl full of green pumpkin seeds",
-    kicker: "A handful a day",
-    title: "Pumpkin seeds",
-    text: "They're rich in magnesium and zinc, and each handful counts as another plant for the week. Sprinkle them on porridge, salads or soup.",
-  },
-  {
     src: "/images/walnuts.jpg",
     alt: "A ceramic bowl of walnuts on a wooden table",
     kicker: "Did you know?",
@@ -45,7 +39,7 @@ const FACTS = [
 
 export function FactStories() {
   return (
-    <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-4 md:overflow-visible md:px-0">
+    <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
       {FACTS.map((fact, i) => (
         <li
           key={fact.title}
@@ -59,7 +53,7 @@ export function FactStories() {
               src={fact.src}
               alt={fact.alt}
               fill
-              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 80vw"
+              sizes="(min-width: 768px) 33vw, 80vw"
               className="object-cover transition duration-[1600ms] ease-out group-hover:scale-[1.06]"
             />
           </div>

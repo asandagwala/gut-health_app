@@ -1,0 +1,271 @@
+/*
+  "Your two weeks": the method at the heart of the app.
+
+  The story the page tells, top to bottom:
+  1. The promise: we don't cut food out. We settle the gut, then bring food back.
+  2. Why: every plant feeds its own bacteria, and the gut, like a muscle, gets used to work slowly.
+  3. Week one (Settle): the easy, low-FODMAP foods, and how to cook without onion and garlic.
+  4. Week two (Welcome back): one harder food family every second day, in small portions.
+  5. After that: ferment the foods that are still hard.
+  6. The diary, so people can see how they feel.
+  7. A safety note.
+
+  All the words about foods live in lib/twoWeeks.ts. This file is only layout.
+  The pumpkin seed photo is used here and nowhere else (one photo, one place).
+*/
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { PageIntro, Ornament } from "@/components/ui";
+import { Icon } from "@/components/Icon";
+import { EASY_FOODS, FERMENT_SWAPS, FLAVOUR_TIPS, LATER_FAMILIES, TEST_DAYS } from "@/lib/twoWeeks";
+import { TwoWeekJournal } from "./Journal";
+
+export const metadata: Metadata = {
+  title: "Your two weeks",
+  description: "Settle your gut with easy foods for a week, then bring the harder ones back, a little at a time.",
+};
+
+// A small delay for each item in a list, so they arrive one after another.
+function stagger(index: number) {
+  return { "--delay": `${(index % 4) * 100}ms` } as React.CSSProperties;
+}
+
+export default function TwoWeeksPage() {
+  return (
+    <div className="mx-auto max-w-6xl px-5 pt-12 md:px-8 md:pt-20">
+      {/* ---------- 1. The promise ---------- */}
+      <div className="grid items-end gap-10 md:grid-cols-[1.2fr_1fr]">
+        <PageIntro
+          eyebrow="Where we start"
+          title={
+            <>
+              Settle your gut first. <em className="text-clay-deep">Then bring food back.</em>
+            </>
+          }
+        >
+          <p>
+            We don&apos;t cut foods out for good. For one week, you eat foods your gut finds easy, so the bloating
+            calms down. In week two, you bring the harder foods back in small amounts. Bit by bit, your gut learns to
+            handle them again.
+          </p>
+        </PageIntro>
+        <figure data-reveal="zoom" className="overflow-hidden rounded-[1.75rem]">
+          <Image
+            src="/images/pumpkin-close.jpg"
+            alt="A bowl full of green pumpkin seeds"
+            width={736}
+            height={360}
+            sizes="(min-width: 768px) 28rem, 100vw"
+            className="h-auto w-full"
+          />
+        </figure>
+      </div>
+
+      {/* ---------- 2. Why we never cut food out ---------- */}
+      <section className="mt-24 grid gap-10 md:grid-cols-2 md:gap-16" aria-labelledby="why-title">
+        <div data-reveal>
+          <p className="eyebrow">Why it works</p>
+          <h2 id="why-title" className="display mt-4 text-[2.2rem] md:text-[2.8rem]">
+            No food <em className="text-clay-deep">left behind</em>
+          </h2>
+          <p className="mt-5 text-cocoa-soft">
+            Your gut is home to trillions of bacteria. Each kind lives on different foods, and most of them live on
+            plants: vegetables, beans, grains, fruit and seeds. When you cut a food out, the bacteria that eat it go
+            hungry and slowly disappear. Then that food feels even harder to eat the next time.
+          </p>
+          <p className="mt-4 text-cocoa-soft">
+            Bloating after onion or cabbage doesn&apos;t mean the food is bad for you. It usually means your gut is out
+            of practice.
+          </p>
+        </div>
+        {/* The exercise comparison, set as a quiet pull quote. */}
+        <blockquote data-reveal style={{ "--delay": "150ms" } as React.CSSProperties} className="self-center border-l border-clay pl-6 md:pl-10">
+          <p className="display text-[1.6rem] leading-snug md:text-[2rem]">
+            When you start exercising, your muscles ache for days. Nobody tells you to stop moving for ever. You go
+            again, a little lighter. <em className="text-clay-deep">Your gut works the same way.</em>
+          </p>
+        </blockquote>
+      </section>
+
+      <div className="my-24">
+        <Ornament />
+      </div>
+
+      {/* ---------- 3. Week one ---------- */}
+      <section id="week-one" className="scroll-mt-24" aria-labelledby="week-one-title">
+        <div data-reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
+          <span className="display text-[5rem] italic leading-none text-clay-deep md:text-[7rem]">01</span>
+          <div>
+            <p className="eyebrow">Week one · Days 1 to 7</p>
+            <h2 id="week-one-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
+              Settle
+            </h2>
+            <p className="mt-3 max-w-2xl text-cocoa-soft">
+              Eat mostly from the list below. These are low-FODMAP foods: they have few of the sugars and fibres that
+              ferment fast and cause gas. Keep portions normal, eat slowly, and drink plenty of water.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {EASY_FOODS.map((group, index) => (
+            <div key={group.title} data-reveal style={stagger(index)} className="rounded-[1.5rem] bg-porcelain p-7 ring-1 ring-cocoa/5">
+              <h3 className="display text-[1.45rem]">{group.title}</h3>
+              <ul className="mt-4 space-y-1.5 text-cocoa-soft">
+                {group.foods.map((food) => (
+                  <li key={food}>{food}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {/* Cooking without onion and garlic is the hard part of week one, so it gets its own card. */}
+          <div data-reveal style={stagger(EASY_FOODS.length)} className="rounded-[1.5rem] bg-oat p-7">
+            <h3 className="display text-[1.45rem]">Flavour without onion</h3>
+            <ul className="mt-4 space-y-3 text-cocoa-soft">
+              {FLAVOUR_TIPS.map((tip) => (
+                <li key={tip}>{tip}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <p data-reveal className="mt-8 max-w-2xl text-[0.95rem] text-cocoa-soft">
+          Week one is short on purpose. Staying on low-FODMAP food for months can starve the very bacteria we want to
+          grow.
+        </p>
+      </section>
+
+      {/* ---------- 4. Week two ---------- */}
+      <section id="week-two" className="mt-28 scroll-mt-24" aria-labelledby="week-two-title">
+        <div data-reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
+          <span className="display text-[5rem] italic leading-none text-clay-deep md:text-[7rem]">02</span>
+          <div>
+            <p className="eyebrow">Week two · Days 8 to 14</p>
+            <h2 id="week-two-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
+              Welcome back
+            </h2>
+            <p className="mt-3 max-w-2xl text-cocoa-soft">
+              Now we bring back the high-FODMAP foods, one family at a time. Try a small portion on the test day. The
+              next day, go back to week-one food and notice how you feel. That way you know exactly which food did what.
+            </p>
+          </div>
+        </div>
+
+        {/* The test days, set like a timeline. */}
+        <ol className="mt-12 border-t border-cocoa/15">
+          {TEST_DAYS.map((test, index) => (
+            <li
+              key={test.day}
+              data-reveal
+              style={stagger(index)}
+              className="grid gap-x-8 gap-y-2 border-b border-cocoa/15 py-8 md:grid-cols-[8rem_1fr_1.2fr]"
+            >
+              <span className="eyebrow pt-2">Day {test.day}</span>
+              <div>
+                <h3 className="display text-[1.8rem] leading-tight">{test.family}</h3>
+                <p className="mt-1 text-[0.95rem] text-cocoa-soft">{test.foods}</p>
+              </div>
+              <p className="text-cocoa md:pt-2">
+                <span className="text-clay-deep">Try: </span>
+                {test.tryThis}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div data-reveal className="rounded-[1.5rem] bg-porcelain p-7 ring-1 ring-cocoa/5">
+            <h3 className="display text-[1.45rem]">If a food bothers you</h3>
+            <p className="mt-3 text-cocoa-soft">
+              Don&apos;t drop it. Wait a few days, then try half the amount. Or try it fermented (see below). A little
+              discomfort is your gut adjusting. Real pain is a sign to slow down and speak to a doctor or dietitian.
+            </p>
+          </div>
+          <div data-reveal style={stagger(1)} className="rounded-[1.5rem] bg-porcelain p-7 ring-1 ring-cocoa/5">
+            <h3 className="display text-[1.45rem]">After day 14</h3>
+            <p className="mt-3 text-cocoa-soft">Keep going in the same way with the families still waiting their turn:</p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-cocoa-soft marker:text-clay">
+              {LATER_FAMILIES.map((family) => (
+                <li key={family}>{family}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 5. Ferment the hard ones ---------- */}
+      <section className="mt-28" aria-labelledby="ferment-title">
+        <div data-reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
+          <span className="display text-[5rem] italic leading-none text-clay-deep md:text-[7rem]">03</span>
+          <div>
+            <p className="eyebrow">From week three</p>
+            <h2 id="ferment-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
+              Ferment the hard ones
+            </h2>
+            <p className="mt-3 max-w-2xl text-cocoa-soft">
+              When food ferments, bacteria do part of the digesting for you. They break down some of the sugars that
+              cause gas. So a food that bloats you fresh is often much kinder once it has been fermented.
+            </p>
+          </div>
+        </div>
+
+        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          {FERMENT_SWAPS.map((swap, index) => (
+            <li key={swap.hard} data-reveal style={stagger(index)}>
+              <Link
+                href={swap.href}
+                className="group flex h-full flex-col justify-between rounded-[1.5rem] bg-porcelain p-7 ring-1 ring-cocoa/5 transition duration-500 hover:-translate-y-1"
+              >
+                <p className="text-cocoa-soft">
+                  Instead of fresh <span className="text-cocoa">{swap.hard.toLowerCase()}</span>
+                </p>
+                <p className="display mt-6 flex items-center justify-between text-[1.8rem] leading-tight">
+                  {swap.easier}
+                  <Icon name="arrow" className="h-5 w-5 text-clay-deep transition group-hover:translate-x-1" />
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---------- 6. The diary ---------- */}
+      <section className="mt-28" aria-labelledby="diary-title">
+        <div data-reveal className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">How do you feel?</p>
+          <h2 id="diary-title" className="display mt-4 text-[2.2rem] md:text-[2.8rem]">
+            Listen to your gut, <em className="text-clay-deep">literally</em>
+          </h2>
+          <p className="mt-4 text-cocoa-soft">
+            Your gut talks to the rest of you. Many people notice their energy and sleep change before their belly
+            does.
+          </p>
+        </div>
+        <div data-reveal className="mx-auto mt-10 max-w-4xl">
+          <TwoWeekJournal />
+        </div>
+      </section>
+
+      {/* ---------- 7. Safety ---------- */}
+      <aside data-reveal className="mx-auto mt-20 max-w-3xl rounded-[1.5rem] border border-cocoa/10 p-7 text-[0.95rem] text-cocoa-soft md:p-9">
+        <h2 className="display text-[1.5rem] text-cocoa">Before you begin</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-clay">
+          <li>
+            If you have IBS, coeliac disease, Crohn&apos;s or colitis, or you&apos;re pregnant, do this with your doctor
+            or a dietitian.
+          </li>
+          <li>
+            See a doctor first if you have blood in your stool, weight loss you can&apos;t explain, fevers, or pain that
+            wakes you up at night.
+          </li>
+          <li>
+            Not sure where to begin? <Link href="/check-in" className="text-clay-deep underline underline-offset-4">Take the check-in</Link> for
+            ideas that match how you feel.
+          </li>
+        </ul>
+      </aside>
+    </div>
+  );
+}
