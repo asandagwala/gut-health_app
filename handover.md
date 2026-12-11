@@ -6,6 +6,13 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-11: FODMAP section and a "Did you know?" pop-up on the home page
+- Asanda asked to replace the "Ten plants, one plate" section with the client's FODMAP explanation, and to stop the facts row from feeling like information overload.
+- New `components/FodmapExplainer.tsx`: the stomach-shaped plate photo beside two short lists, "Low FODMAP" (easy to digest) and "High FODMAP" (harder, but worth it), with a link to Two weeks.
+- New `components/DidYouKnow.tsx`: one slim line with a "Show me one" button that opens a pop-up with one fact at a time (next and previous, "1 of 4"). It uses the browser's own `<dialog>`, so focus, Escape and screen readers work without extra code. Backdrop styles are `.fact-dialog` in `app/globals.css`. The "thirty plants a week" idea is now the first fact.
+- Removed `components/GutPlate.tsx` and `components/FactStories.tsx` (replaced by the two above).
+- Not yet deployed.
+
 ### 2026-12-11: New direction from the client: "settle first, then bring food back"
 - The client wants the app to lead with gut basics, not fermentation. Their idea: one week of low-FODMAP (easy) foods to calm the gut, then a week of bringing high-FODMAP foods back in small doses, so no food gets cut out for good ("no food left behind"). Start with the food of your own region. Ferments come after, to make hard foods easier.
 - New page **Your two weeks** (`app/two-weeks/page.tsx`), with all its food content in `lib/twoWeeks.ts`. It has: why we don't cut food out (bacteria live on plants; the exercise comparison), week one food lists, cooking without onion, week two test days (one FODMAP family every second day: day 8 onion/garlic, 10 beans, 12 milk, 14 fruit sugars), ferment swaps, a safety note.

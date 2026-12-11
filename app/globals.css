@@ -245,3 +245,21 @@ body {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   The "Did you know?" pop-up (components/DidYouKnow.tsx).
+   A soft cocoa wash behind it instead of harsh black, and a gentle fade-up when it opens.
+------------------------------------------------------------------- */
+.fact-dialog::backdrop {
+  background: rgba(62, 47, 37, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.fact-dialog[open] {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fact-dialog[open] {
+    animation: none;
+  }
+}

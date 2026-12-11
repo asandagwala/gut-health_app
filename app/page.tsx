@@ -8,8 +8,8 @@
   3. The three steps: settle, welcome back, ferment.
   4. The beach photo, drifting as you scroll.
   5. "Start close to home": begin with the food you grew up on.
-  6. The labelled gut plate ("ten plants on one plate").
-  7. Swipeable "did you know" cards.
+  6. Low FODMAP and high FODMAP, beside the stomach-shaped plate photo.
+  7. A "Did you know?" line that opens food facts in a pop-up.
   8. Ancient grains and sourdough, on a dark band.
   9. A taste of the daily rituals, over the sculpted linen photo.
   Sections marked `data-reveal` ease in as they scroll into view (see RevealObserver).
@@ -17,8 +17,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HeroVideo } from "@/components/HeroVideo";
-import { GutPlate } from "@/components/GutPlate";
-import { FactStories } from "@/components/FactStories";
+import { FodmapExplainer } from "@/components/FodmapExplainer";
+import { DidYouKnow } from "@/components/DidYouKnow";
 import { AncientGrains } from "@/components/AncientGrains";
 import { Marquee } from "@/components/motion/Marquee";
 import { Parallax } from "@/components/motion/Parallax";
@@ -192,35 +192,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. The labelled gut plate */}
-      <section className="mx-auto max-w-6xl px-5 py-20 md:px-8" aria-labelledby="plate-heading">
+      {/* 6. Low FODMAP and high FODMAP: the client's starting point, beside the stomach-shaped plate. */}
+      <section className="mx-auto max-w-6xl px-5 py-20 md:px-8" aria-labelledby="fodmap-heading">
         <div data-reveal className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Did you know?</p>
-          <h2 id="plate-heading" className="display mt-4 text-[2.2rem] md:text-[2.8rem]">
-            Ten plants, <em className="text-clay-deep">one plate</em>
+          <p className="eyebrow">Where to start</p>
+          <h2 id="fodmap-heading" className="display mt-4 text-[2.2rem] md:text-[2.8rem]">
+            Low FODMAP, <em className="text-clay-deep">high FODMAP</em>
           </h2>
           <p className="mt-4 text-cocoa-soft">
-            Every plant feeds its own kind of gut bacteria. People who eat thirty or more different plant foods a week
-            tend to have more varied gut bacteria than people who eat ten or fewer. Fruit, grains, seeds, herbs and
-            spices all count. This plate gets you a third of the way there.
+            FODMAP (say &ldquo;fod-map&rdquo;) is a group of sugars and fibres found in many foods. Some are easy for
+            your gut to break down. Others take more work, and that work can feel like bloating.
           </p>
         </div>
-        <div className="mt-10">
-          <GutPlate />
+        <div className="mt-12">
+          <FodmapExplainer />
         </div>
       </section>
 
-      {/* 7. Little things worth knowing */}
-      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="facts-heading">
-        <div data-reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <h2 id="facts-heading" className="display text-[2.2rem] md:text-[2.8rem]">
-            Little things <em className="text-clay-deep">worth knowing</em>
-          </h2>
-          <p className="max-w-sm text-cocoa-soft">Small food facts you can use today. Swipe through them on your phone.</p>
-        </div>
-        <div className="mt-10">
-          <FactStories />
-        </div>
+      {/* 7. "Did you know?" facts, tucked into a pop-up so the page doesn't feel crowded. */}
+      <section className="mx-auto max-w-6xl px-5 py-8 md:px-8" aria-label="Did you know?">
+        <DidYouKnow />
       </section>
 
       {/* 8. Ancient grains and sourdough, on a dark cocoa band */}
