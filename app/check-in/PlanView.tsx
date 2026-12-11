@@ -248,8 +248,25 @@ export function PlanView({
           </section>
         )}
 
-        <div data-reveal className="mt-20 flex flex-wrap items-center gap-4 border-t border-cocoa/10 pt-10">
-          <ButtonLink href="/kitchen">Cook from my kitchen</ButtonLink>
+        {/* The next step for everyone: the two-week method (settle, then welcome food back). */}
+        <section data-reveal className="mt-20 rounded-[1.75rem] bg-oat p-7 md:p-10" aria-labelledby="next-title">
+          <p className="eyebrow">Your next step</p>
+          <h2 id="next-title" className="display mt-3 text-[2rem] md:text-[2.4rem]">
+            Settle for a week, <em className="text-clay-deep">then bring food back</em>
+          </h2>
+          <p className="mt-3 max-w-2xl text-cocoa-soft">
+            The ideas above are a good start. To really rebuild your gut, follow our two weeks: easy foods first, then the
+            harder ones in small amounts, so you never have to cut food out for good.
+          </p>
+          <div className="mt-6">
+            <ButtonLink href="/two-weeks">Start your two weeks</ButtonLink>
+          </div>
+        </section>
+
+        <div data-reveal className="mt-12 flex flex-wrap items-center gap-4 border-t border-cocoa/10 pt-10">
+          <ButtonLink href="/kitchen" variant="quiet">
+            Cook from my kitchen
+          </ButtonLink>
           <button
             type="button"
             onClick={onEdit}

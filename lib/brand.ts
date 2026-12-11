@@ -4,7 +4,7 @@ export const BRAND = {
   name: "belly.",
   shortName: "belly",
   description:
-    "Gentle, food-first gut care. Real foods, simple ferments and small daily habits, suggested for how you feel.",
+    "Gut care that starts with easy foods, then brings the harder ones back, a little at a time. No food left behind.",
 };
 
 // Shown in the footer and under any health advice.

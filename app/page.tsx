@@ -1,14 +1,17 @@
 /*
   Home ("Today").
+  The page tells the app's one big idea: settle your gut with easy foods, then bring
+  the harder foods back slowly, so nothing gets cut out for good.
   The flow of the page:
-  1. A welcome, beside food photos with reminder notes arriving on them.
+  1. A full-screen welcome photo with the headline.
   2. A slow ribbon of words, for movement.
-  3. Three ways to begin: check-in, kitchen scan, ferments.
+  3. The three steps: settle, welcome back, ferment.
   4. The beach photo, drifting as you scroll.
-  5. The labelled gut plate ("ten plants on one plate").
-  6. Swipeable "did you know" cards.
-  7. Ancient grains and sourdough, on a dark band.
-  8. A taste of the daily rituals, over the sculpted linen photo.
+  5. "Start close to home": begin with the food you grew up on.
+  6. The labelled gut plate ("ten plants on one plate").
+  7. Swipeable "did you know" cards.
+  8. Ancient grains and sourdough, on a dark band.
+  9. A taste of the daily rituals, over the sculpted linen photo.
   Sections marked `data-reveal` ease in as they scroll into view (see RevealObserver).
 */
 import Image from "next/image";
@@ -22,29 +25,33 @@ import { Parallax } from "@/components/motion/Parallax";
 import { ButtonLink, Ornament } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { RITUALS } from "@/lib/rituals";
+import { CLOSE_TO_HOME } from "@/lib/twoWeeks";
 
-// The three ways in. These cards have no photos on purpose: every photo on the site
-// is used once only. They are quiet porcelain cards with a large terracotta number,
-// so the photos around them carry the colour.
-const WAYS_IN = [
+// The three steps of the method. Full details live on the "Your two weeks" page
+// (app/two-weeks/page.tsx). These cards have no photos on purpose: every photo on the
+// site is used once only, so the photos around them carry the colour.
+const STEPS = [
   {
     number: "01",
-    title: "Check in with your gut",
-    text: "Tell us your age and how you've been feeling. We'll suggest whole foods and small habits that suit you.",
-    href: "/check-in",
-    cta: "Start the check-in",
+    when: "Week one",
+    title: "Settle",
+    text: "Eat foods your gut finds easy, like pumpkin, sweet potato, pap and eggs. The bloating calms down.",
+    href: "/two-weeks#week-one",
+    cta: "See the easy foods",
   },
   {
     number: "02",
-    title: "Cook from what you have",
-    text: "Take a photo of your fridge or pantry, and we'll suggest gut-friendly meals you can make today.",
-    href: "/kitchen",
-    cta: "Scan your kitchen",
+    when: "Week two",
+    title: "Welcome back",
+    text: "Bring back the harder foods, like onion, beans and milk, one at a time and in small amounts.",
+    href: "/two-weeks#week-two",
+    cta: "See how",
   },
   {
     number: "03",
-    title: "Make your own ferments",
-    text: "Water kefir, milk kefir, kombucha, ginger beer and sauerkraut, explained simply and safely.",
+    when: "After that",
+    title: "Ferment",
+    text: "Foods that still bloat you are often easier fermented. Cabbage becomes sauerkraut. Milk becomes amasi.",
     href: "/ferments",
     cta: "See the recipes",
   },
@@ -61,41 +68,57 @@ export default function HomePage() {
       {/* 2. A ribbon of words, drifting slowly */}
       <Marquee
         label="Things this app helps with"
-        items={["Kefir", "Kombucha", "Thirty plants a week", "Water before coffee", "Sauerkraut", "Ancient grains", "Slow mornings", "Ginger beer", "Chew like you mean it"]}
+        items={["No food left behind", "Easy foods first", "Pap and pumpkin", "Small portions", "Sugar beans, slowly", "Sauerkraut", "Thirty plants a week", "Amasi", "Chew like you mean it"]}
       />
 
-      {/* 3. Three ways to begin */}
-      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="ways-title">
+      {/* 3. The three steps */}
+      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="steps-title">
         <div data-reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <h2 id="ways-title" className="display text-[2.2rem] md:text-[2.8rem]">
-            Three gentle ways to begin
+          <h2 id="steps-title" className="display text-[2.2rem] md:text-[2.8rem]">
+            Settle first, <em className="text-clay-deep">then rebuild</em>
           </h2>
-          <p className="max-w-sm text-cocoa-soft">Start wherever feels easiest. Everything links up as you go.</p>
+          <p className="max-w-sm text-cocoa-soft">
+            Cutting foods out starves the bacteria that live on them. So we take a gentler route.
+          </p>
         </div>
 
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {WAYS_IN.map((way, i) => (
-            <li key={way.href} data-reveal style={{ "--delay": `${i * 140}ms` } as React.CSSProperties}>
+        <ol className="mt-10 grid gap-6 md:grid-cols-3">
+          {STEPS.map((step, i) => (
+            <li key={step.number} data-reveal style={{ "--delay": `${i * 140}ms` } as React.CSSProperties}>
               <Link
-                href={way.href}
-                className="group flex h-full min-h-[19rem] flex-col justify-between rounded-[1.6rem] p-7 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)] md:p-8 bg-porcelain ring-1 ring-cocoa/5"
+                href={step.href}
+                className="group flex h-full min-h-[19rem] flex-col justify-between rounded-[1.6rem] bg-porcelain p-7 ring-1 ring-cocoa/5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)] md:p-8"
               >
                 {/* The large number drifts up slightly on hover, a small sign that the card is alive. */}
-                <span className={`display text-[4.5rem] italic leading-none opacity-70 transition duration-500 group-hover:-translate-y-1 group-hover:opacity-100 text-clay-deep`}>
-                  {way.number}
+                <span className="display text-[4.5rem] italic leading-none text-clay-deep opacity-70 transition duration-500 group-hover:-translate-y-1 group-hover:opacity-100">
+                  {step.number}
                 </span>
                 <div>
-                  <h3 className="display text-[1.75rem] leading-tight">{way.title}</h3>
-                  <p className="mt-3 text-cocoa-soft">{way.text}</p>
+                  <p className="eyebrow">{step.when}</p>
+                  <h3 className="display mt-2 text-[1.75rem] leading-tight">{step.title}</h3>
+                  <p className="mt-3 text-cocoa-soft">{step.text}</p>
                   <span className="mt-6 inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.16em] text-clay-deep">
-                    {way.cta}
+                    {step.cta}
                     <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
                   </span>
                 </div>
               </Link>
             </li>
           ))}
-        </ul>
+        </ol>
+
+        {/* The other ways in, kept as a quiet line so the three steps stay the main story. */}
+        <p data-reveal className="mt-8 text-cocoa-soft">
+          Not sure where you stand?{" "}
+          <Link href="/check-in" className="text-clay-deep underline underline-offset-4">
+            Take the check-in
+          </Link>
+          . Short on ideas for supper?{" "}
+          <Link href="/kitchen" className="text-clay-deep underline underline-offset-4">
+            Scan your kitchen
+          </Link>
+          .
+        </p>
       </section>
 
       {/* 4. A feeling, not a feature. The photo drifts as you scroll.
@@ -124,7 +147,52 @@ export default function HomePage() {
         </Parallax>
       </section>
 
-      {/* 5. The labelled gut plate */}
+      {/* 5. Start close to home: your gut is used to the food you grew up on, so begin there. */}
+      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="home-food-title">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16">
+          <div data-reveal>
+            <p className="eyebrow">Start close to home</p>
+            <h2 id="home-food-title" className="display mt-4 text-[2.2rem] md:text-[2.8rem]">
+              Your gut knows <em className="text-clay-deep">where you grew up</em>
+            </h2>
+            <p className="mt-5 text-cocoa-soft">
+              For most of history, people ate only what grew near them, and their gut bacteria grew used to it. Today
+              our plates travel the world. You can still eat food from anywhere. Just start with the food of your own
+              region, then add the rest slowly.
+            </p>
+            <p className="mt-4 text-cocoa-soft">
+              The same goes if you move. Living in the Netherlands? Begin with the easy Dutch vegetables first, then work
+              your way out.
+            </p>
+          </div>
+
+          {/* The South African version, as two short lists. */}
+          <div data-reveal style={{ "--delay": "150ms" } as React.CSSProperties} className="grid gap-5 sm:grid-cols-2">
+            <div className="rounded-[1.5rem] bg-porcelain p-7 ring-1 ring-cocoa/5">
+              <p className="eyebrow">Start with</p>
+              <ul className="mt-4 space-y-1.5">
+                {CLOSE_TO_HOME.easy.map((food) => (
+                  <li key={food} className="display text-[1.25rem]">
+                    {food}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-[1.5rem] bg-oat p-7">
+              <p className="eyebrow">Then bring back</p>
+              <ul className="mt-4 space-y-1.5">
+                {CLOSE_TO_HOME.bringBack.map((food) => (
+                  <li key={food} className="display text-[1.25rem]">
+                    {food}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. The labelled gut plate */}
       <section className="mx-auto max-w-6xl px-5 py-20 md:px-8" aria-labelledby="plate-heading">
         <div data-reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Did you know?</p>
@@ -132,9 +200,9 @@ export default function HomePage() {
             Ten plants, <em className="text-clay-deep">one plate</em>
           </h2>
           <p className="mt-4 text-cocoa-soft">
-            People who eat thirty or more different plant foods a week tend to have more varied gut bacteria than
-            people who eat ten or fewer. Fruit, grains, seeds, herbs and spices all count. This plate gets you a third
-            of the way there.
+            Every plant feeds its own kind of gut bacteria. People who eat thirty or more different plant foods a week
+            tend to have more varied gut bacteria than people who eat ten or fewer. Fruit, grains, seeds, herbs and
+            spices all count. This plate gets you a third of the way there.
           </p>
         </div>
         <div className="mt-10">
@@ -142,7 +210,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Little things worth knowing */}
+      {/* 7. Little things worth knowing */}
       <section className="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="facts-heading">
         <div data-reveal className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <h2 id="facts-heading" className="display text-[2.2rem] md:text-[2.8rem]">
@@ -155,10 +223,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Ancient grains and sourdough, on a dark cocoa band */}
+      {/* 8. Ancient grains and sourdough, on a dark cocoa band */}
       <AncientGrains />
 
-      {/* 8. Rituals preview, on the sculpted linen photo (used once on this page).
+      {/* 9. Rituals preview, on the sculpted linen photo (used once on this page).
              The photo fills the card behind the words and drifts as you scroll. */}
       <section className="mx-auto max-w-6xl px-3 py-16 md:px-8" aria-labelledby="rituals-title">
         <div className="relative overflow-hidden rounded-[2rem]">

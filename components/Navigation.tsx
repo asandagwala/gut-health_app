@@ -10,12 +10,15 @@ import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "./Icon";
 import { BRAND } from "@/lib/brand";
 
+// "Two weeks" (the settle-then-welcome-back method) is the heart of the app, so it sits
+// second. Rituals moved out of the tab bar to make room (five tabs is the most a phone
+// bar can hold comfortably); it is still linked from the home page and the footer.
 const LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/", label: "Today", icon: "today" },
+  { href: "/two-weeks", label: "Two weeks", icon: "calendar" },
   { href: "/check-in", label: "Check-in", icon: "leaf" },
-  { href: "/kitchen", label: "Kitchen", icon: "camera" },
   { href: "/ferments", label: "Ferments", icon: "jar" },
-  { href: "/rituals", label: "Rituals", icon: "sun" },
+  { href: "/kitchen", label: "Kitchen", icon: "camera" },
 ];
 
 // A link is "active" if we're on that page or one inside it.

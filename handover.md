@@ -6,6 +6,18 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-11: New direction from the client: "settle first, then bring food back"
+- The client wants the app to lead with gut basics, not fermentation. Their idea: one week of low-FODMAP (easy) foods to calm the gut, then a week of bringing high-FODMAP foods back in small doses, so no food gets cut out for good ("no food left behind"). Start with the food of your own region. Ferments come after, to make hard foods easier.
+- New page **Your two weeks** (`app/two-weeks/page.tsx`), with all its food content in `lib/twoWeeks.ts`. It has: why we don't cut food out (bacteria live on plants; the exercise comparison), week one food lists, cooking without onion, week two test days (one FODMAP family every second day: day 8 onion/garlic, 10 beans, 12 milk, 14 fruit sugars), ferment swaps, a safety note.
+- A two-week diary (`app/two-weeks/Journal.tsx`): score belly, energy and sleep 1 to 5 each day, plus a short note. Saved only in the browser (`loadJournal`/`saveJournal` in `lib/storage.ts`, key `belly.twoweeks.v1`). From day 8 it compares week one with week two.
+- Home: new hero words and buttons, a three-step section (Settle, Welcome back, Ferment) replacing "three ways in", and a "Start close to home" section (South African easy foods, then foods to bring back). Check-in and Kitchen are linked in one quiet line.
+- Navigation: tabs are now Today, Two weeks, Check-in, Ferments, Kitchen. Rituals and Reminders moved to the footer links (the bell still opens Reminders).
+- The pumpkin seed photo moved from the home fact cards to the Two weeks page (one photo, one place). Fact cards are now three.
+- Check-in plan ends with a "Your next step" card linking to Two weeks. The bloating tip no longer says to cut onion and garlic out.
+- Corrections to the client's notes, kept in the content: green peas are high FODMAP (not low); butternut and sweet potato are only low in small portions; FODMAPs are fermentable carbohydrates, not polyphenols. The client also asked for name ideas and is open to new colours; neither has been changed yet.
+- `pnpm build` needs to reach Google Fonts, so in a sandboxed terminal it can fail with "Failed to fetch Bodoni Moda". That is the network, not the code.
+- Not yet deployed.
+
 ### 2026-12-10: Deployed to production
 - Deployed the website to https://gut-health-pi.vercel.app with `pnpm exec vercel deploy --prod --yes`. This release includes everything logged below as "Not yet deployed" (ancient grains, calmer redesigns, rituals layout, photo hero).
 - Convex was not redeployed: nothing in `convex/` has changed since the live backend was created.
@@ -121,7 +133,7 @@ If we later want an App Store listing, we can wrap this, or rebuild the screens 
 | Part | What it does | Where |
 | --- | --- | --- |
 | Next.js website | All the pages and design | `app/`, `components/` |
-| Content | Symptoms → foods and habits, ferment recipes, rituals, reminder messages | `lib/guidance.ts`, `lib/ferments.ts`, `lib/rituals.ts`, `lib/reminderMessages.ts` |
+| Content | The two-week method, symptoms → foods and habits, ferment recipes, rituals, reminder messages | `lib/twoWeeks.ts`, `lib/guidance.ts`, `lib/ferments.ts`, `lib/rituals.ts`, `lib/reminderMessages.ts` |
 | Convex | Our backend: database, server functions and scheduled jobs | `convex/` |
 | Gemini | Looks at kitchen photos and suggests meals | called only from `convex/scan.ts` |
 | Service worker | Shows notifications on the phone, even when the app is closed | `public/sw.js` |
@@ -239,7 +251,7 @@ Push notifications need HTTPS, which Vercel provides.
 3. Replace the placeholder photos (see Images).
 4. Test push on a real iPhone (installed to the home screen) and on Android.
 5. Ideas for later: sign-in so plans sync across devices, a "plants this week" counter, a dark mode, saving favourite recipes, and translations (isiZulu, Afrikaans).
-6. The working name "belly." is set in `lib/brand.ts` (and as the wordmark in `components/Navigation.tsx`, `app/layout.tsx` and `public/sw.js`).
+6. The client is choosing a name (their idea: "Gut Amplifier"). Suggested instead: "Ground Up". The working name "belly." is set in `lib/brand.ts` (and as the wordmark in `components/Navigation.tsx`, `app/layout.tsx` and `public/sw.js`).
 
 ## Undoing risky changes
 

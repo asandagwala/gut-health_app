@@ -23,9 +23,10 @@ export default function FermentsPage() {
         eyebrow="The ferment shelf"
         title={<>Live cultures, <em className="text-clay-deep">made at home</em></>}
       >
+        {/* Ferments are step three of the two-week method: they make hard foods easier. */}
         <p>
-          Fermented drinks and foods are full of live cultures. Start with water kefir or milk kefir. Both are
-          forgiving, quick and nearly impossible to get wrong.
+          Fermenting lets good bacteria do some of the digesting before you eat, so foods that bloat you fresh often
+          sit easier this way. Start with water kefir or milk kefir. Both are forgiving and quick.
         </p>
       </PhotoHero>
       <div className="mx-auto max-w-6xl px-5 md:px-8">

@@ -89,17 +89,18 @@ export function HeroVideo() {
       <div className="absolute inset-0 bg-gradient-to-t from-cocoa/95 via-cocoa/60 via-45% to-transparent to-80%" />
 
       <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-28 md:px-8 md:pb-20">
-        <p className="rise text-[0.72rem] uppercase tracking-[0.24em] text-porcelain/90">Gut care, made gentle</p>
+        <p className="rise text-[0.72rem] uppercase tracking-[0.24em] text-porcelain/90">No food left behind</p>
         <h1 className="display rise mt-4 max-w-3xl text-[2.8rem] leading-[1.05] sm:text-[3.8rem] lg:text-[5rem]">
-          Look after your gut, <em className="text-[#f0c9a8]">and it will look after you.</em>
+          Build your gut back up, <em className="text-[#f0c9a8]">without cutting food out.</em>
         </h1>
         <p className="rise mt-5 max-w-md text-[1.08rem] text-porcelain/85" style={{ animationDelay: "120ms" }}>
-          Tell us how you feel, and we&apos;ll suggest real foods, simple ferments and small daily habits that help.
+          Start with foods your gut finds easy. Then bring the harder ones back, a little at a time, until your gut
+          can enjoy them again.
         </p>
         <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: "200ms" }}>
-          <ButtonLink href="/check-in">Start your check-in</ButtonLink>
-          <ButtonLink href="/kitchen" variant="onDark">
-            Scan your kitchen
+          <ButtonLink href="/two-weeks">Start your two weeks</ButtonLink>
+          <ButtonLink href="/check-in" variant="onDark">
+            Check in first
           </ButtonLink>
         </div>
       </div>
