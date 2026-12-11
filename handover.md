@@ -6,6 +6,11 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-12: Deployed to production
+- Deployed the region picker on Rebuild and the cucumber photo to https://gut-health-pi.vercel.app (`pnpm exec vercel deploy --prod --yes`) after lint, typecheck and build passed. Convex unchanged, not redeployed.
+- Checked live: the "Start with the food of home" section and the cucumber photo load on /rebuild.
+- To undo: promote the previous production deployment in the Vercel dashboard.
+
 ### 2026-12-11: Cucumber photo on Rebuild
 - New photo from Asanda, `public/images/cucumber-water.jpg` (cucumber slices in water), now beside the stage one Settle heading on `/rebuild`. The original had a title ("The Gut Health Grocery List") and a creator's handle over it. The title was painted out with OpenCV inpainting and the handle cropped off, so no one else's branding shows.
 - The other photo sent with it (the apple-shaped plate with yoghurt, chia, artichoke, miso and apple) is already on the site as `apple-plate.jpg` on the check-in page, so it was not added twice. Its label "Sesame seeds" was wrong anyway: those are chia seeds.
