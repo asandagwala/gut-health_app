@@ -6,6 +6,13 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-11: Deployed to production
+- Deployed to https://gut-health-pi.vercel.app with `pnpm exec vercel deploy --prod --yes`. This release includes every 2026-12-11 entry below marked "Not yet deployed" (the client's new direction, Rebuild, the FODMAP section, the fact pop-up, the region picker).
+- Lint, typecheck and `pnpm build` passed first. The build fetches Google Fonts, so in a sandbox it must run with network access.
+- Convex was not redeployed: nothing in `convex/` has changed.
+- Checked live: /rebuild and the home page (with the region picker) load. The in-app test browser can't register service workers, so offline/PWA install was not re-checked there; `/sw.js` is served correctly (200, JavaScript, `worker-src 'self'`).
+- To undo: in the Vercel dashboard (project gut-health, Deployments), promote the previous production deployment.
+
 ### 2026-12-11: Pap removed, food content made global
 - Asanda questioned pap and asked for the app to work worldwide, not only in South Africa.
 - Pap is low FODMAP (easy to digest) but refined and low in fibre, so it is no longer used as an example anywhere. Grain examples are now rice, oats, potatoes, quinoa, sorghum, millet and buckwheat.
