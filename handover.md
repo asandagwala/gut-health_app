@@ -6,6 +6,9 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-11: Working on main from now on
+- Asanda is the only one on this project, so all work now goes straight to `main`. `feature/v1-foundation` was fast-forwarded into `main` (no merge commit) and pushed. Vercel production deploys still need Asanda's yes.
+
 ### 2026-12-11: Deployed to production
 - Deployed to https://gut-health-pi.vercel.app with `pnpm exec vercel deploy --prod --yes`. This release includes every 2026-12-11 entry below marked "Not yet deployed" (the client's new direction, Rebuild, the FODMAP section, the fact pop-up, the region picker).
 - Lint, typecheck and `pnpm build` passed first. The build fetches Google Fonts, so in a sandbox it must run with network access.
@@ -286,7 +289,7 @@ Push notifications need HTTPS, which Vercel provides.
 
 ## Undoing risky changes
 
-- Everything is on the branch `feature/v1-foundation`. `main` still holds only the initial commit. To throw the branch away: `git checkout main && git branch -D feature/v1-foundation`.
+- Work happens directly on `main` (Asanda is the only person on this project, so there are no feature branches or PRs). The old `feature/v1-foundation` branch was fast-forwarded into `main` on 2026-12-11 and is no longer used. To undo a bad change on main, use `git revert <commit>` rather than rewriting history.
 - To switch off reminders for everyone, comment out the line in `convex/crons.ts` and run `pnpm convex deploy`.
 - To switch off the kitchen scan, remove `GEMINI_API_KEY` from Convex (`pnpm convex env remove GEMINI_API_KEY`). The page then shows a calm error.
 - Lower the scan limits in `convex/limits.ts`.
