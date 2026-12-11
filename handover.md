@@ -6,6 +6,12 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-12: Kitchen scan fails on the live site (wrong key stored)
+- Every live scan showed "We couldn't read your kitchen just now". The production Convex logs (`pnpm exec convex logs --prod`) show Google answering 401 "API key not valid" (`ACCESS_TOKEN_TYPE_UNSUPPORTED`).
+- The code is fine (it sends the key in the `x-goog-api-key` header). The value saved as `GEMINI_API_KEY` in the production Convex deployment is not a Gemini API key: a real one is 39 characters and starts with `AIza`; the stored one is 159 characters, which looks like a temporary Google sign-in token.
+- Fix: create a key in Google AI Studio (aistudio.google.com, Get API key) and save it as `GEMINI_API_KEY` in the Convex dashboard, project gut-health, production deployment (hallowed-bat-998), Settings, Environment Variables. No redeploy is needed; Convex picks it up straight away.
+- Status: waiting for Asanda to paste the new key into the dashboard.
+
 ### 2026-12-12: Deployed to production
 - Deployed the region picker on Rebuild and the cucumber photo to https://gut-health-pi.vercel.app (`pnpm exec vercel deploy --prod --yes`) after lint, typecheck and build passed. Convex unchanged, not redeployed.
 - Checked live: the "Start with the food of home" section and the cucumber photo load on /rebuild.
