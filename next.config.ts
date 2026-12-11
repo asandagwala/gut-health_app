@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
       { source: "/kitchen", destination: "/meals", permanent: true },
       { source: "/rituals", destination: "/habits", permanent: true },
       { source: "/ferments", destination: "/meals#ferments", permanent: true },
+      // "How it works" moved back onto the home page.
+      { source: "/learn", destination: "/#fodmap", permanent: true },
     ];
   },
   async headers() {

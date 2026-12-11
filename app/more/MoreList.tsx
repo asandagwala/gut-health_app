@@ -25,7 +25,7 @@ const GROUPS: { title: string; rows: { href: string; label: string; hint: string
   },
   {
     title: "Learn",
-    rows: [{ href: "/learn", label: "How it works", hint: "Why we bring foods back instead of cutting them out" }],
+    rows: [{ href: "/#fodmap", label: "How it works", hint: "Easy foods, harder foods, and why we bring them back" }],
   },
 ];
 

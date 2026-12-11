@@ -13,7 +13,7 @@ import { BRAND } from "@/lib/brand";
 // Five tabs with plain names, like a fitness app: what's happening today, a daily log,
 // your plan, food ideas, and everything else. Each name says exactly where it leads.
 const LINKS: { href: string; label: string; icon: IconName }[] = [
-  { href: "/", label: "Today", icon: "today" },
+  { href: "/", label: "Home", icon: "today" },
   { href: "/diary", label: "Diary", icon: "book" },
   { href: "/plan", label: "Plan", icon: "sprout" },
   { href: "/meals", label: "Meals", icon: "bowl" },
@@ -25,7 +25,6 @@ const BELONGS_TO: Record<string, string> = {
   "/ferments": "/meals",
   "/reminders": "/more",
   "/habits": "/more",
-  "/learn": "/more",
   "/setup": "/more",
 };
 

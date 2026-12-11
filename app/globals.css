@@ -178,9 +178,23 @@ body {
   animation: notify-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
 }
 
+/* The drifting ribbon of words. It pauses while you hover over it. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kenburns,
-  .notify-in {
+  .notify-in,
+  .marquee-track {
     animation: none;
   }
 }
