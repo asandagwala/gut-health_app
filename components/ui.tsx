@@ -44,16 +44,3 @@ export function PageIntro({
     </div>
   );
 }
-
-// A thin divider with a small diamond in the middle, like the font sheet reference.
-export function Ornament() {
-  return (
-    <div className="flex items-center gap-4 text-clay" aria-hidden="true">
-      <span className="h-px flex-1 bg-cocoa/15" />
-      <svg viewBox="0 0 12 12" className="h-3 w-3">
-        <path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="currentColor" />
-      </svg>
-      <span className="h-px flex-1 bg-cocoa/15" />
-    </div>
-  );
-}

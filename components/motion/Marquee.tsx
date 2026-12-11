@@ -13,13 +13,18 @@
 export function Marquee({ items, label }: { items: string[]; label: string }) {
   const strip = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
-      {items.map((item) => (
-        <li key={item} className="flex items-center">
-          <span className="display whitespace-nowrap px-6 text-[1.7rem] italic text-porcelain md:px-10 md:text-[2.4rem]">{item}</span>
-          {/* Small four-point star, echoing the sparkle in the mood board. */}
-          <svg viewBox="0 0 12 12" className="h-3 w-3 shrink-0 text-honey-soft" aria-hidden="true">
-            <path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="currentColor" />
-          </svg>
+      {/*
+        No icon between the phrases (a sparkle there read as an "AI" cliché). Instead the phrases
+        alternate between italic and upright type, so each one still reads on its own.
+      */}
+      {items.map((item, index) => (
+        <li
+          key={item}
+          className={`display whitespace-nowrap px-8 text-[1.7rem] text-porcelain md:px-12 md:text-[2.4rem] ${
+            index % 2 === 0 ? "italic" : "text-porcelain/80"
+          }`}
+        >
+          {item}
         </li>
       ))}
     </ul>

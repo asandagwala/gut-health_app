@@ -19,7 +19,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { PageIntro, Ornament } from "@/components/ui";
+import { PageIntro } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { EASY_FOODS, FERMENT_SWAPS, FLAVOUR_TIPS, FOOD_FAMILIES } from "@/lib/rebuild";
 import { RegionFoods } from "@/components/RegionFoods";
@@ -90,12 +90,9 @@ export default function RebuildPage() {
         </blockquote>
       </section>
 
-      <div className="my-24">
-        <Ornament />
-      </div>
 
       {/* ---------- 3. Settle ---------- */}
-      <section id="settle" className="scroll-mt-24" aria-labelledby="settle-title">
+      <section id="settle" className="mt-28 scroll-mt-24" aria-labelledby="settle-title">
         {/* Heading on the left, a calm "easy food" photo on the right (stacked on phones). */}
         <div className="grid gap-10 md:grid-cols-[1fr_18rem] md:items-end md:gap-14">
           <div data-reveal>

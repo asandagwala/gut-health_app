@@ -9,7 +9,7 @@
 */
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { ButtonLink, Ornament } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 import { AGE_OPTIONS, FOUNDATIONS, SYMPTOM_OPTIONS, buildPlan, type Profile } from "@/lib/guidance";
 import { getFerment } from "@/lib/ferments";
 
@@ -180,8 +180,7 @@ export function PlanView({
         {plan.foods.length > 0 && (
           <section className="mt-20" aria-labelledby="basics-title">
             <div data-reveal className="mx-auto max-w-xl text-center">
-              <Ornament />
-              <h2 id="basics-title" className="display mt-8 text-[2.2rem]">
+              <h2 id="basics-title" className="display text-[2.2rem]">
                 The quiet <em className="text-clay-deep">basics</em>
               </h2>
               <p className="mt-3 text-cocoa-soft">These help almost everyone, whatever brought you here.</p>

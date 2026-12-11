@@ -22,7 +22,7 @@ import { DidYouKnow } from "@/components/DidYouKnow";
 import { AncientGrains } from "@/components/AncientGrains";
 import { Marquee } from "@/components/motion/Marquee";
 import { Parallax } from "@/components/motion/Parallax";
-import { ButtonLink, Ornament } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { RITUALS } from "@/lib/rituals";
 import { RegionFoods } from "@/components/RegionFoods";
@@ -199,8 +199,7 @@ export default function HomePage() {
 
           <div className="relative px-6 py-16 md:px-12 md:py-24">
             <div data-reveal>
-              <Ornament />
-              <h2 id="rituals-title" className="display mt-10 text-center text-[2.2rem] md:text-[2.8rem]">
+              <h2 id="rituals-title" className="display text-center text-[2.2rem] md:text-[2.8rem]">
                 Small rituals, <em>big difference</em>
               </h2>
             </div>
