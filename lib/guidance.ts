@@ -143,7 +143,7 @@ export const SYMPTOMS: Record<SymptomId, SymptomGuide> = {
     ],
     easeOff: [
       "Fizzy drinks and chewing gum, because both add air.",
-      "Onion, garlic, beans and wheat are common triggers. Don't cut them out for good: ease off for a week, then bring them back slowly (see Your two weeks).",
+      "Onion, garlic, beans and wheat are common triggers. Don't cut them out for good: ease off for a week, then bring them back slowly (see Rebuild).",
     ],
   },
   constipation: {

@@ -23,7 +23,7 @@ export default function FermentsPage() {
         eyebrow="The ferment shelf"
         title={<>Live cultures, <em className="text-clay-deep">made at home</em></>}
       >
-        {/* Ferments are step three of the two-week method: they make hard foods easier. */}
+        {/* Ferments are stage three of the Rebuild method: they make hard foods easier. */}
         <p>
           Fermenting lets good bacteria do some of the digesting before you eat, so foods that bloat you fresh often
           sit easier this way. Start with water kefir or milk kefir. Both are forgiving and quick.

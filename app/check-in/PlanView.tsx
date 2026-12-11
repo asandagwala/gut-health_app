@@ -248,18 +248,18 @@ export function PlanView({
           </section>
         )}
 
-        {/* The next step for everyone: the two-week method (settle, then welcome food back). */}
+        {/* The next step for everyone: the Rebuild method (settle, then welcome food back). */}
         <section data-reveal className="mt-20 rounded-[1.75rem] bg-oat p-7 md:p-10" aria-labelledby="next-title">
           <p className="eyebrow">Your next step</p>
           <h2 id="next-title" className="display mt-3 text-[2rem] md:text-[2.4rem]">
             Settle for a week, <em className="text-clay-deep">then bring food back</em>
           </h2>
           <p className="mt-3 max-w-2xl text-cocoa-soft">
-            The ideas above are a good start. To really rebuild your gut, follow our two weeks: easy foods first, then the
-            harder ones in small amounts, so you never have to cut food out for good.
+            The ideas above are a good start. To really rebuild your gut, start with easy foods, then bring the harder
+            ones back in small amounts, at your own pace. That way you never have to cut food out for good.
           </p>
           <div className="mt-6">
-            <ButtonLink href="/two-weeks">Start your two weeks</ButtonLink>
+            <ButtonLink href="/rebuild">Start rebuilding</ButtonLink>
           </div>
         </section>
 

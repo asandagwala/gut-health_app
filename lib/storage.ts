@@ -65,13 +65,16 @@ export function saveRitual(ritual: ChosenRitual | null): void {
   }
 }
 
-// ---------- The two-week journal ----------
-// How someone felt each day of their two weeks. Like the check-in, this stays on their device.
+// ---------- The gut diary ----------
+// How someone felt on the days they wrote in their diary. Like the check-in, this stays on their device.
+// There's no end date: people can keep writing for as long as they find it useful.
 
-const JOURNAL_KEY = "belly.twoweeks.v1";
+const DIARY_KEY = "belly.diary.v1";
 
-export type JournalEntry = { belly: number; energy: number; sleep: number; note: string };
-export type Journal = { startedOn: string; entries: Record<string, JournalEntry> }; // entries are keyed by day number, "1" to "14"
+export type DiaryEntry = { belly: number; energy: number; sleep: number; note: string };
+export type Diary = { startedOn: string; entries: Record<string, DiaryEntry> }; // entries are keyed by date, "YYYY-MM-DD"
+
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 // Makes sure a score is a whole number from 1 to 5, whatever was stored.
 function cleanScore(value: unknown): number {
@@ -80,17 +83,17 @@ function cleanScore(value: unknown): number {
   return 3;
 }
 
-export function loadJournal(): Journal | null {
+export function loadDiary(): Diary | null {
   try {
-    const raw = window.localStorage.getItem(JOURNAL_KEY);
+    const raw = window.localStorage.getItem(DIARY_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<Journal>;
+    const parsed = JSON.parse(raw) as Partial<Diary>;
     // Stored data can be old or edited by hand, so we check its shape before trusting it.
-    if (typeof parsed.startedOn !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(parsed.startedOn)) return null;
-    const entries: Record<string, JournalEntry> = {};
-    for (const [day, entry] of Object.entries(parsed.entries ?? {})) {
-      if (!/^\d{1,2}$/.test(day) || !entry) continue;
-      entries[day] = {
+    if (typeof parsed.startedOn !== "string" || !DATE_PATTERN.test(parsed.startedOn)) return null;
+    const entries: Record<string, DiaryEntry> = {};
+    for (const [date, entry] of Object.entries(parsed.entries ?? {})) {
+      if (!DATE_PATTERN.test(date) || !entry) continue;
+      entries[date] = {
         belly: cleanScore(entry.belly),
         energy: cleanScore(entry.energy),
         sleep: cleanScore(entry.sleep),
@@ -103,12 +106,12 @@ export function loadJournal(): Journal | null {
   }
 }
 
-export function saveJournal(journal: Journal | null): void {
+export function saveDiary(diary: Diary | null): void {
   try {
-    if (journal) window.localStorage.setItem(JOURNAL_KEY, JSON.stringify(journal));
-    else window.localStorage.removeItem(JOURNAL_KEY);
+    if (diary) window.localStorage.setItem(DIARY_KEY, JSON.stringify(diary));
+    else window.localStorage.removeItem(DIARY_KEY);
   } catch {
-    // Storage unavailable: the journal just won't be remembered.
+    // Storage unavailable: the diary just won't be remembered.
   }
 }
 

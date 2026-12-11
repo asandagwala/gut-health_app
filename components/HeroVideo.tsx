@@ -98,7 +98,7 @@ export function HeroVideo() {
           can enjoy them again.
         </p>
         <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: "200ms" }}>
-          <ButtonLink href="/two-weeks">Start your two weeks</ButtonLink>
+          <ButtonLink href="/rebuild">Start rebuilding</ButtonLink>
           <ButtonLink href="/check-in" variant="onDark">
             Check in first
           </ButtonLink>

@@ -1,12 +1,14 @@
 /*
-  The content for "Your two weeks", the heart of the app.
+  The content for "Rebuild", the heart of the app.
 
-  The idea, in plain words:
-  - Week one (Settle): eat mostly low-FODMAP foods. These are foods most guts break down
-    easily, so bloating and cramps calm down.
-  - Week two (Welcome back): bring the harder, high-FODMAP foods back one family at a time,
-    in small portions, with a rest day in between to see how you feel.
-  - After that: keep going, and lean on fermented versions of the foods that are still hard.
+  The idea, in plain words. It is not a quick fix or a challenge with an end date.
+  It's a way of eating that people move through at their own pace:
+  - Settle: eat mostly low-FODMAP foods for about a week. These are foods most guts break
+    down easily, so bloating and cramps calm down.
+  - Welcome back: bring the harder, high-FODMAP foods back one family at a time, in small
+    portions, with a rest day after each to see how you feel. This takes a few weeks.
+  - Ferment and keep going: lean on fermented versions of the foods that are still hard,
+    and keep adding variety for good.
 
   What is FODMAP? A group of carbohydrates (types of sugar and fibre) that some guts find
   hard to break down. The letters stand for Fermentable Oligosaccharides, Disaccharides,
@@ -22,7 +24,7 @@
   Everything here is plain data, so the pages stay simple and the words are easy to edit.
 */
 
-// ---------- Week one: foods your gut finds easy ----------
+// ---------- Settle: foods your gut finds easy ----------
 
 export type FoodGroup = { title: string; foods: string[] };
 
@@ -60,59 +62,63 @@ export const EASY_FOODS: FoodGroup[] = [
   },
 ];
 
-// Onion and garlic are in almost every pot, so people need another way to add flavour in week one.
+// Onion and garlic are in almost every pot, so people need another way to add flavour while they settle.
 export const FLAVOUR_TIPS = [
   "Use the green tops of spring onions and chives instead of onion.",
   "Garlic-infused oil gives you the taste of garlic without the part that bloats. Just don't eat the garlic pieces.",
   "Lean on fresh ginger, herbs, lemon, chilli and a good pinch of salt.",
 ];
 
-// ---------- Week two: bringing foods back ----------
+// ---------- Welcome back: bringing foods back ----------
 
-export type TestDay = {
-  day: number;
+export type FoodFamily = {
   family: string; // the plain-language name of the FODMAP group
   foods: string; // which foods belong to it
-  tryThis: string; // the small test portion
+  tryThis: string; // the small first portion
 };
 
-// One family every second day. The days in between are rest days: back to week-one food,
-// so any reaction clearly belongs to the food you just tried.
-export const TEST_DAYS: TestDay[] = [
+// The families in a suggested order: the everyday ones first. Each one gets a test day,
+// then a rest day on settle foods, so any reaction clearly belongs to the food just tried.
+// There is no deadline. People move on when they feel ready.
+export const FOOD_FAMILIES: FoodFamily[] = [
   {
-    day: 8,
     family: "Onion and garlic",
-    foods: "Onion, garlic, leeks, and wheat bread in big portions.",
+    foods: "Onion, garlic and leeks.",
     tryThis: "Cook a tablespoon of onion or half a clove of garlic into your supper.",
   },
   {
-    day: 10,
     family: "Beans and lentils",
-    foods: "Sugar beans, lentils, chickpeas, and green peas.",
+    foods: "Sugar beans, lentils, chickpeas and green peas.",
     tryThis: "Two tablespoons of well-cooked lentils or beans.",
   },
   {
-    day: 12,
     family: "Milk",
     foods: "Fresh milk, soft cheese and ordinary yoghurt.",
     tryThis: "Half a cup of ordinary milk, or a small tub of yoghurt.",
   },
   {
-    day: 14,
     family: "Fruit sugars",
     foods: "Apples, pears, mango, watermelon and honey.",
     tryThis: "Half an apple, or a few slices of mango.",
   },
+  {
+    family: "Wheat",
+    foods: "Ordinary bread, pasta and wholewheat crackers.",
+    tryThis: "One slice of ordinary bread.",
+  },
+  {
+    family: "Cabbage and broccoli",
+    foods: "Cabbage, broccoli stalks and Brussels sprouts in bigger portions.",
+    tryThis: "Half a cup of cooked cabbage.",
+  },
+  {
+    family: "Mushrooms and cauliflower",
+    foods: "Mushrooms, cauliflower and sweetcorn.",
+    tryThis: "A few slices of mushroom in a stir-fry.",
+  },
 ];
 
-// The families that still need their turn after day 14. Same method, same small portions.
-export const LATER_FAMILIES = [
-  "Cabbage and broccoli in big portions",
-  "Mushrooms and cauliflower",
-  "Wholewheat bread and pasta",
-];
-
-// ---------- After two weeks: ferment the hard ones ----------
+// ---------- Ferment the hard ones ----------
 
 // Fermenting lets bacteria break down some of the hard-to-digest carbohydrates before you eat
 // the food. So a food that bloats you fresh is often kinder once it has been fermented.
@@ -130,9 +136,9 @@ export const CLOSE_TO_HOME = {
   bringBack: ["Sugar beans", "Cabbage", "The onion in your stew", "Fresh milk", "Mango"],
 };
 
-// ---------- The daily check-in during the two weeks ----------
+// ---------- The gut diary ----------
 
-// Three things people can feel change, scored 1 to 5 each day.
+// Three things people can feel change, scored 1 to 5 on the days they write in it.
 export const JOURNAL_SCALES = [
   { id: "belly", label: "Belly comfort", low: "Sore and bloated", high: "Calm" },
   { id: "energy", label: "Energy", low: "Flat", high: "Bright" },
@@ -140,5 +146,3 @@ export const JOURNAL_SCALES = [
 ] as const;
 
 export type ScaleId = (typeof JOURNAL_SCALES)[number]["id"];
-
-export const PLAN_LENGTH_DAYS = 14;

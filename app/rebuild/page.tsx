@@ -1,16 +1,19 @@
 /*
-  "Your two weeks": the method at the heart of the app.
+  "Rebuild": the method at the heart of the app.
+
+  It's deliberately not a challenge with an end date. Quick fixes don't rebuild a gut.
+  It's three stages that people move through at their own pace, and the last one lasts for good.
 
   The story the page tells, top to bottom:
   1. The promise: we don't cut food out. We settle the gut, then bring food back.
   2. Why: every plant feeds its own bacteria, and the gut, like a muscle, gets used to work slowly.
-  3. Week one (Settle): the easy, low-FODMAP foods, and how to cook without onion and garlic.
-  4. Week two (Welcome back): one harder food family every second day, in small portions.
-  5. After that: ferment the foods that are still hard.
-  6. The diary, so people can see how they feel.
+  3. Settle (about a week): the easy, low-FODMAP foods, and how to cook without onion and garlic.
+  4. Welcome back (a few weeks): one harder food family at a time, in small portions.
+  5. Ferment and keep going: fermented swaps for foods that are still hard.
+  6. The gut diary, so people can see how they feel.
   7. A safety note.
 
-  All the words about foods live in lib/twoWeeks.ts. This file is only layout.
+  All the words about foods live in lib/rebuild.ts. This file is only layout.
   The pumpkin seed photo is used here and nowhere else (one photo, one place).
 */
 import type { Metadata } from "next";
@@ -18,12 +21,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageIntro, Ornament } from "@/components/ui";
 import { Icon } from "@/components/Icon";
-import { EASY_FOODS, FERMENT_SWAPS, FLAVOUR_TIPS, LATER_FAMILIES, TEST_DAYS } from "@/lib/twoWeeks";
-import { TwoWeekJournal } from "./Journal";
+import { EASY_FOODS, FERMENT_SWAPS, FLAVOUR_TIPS, FOOD_FAMILIES } from "@/lib/rebuild";
+import { GutDiary } from "./GutDiary";
 
 export const metadata: Metadata = {
-  title: "Your two weeks",
-  description: "Settle your gut with easy foods for a week, then bring the harder ones back, a little at a time.",
+  title: "Rebuild",
+  description: "Settle your gut with easy foods, then bring the harder ones back, a little at a time and at your own pace.",
 };
 
 // A small delay for each item in a list, so they arrive one after another.
@@ -31,7 +34,7 @@ function stagger(index: number) {
   return { "--delay": `${(index % 4) * 100}ms` } as React.CSSProperties;
 }
 
-export default function TwoWeeksPage() {
+export default function RebuildPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 pt-12 md:px-8 md:pt-20">
       {/* ---------- 1. The promise ---------- */}
@@ -45,9 +48,9 @@ export default function TwoWeeksPage() {
           }
         >
           <p>
-            We don&apos;t cut foods out for good. For one week, you eat foods your gut finds easy, so the bloating
-            calms down. In week two, you bring the harder foods back in small amounts. Bit by bit, your gut learns to
-            handle them again.
+            This isn&apos;t a diet or a quick fix. First you eat foods your gut finds easy, so the bloating calms down.
+            Then you bring the harder foods back in small amounts, at your own pace. Bit by bit, your gut learns to
+            handle them again, and you keep eating the foods you love.
           </p>
         </PageIntro>
         <figure data-reveal="zoom" className="overflow-hidden rounded-[1.75rem]">
@@ -92,13 +95,13 @@ export default function TwoWeeksPage() {
         <Ornament />
       </div>
 
-      {/* ---------- 3. Week one ---------- */}
-      <section id="week-one" className="scroll-mt-24" aria-labelledby="week-one-title">
+      {/* ---------- 3. Settle ---------- */}
+      <section id="settle" className="scroll-mt-24" aria-labelledby="settle-title">
         <div data-reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
           <span className="display text-[5rem] italic leading-none text-clay-deep md:text-[7rem]">01</span>
           <div>
-            <p className="eyebrow">Week one · Days 1 to 7</p>
-            <h2 id="week-one-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
+            <p className="eyebrow">Stage one · About a week</p>
+            <h2 id="settle-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
               Settle
             </h2>
             <p className="mt-3 max-w-2xl text-cocoa-soft">
@@ -120,7 +123,7 @@ export default function TwoWeeksPage() {
             </div>
           ))}
 
-          {/* Cooking without onion and garlic is the hard part of week one, so it gets its own card. */}
+          {/* Cooking without onion and garlic is the hard part of settling, so it gets its own card. */}
           <div data-reveal style={stagger(EASY_FOODS.length)} className="rounded-[1.5rem] bg-oat p-7">
             <h3 className="display text-[1.45rem]">Flavour without onion</h3>
             <ul className="mt-4 space-y-3 text-cocoa-soft">
@@ -132,44 +135,45 @@ export default function TwoWeeksPage() {
         </div>
 
         <p data-reveal className="mt-8 max-w-2xl text-[0.95rem] text-cocoa-soft">
-          Week one is short on purpose. Staying on low-FODMAP food for months can starve the very bacteria we want to
-          grow.
+          Settling is short on purpose. Staying on low-FODMAP food for months can starve the very bacteria we want to
+          grow. Once the bloating has calmed down, usually after about a week, move on.
         </p>
       </section>
 
-      {/* ---------- 4. Week two ---------- */}
-      <section id="week-two" className="mt-28 scroll-mt-24" aria-labelledby="week-two-title">
+      {/* ---------- 4. Welcome back ---------- */}
+      <section id="welcome-back" className="mt-28 scroll-mt-24" aria-labelledby="welcome-title">
         <div data-reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
           <span className="display text-[5rem] italic leading-none text-clay-deep md:text-[7rem]">02</span>
           <div>
-            <p className="eyebrow">Week two · Days 8 to 14</p>
-            <h2 id="week-two-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
+            <p className="eyebrow">Stage two · A few weeks, at your pace</p>
+            <h2 id="welcome-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
               Welcome back
             </h2>
             <p className="mt-3 max-w-2xl text-cocoa-soft">
-              Now we bring back the high-FODMAP foods, one family at a time. Try a small portion on the test day. The
-              next day, go back to week-one food and notice how you feel. That way you know exactly which food did what.
+              Now we bring back the high-FODMAP foods, one family at a time. Try a small portion one day. The next day,
+              go back to your settle foods and notice how you feel. That way you know exactly which food did what. Then
+              move on to the next family when you&apos;re ready.
             </p>
           </div>
         </div>
 
-        {/* The test days, set like a timeline. */}
+        {/* The food families, in a suggested order, set like a numbered list. */}
         <ol className="mt-12 border-t border-cocoa/15">
-          {TEST_DAYS.map((test, index) => (
+          {FOOD_FAMILIES.map((family, index) => (
             <li
-              key={test.day}
+              key={family.family}
               data-reveal
               style={stagger(index)}
               className="grid gap-x-8 gap-y-2 border-b border-cocoa/15 py-8 md:grid-cols-[8rem_1fr_1.2fr]"
             >
-              <span className="eyebrow pt-2">Day {test.day}</span>
+              <span className="display pt-1 text-[1.3rem] italic text-clay-deep">{String(index + 1).padStart(2, "0")}</span>
               <div>
-                <h3 className="display text-[1.8rem] leading-tight">{test.family}</h3>
-                <p className="mt-1 text-[0.95rem] text-cocoa-soft">{test.foods}</p>
+                <h3 className="display text-[1.8rem] leading-tight">{family.family}</h3>
+                <p className="mt-1 text-[0.95rem] text-cocoa-soft">{family.foods}</p>
               </div>
               <p className="text-cocoa md:pt-2">
-                <span className="text-clay-deep">Try: </span>
-                {test.tryThis}
+                <span className="text-clay-deep">Start with: </span>
+                {family.tryThis}
               </p>
             </li>
           ))}
@@ -184,13 +188,12 @@ export default function TwoWeeksPage() {
             </p>
           </div>
           <div data-reveal style={stagger(1)} className="rounded-[1.5rem] bg-porcelain p-7 ring-1 ring-cocoa/5">
-            <h3 className="display text-[1.45rem]">After day 14</h3>
-            <p className="mt-3 text-cocoa-soft">Keep going in the same way with the families still waiting their turn:</p>
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-cocoa-soft marker:text-clay">
-              {LATER_FAMILIES.map((family) => (
-                <li key={family}>{family}</li>
-              ))}
-            </ul>
+            <h3 className="display text-[1.45rem]">How long does it take?</h3>
+            <p className="mt-3 text-cocoa-soft">
+              As long as your gut needs. With a rest day after each family, working through all seven takes a few
+              weeks. If you need to go slower, that&apos;s fine. There&apos;s no finish line to race to. The goal is a gut that can enjoy a full, varied
+              plate again.
+            </p>
           </div>
         </div>
       </section>
@@ -200,13 +203,14 @@ export default function TwoWeeksPage() {
         <div data-reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
           <span className="display text-[5rem] italic leading-none text-clay-deep md:text-[7rem]">03</span>
           <div>
-            <p className="eyebrow">From week three</p>
+            <p className="eyebrow">Stage three · For good</p>
             <h2 id="ferment-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
-              Ferment the hard ones
+              Ferment, and keep going
             </h2>
             <p className="mt-3 max-w-2xl text-cocoa-soft">
               When food ferments, bacteria do part of the digesting for you. They break down some of the sugars that
-              cause gas. So a food that bloats you fresh is often much kinder once it has been fermented.
+              cause gas. So a food that bloats you fresh is often much kinder once it has been fermented. From here, keep
+              adding new plants. Every one feeds a different kind of gut bacteria.
             </p>
           </div>
         </div>
@@ -231,7 +235,7 @@ export default function TwoWeeksPage() {
         </ul>
       </section>
 
-      {/* ---------- 6. The diary ---------- */}
+      {/* ---------- 6. The gut diary ---------- */}
       <section className="mt-28" aria-labelledby="diary-title">
         <div data-reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">How do you feel?</p>
@@ -244,7 +248,7 @@ export default function TwoWeeksPage() {
           </p>
         </div>
         <div data-reveal className="mx-auto mt-10 max-w-4xl">
-          <TwoWeekJournal />
+          <GutDiary />
         </div>
       </section>
 

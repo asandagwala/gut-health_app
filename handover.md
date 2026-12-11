@@ -6,6 +6,14 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-11: "Two weeks" repositioned as "Rebuild"
+- Asanda felt "two weeks" sounded like a quick-fix gimmick. The method is now **Rebuild**: three stages people move through at their own pace, with no countdown. Stage one, Settle (about a week). Stage two, Welcome back (a few weeks, one food family at a time). Stage three, Ferment and keep going (for good).
+- Renamed: `app/two-weeks/` is now `app/rebuild/` (route `/rebuild`), `lib/twoWeeks.ts` is now `lib/rebuild.ts`. `TEST_DAYS` and `LATER_FAMILIES` merged into one ordered list, `FOOD_FAMILIES` (seven families, each with a small starting portion).
+- The 14-day journal is now an open-ended **gut diary** (`app/rebuild/GutDiary.tsx`). Entries are keyed by date (`loadDiary`/`saveDiary` in `lib/storage.ts`, key `belly.diary.v1`). It shows the last 14 days as dots, and after a week it compares your first week with your last seven days. The old `belly.twoweeks.v1` key is no longer read (it was never deployed).
+- Nav tab is "Rebuild" with a new sprout icon. Hero and check-in buttons say "Start rebuilding". Home cards say "Stage one/two/three".
+- If `pnpm typecheck` complains about `app/two-weeks`, delete the stale generated folder `.next/types`.
+- Not yet deployed.
+
 ### 2026-12-11: FODMAP section and a "Did you know?" pop-up on the home page
 - Asanda asked to replace the "Ten plants, one plate" section with the client's FODMAP explanation, and to stop the facts row from feeling like information overload.
 - New `components/FodmapExplainer.tsx`: the stomach-shaped plate photo beside two short lists, "Low FODMAP" (easy to digest) and "High FODMAP" (harder, but worth it), with a link to Two weeks.
@@ -140,7 +148,7 @@ If we later want an App Store listing, we can wrap this, or rebuild the screens 
 | Part | What it does | Where |
 | --- | --- | --- |
 | Next.js website | All the pages and design | `app/`, `components/` |
-| Content | The two-week method, symptoms → foods and habits, ferment recipes, rituals, reminder messages | `lib/twoWeeks.ts`, `lib/guidance.ts`, `lib/ferments.ts`, `lib/rituals.ts`, `lib/reminderMessages.ts` |
+| Content | The two-week method, symptoms → foods and habits, ferment recipes, rituals, reminder messages | `lib/rebuild.ts`, `lib/guidance.ts`, `lib/ferments.ts`, `lib/rituals.ts`, `lib/reminderMessages.ts` |
 | Convex | Our backend: database, server functions and scheduled jobs | `convex/` |
 | Gemini | Looks at kitchen photos and suggests meals | called only from `convex/scan.ts` |
 | Service worker | Shows notifications on the phone, even when the app is closed | `public/sw.js` |

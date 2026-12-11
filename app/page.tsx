@@ -25,32 +25,32 @@ import { Parallax } from "@/components/motion/Parallax";
 import { ButtonLink, Ornament } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { RITUALS } from "@/lib/rituals";
-import { CLOSE_TO_HOME } from "@/lib/twoWeeks";
+import { CLOSE_TO_HOME } from "@/lib/rebuild";
 
-// The three steps of the method. Full details live on the "Your two weeks" page
-// (app/two-weeks/page.tsx). These cards have no photos on purpose: every photo on the
+// The three stages of the method. Full details live on the "Rebuild" page
+// (app/rebuild/page.tsx). These cards have no photos on purpose: every photo on the
 // site is used once only, so the photos around them carry the colour.
 const STEPS = [
   {
     number: "01",
-    when: "Week one",
+    when: "Stage one",
     title: "Settle",
     text: "Eat foods your gut finds easy, like pumpkin, sweet potato, pap and eggs. The bloating calms down.",
-    href: "/two-weeks#week-one",
+    href: "/rebuild#settle",
     cta: "See the easy foods",
   },
   {
     number: "02",
-    when: "Week two",
+    when: "Stage two",
     title: "Welcome back",
-    text: "Bring back the harder foods, like onion, beans and milk, one at a time and in small amounts.",
-    href: "/two-weeks#week-two",
+    text: "Bring back the harder foods, like onion, beans and milk, one at a time, in small amounts, at your pace.",
+    href: "/rebuild#welcome-back",
     cta: "See how",
   },
   {
     number: "03",
-    when: "After that",
-    title: "Ferment",
+    when: "Stage three",
+    title: "Ferment, and keep going",
     text: "Foods that still bloat you are often easier fermented. Cabbage becomes sauerkraut. Milk becomes amasi.",
     href: "/ferments",
     cta: "See the recipes",

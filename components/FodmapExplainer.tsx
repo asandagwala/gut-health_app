@@ -3,13 +3,13 @@
 
   FODMAP (say "fod-map") is a group of sugars and fibres that some guts find hard to break
   down. Low-FODMAP foods are easy to digest. High-FODMAP foods are harder, but they feed our
-  gut bacteria, so we never cut them out: we bring them back slowly (see app/two-weeks).
+  gut bacteria, so we never cut them out: we bring them back slowly (see app/rebuild).
 
   The stomach-shaped plate photo sits beside the two lists. Its background was warmed to
   exactly #f7f5f1 (plate-warm.jpg), and the card uses that same colour, so the photo has no
   visible box around it. Almost everything on the plate is low FODMAP, which the caption says.
 
-  The food lists are short on purpose. The full lists, with portions, are on the Two weeks page.
+  The food lists are short on purpose. The full lists, with portions, are on the Rebuild page.
 */
 import Image from "next/image";
 import { ButtonLink } from "./ui";
@@ -66,7 +66,7 @@ export function FodmapExplainer() {
         </div>
 
         <div data-reveal className="mt-10">
-          <ButtonLink href="/two-weeks">See the two-week plan</ButtonLink>
+          <ButtonLink href="/rebuild">See how we rebuild</ButtonLink>
         </div>
       </div>
     </div>
