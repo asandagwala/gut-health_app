@@ -215,7 +215,7 @@ export const SYMPTOMS: Record<SymptomId, SymptomGuide> = {
       "Move outdoors when you can. A walk counts.",
       "Share a meal with someone this week.",
     ],
-    note: "If your low mood has lasted more than two weeks, or you ever feel unsafe, please talk to a doctor or someone you trust. In South Africa, the SADAG helpline is free on 0800 567 567.",
+    note: "If your low mood has lasted more than two weeks, or you ever feel unsafe, please talk to a doctor or someone you trust. In South Africa, the SADAG helpline is free on 0800 567 567. Elsewhere, your doctor can point you to a local helpline.",
   },
   sleep: {
     label: "Poor sleep",
@@ -268,7 +268,7 @@ export const SYMPTOMS: Record<SymptomId, SymptomGuide> = {
     foods: [
       { name: "Magnesium-rich foods", why: "Pumpkin seeds, almonds and leafy greens help your body relax." },
       { name: "Fermented foods", why: "They support a healthy gut, which is closely linked to how you feel." },
-      { name: "Rooibos tea", why: "Caffeine-free, rich in antioxidants and wonderfully South African." },
+      { name: "Rooibos tea", why: "A caffeine-free red tea from South Africa, now sold in most countries. It's rich in antioxidants." },
       { name: "Whole grains", why: "Oats and brown rice give you calm, steady energy." },
     ],
     habits: [

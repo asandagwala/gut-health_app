@@ -14,8 +14,8 @@
 import Image from "next/image";
 import { ButtonLink } from "./ui";
 
-const LOW = ["Pumpkin", "Sweet potato", "Carrots", "Pap", "Rice", "Oats", "Eggs", "Bananas", "Naartjies"];
-const HIGH = ["Onion", "Garlic", "Cabbage", "Broccoli", "Sugar beans", "Lentils", "Green peas", "Apples", "Milk"];
+const LOW = ["Pumpkin", "Sweet potato", "Carrots", "Rice", "Oats", "Potatoes", "Eggs", "Bananas", "Oranges"];
+const HIGH = ["Onion", "Garlic", "Cabbage", "Broccoli", "Kidney beans", "Lentils", "Green peas", "Apples", "Milk"];
 
 // One list of foods, set as soft pills so they're easy to scan.
 function FoodPills({ foods }: { foods: string[] }) {

@@ -25,7 +25,7 @@ import { Parallax } from "@/components/motion/Parallax";
 import { ButtonLink, Ornament } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { RITUALS } from "@/lib/rituals";
-import { CLOSE_TO_HOME } from "@/lib/rebuild";
+import { RegionFoods } from "@/components/RegionFoods";
 
 // The three stages of the method. Full details live on the "Rebuild" page
 // (app/rebuild/page.tsx). These cards have no photos on purpose: every photo on the
@@ -35,7 +35,7 @@ const STEPS = [
     number: "01",
     when: "Stage one",
     title: "Settle",
-    text: "Eat foods your gut finds easy, like pumpkin, sweet potato, pap and eggs. The bloating calms down.",
+    text: "Eat foods your gut finds easy, like pumpkin, rice, sweet potato and eggs. The bloating calms down.",
     href: "/rebuild#settle",
     cta: "See the easy foods",
   },
@@ -51,7 +51,7 @@ const STEPS = [
     number: "03",
     when: "Stage three",
     title: "Ferment, and keep going",
-    text: "Foods that still bloat you are often easier fermented. Cabbage becomes sauerkraut. Milk becomes amasi.",
+    text: "Foods that still bloat you are often easier fermented. Cabbage becomes sauerkraut. Milk becomes kefir.",
     href: "/ferments",
     cta: "See the recipes",
   },
@@ -68,7 +68,7 @@ export default function HomePage() {
       {/* 2. A ribbon of words, drifting slowly */}
       <Marquee
         label="Things this app helps with"
-        items={["No food left behind", "Easy foods first", "Pap and pumpkin", "Small portions", "Sugar beans, slowly", "Sauerkraut", "Thirty plants a week", "Amasi", "Chew like you mean it"]}
+        items={["No food left behind", "Easy foods first", "Pumpkin and rice", "Small portions", "Beans, slowly", "Sauerkraut", "Thirty plants a week", "Kefir", "Chew like you mean it"]}
       />
 
       {/* 3. The three steps */}
@@ -166,28 +166,9 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* The South African version, as two short lists. */}
-          <div data-reveal style={{ "--delay": "150ms" } as React.CSSProperties} className="grid gap-5 sm:grid-cols-2">
-            <div className="rounded-[1.5rem] bg-porcelain p-7 ring-1 ring-cocoa/5">
-              <p className="eyebrow">Start with</p>
-              <ul className="mt-4 space-y-1.5">
-                {CLOSE_TO_HOME.easy.map((food) => (
-                  <li key={food} className="display text-[1.25rem]">
-                    {food}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-[1.5rem] bg-oat p-7">
-              <p className="eyebrow">Then bring back</p>
-              <ul className="mt-4 space-y-1.5">
-                {CLOSE_TO_HOME.bringBack.map((food) => (
-                  <li key={food} className="display text-[1.25rem]">
-                    {food}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* The easy and harder foods of the reader's own region (they can pick another). */}
+          <div data-reveal style={{ "--delay": "150ms" } as React.CSSProperties}>
+            <RegionFoods />
           </div>
         </div>
       </section>

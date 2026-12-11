@@ -6,6 +6,15 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-11: Pap removed, food content made global
+- Asanda questioned pap and asked for the app to work worldwide, not only in South Africa.
+- Pap is low FODMAP (easy to digest) but refined and low in fibre, so it is no longer used as an example anywhere. Grain examples are now rice, oats, potatoes, quinoa, sorghum, millet and buckwheat.
+- Food names are international: courgette or zucchini (not baby marrow), oranges and mandarins (not naartjies), sardines (not pilchards), kidney beans (not sugar beans), milk kefir (not amasi).
+- "Start close to home" on the home page is now a region picker (`components/RegionFoods.tsx`, data `REGIONS` in `lib/rebuild.ts`): Southern Africa, West Africa, East Africa, the Mediterranean, Northern Europe, South Asia, East and Southeast Asia, the Americas. Each has foods to start with and foods to bring back. The first region shown is a guess from the device time zone (`guessRegion`), done only in the browser.
+- The low-mood note keeps the SADAG number and adds that people elsewhere can ask their doctor for a local helpline. Rooibos is described as a South African tea now sold in most countries.
+- South African heritage notes stay where they are descriptive (sorghum and ting in Ancient grains, ginger beer).
+- Not yet deployed.
+
 ### 2026-12-11: "Two weeks" repositioned as "Rebuild"
 - Asanda felt "two weeks" sounded like a quick-fix gimmick. The method is now **Rebuild**: three stages people move through at their own pace, with no countdown. Stage one, Settle (about a week). Stage two, Welcome back (a few weeks, one food family at a time). Stage three, Ferment and keep going (for good).
 - Renamed: `app/two-weeks/` is now `app/rebuild/` (route `/rebuild`), `lib/twoWeeks.ts` is now `lib/rebuild.ts`. `TEST_DAYS` and `LATER_FAMILIES` merged into one ordered list, `FOOD_FAMILIES` (seven families, each with a small starting portion).
