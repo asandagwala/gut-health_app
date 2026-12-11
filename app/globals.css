@@ -178,55 +178,13 @@ body {
   animation: notify-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
 }
 
-/* The drifting ribbon of words. It pauses while you hover over it. */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  animation: marquee 45s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .kenburns,
-  .notify-in,
-  .marquee-track {
+  .notify-in {
     animation: none;
   }
 }
 
-
-/* Ferments: bubbles rising and fading, like fizz in a glass. */
-@keyframes fizz {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateY(-28rem);
-    opacity: 0;
-  }
-}
-.fizz {
-  animation-name: fizz;
-  animation-timing-function: ease-in;
-  animation-iteration-count: infinite;
-  animation-fill-mode: both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fizz {
-    animation: none;
-    opacity: 0.6;
-    bottom: 30%;
-  }
-}
 
 /* ------------------------------------------------------------------
    The "Did you know?" pop-up (components/DidYouKnow.tsx).
