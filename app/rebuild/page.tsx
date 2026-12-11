@@ -98,18 +98,33 @@ export default function RebuildPage() {
 
       {/* ---------- 3. Settle ---------- */}
       <section id="settle" className="scroll-mt-24" aria-labelledby="settle-title">
-        <div data-reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
-          <span className="display text-[5rem] italic leading-none text-clay-deep md:text-[7rem]">01</span>
-          <div>
-            <p className="eyebrow">Stage one · About a week</p>
-            <h2 id="settle-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
-              Settle
-            </h2>
-            <p className="mt-3 max-w-2xl text-cocoa-soft">
-              Eat mostly from the lists below. These are low-FODMAP foods: they have few of the sugars and fibres that
-              ferment fast and cause gas. Keep portions normal, eat slowly, and drink plenty of water.
-            </p>
+        {/* Heading on the left, a calm "easy food" photo on the right (stacked on phones). */}
+        <div className="grid gap-10 md:grid-cols-[1fr_18rem] md:items-end md:gap-14">
+          <div data-reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
+            <span className="display text-[5rem] italic leading-none text-clay-deep md:text-[7rem]">01</span>
+            <div>
+              <p className="eyebrow">Stage one · About a week</p>
+              <h2 id="settle-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
+                Settle
+              </h2>
+              <p className="mt-3 max-w-2xl text-cocoa-soft">
+                Eat mostly from the lists below. These are low-FODMAP foods: they have few of the sugars and fibres that
+                ferment fast and cause gas. Keep portions normal, eat slowly, and drink plenty of water.
+              </p>
+            </div>
           </div>
+
+          {/* Cucumber in water: a low-FODMAP food and the "drink plenty of water" advice in one picture. */}
+          <figure data-reveal="zoom" className="overflow-hidden rounded-[1.75rem]">
+            <Image
+              src="/images/cucumber-water.jpg"
+              alt="Slices of cucumber in a glass as water is poured over them"
+              width={732}
+              height={850}
+              sizes="(min-width: 768px) 18rem, 100vw"
+              className="aspect-[4/3] h-auto w-full object-cover md:aspect-auto"
+            />
+          </figure>
         </div>
 
         {/*

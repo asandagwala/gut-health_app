@@ -6,6 +6,11 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-11: Cucumber photo on Rebuild
+- New photo from Asanda, `public/images/cucumber-water.jpg` (cucumber slices in water), now beside the stage one Settle heading on `/rebuild`. The original had a title ("The Gut Health Grocery List") and a creator's handle over it. The title was painted out with OpenCV inpainting and the handle cropped off, so no one else's branding shows.
+- The other photo sent with it (the apple-shaped plate with yoghurt, chia, artichoke, miso and apple) is already on the site as `apple-plate.jpg` on the check-in page, so it was not added twice. Its label "Sesame seeds" was wrong anyway: those are chia seeds.
+- Not yet deployed.
+
 ### 2026-12-11: Region picker added to Rebuild
 - Asanda couldn't see where the client's "start with your own region" idea lived: it was only on the home page. Stage one (Settle) on `/rebuild` now opens with "Start with the food of home" and the same `RegionFoods` picker, followed by "Easy foods from anywhere" (the general list). The region's "Then bring back" list leads into stage two.
 - Not yet deployed.
