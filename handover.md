@@ -6,6 +6,9 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-12: Tighter footer
+The footer had a large gap and repeated the "belly." wordmark from the header. It is now just the disclaimer under a fine rule, with much less padding (`app/layout.tsx`).
+
 ### 2026-12-12: Home is now the hero alone; its sections moved to the tabs they belong with
 Asanda asked for the home page to be just the hero. Nothing was redesigned; each section moved as it was:
 - **Home** (`app/page.tsx`): only `HeroVideo` (full-screen ferment-board photo, "Heal your gut with simple food."). Buttons: "Get started" / "See the plan" for new visitors, "Log today" / "Your plan" once set up. The "Your day" strip and the three step cards were removed (the Plan tab already covers both).

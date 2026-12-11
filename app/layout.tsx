@@ -54,12 +54,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main" className="pb-safe">
             {children}
           </main>
-          <footer className="mx-auto max-w-6xl px-5 pb-32 pt-16 md:px-8 md:pb-12">
-            <div className="border-t border-cocoa/10 pt-8 text-sm text-cocoa-soft">
-              <p className="display text-2xl text-cocoa">
-                belly<span className="text-clay">.</span>
-              </p>
-              <p className="mt-4 max-w-xl">{DISCLAIMER}</p>
+          {/* A quiet footer: just the medical disclaimer under a fine rule. The wordmark is
+              already in the header, so it isn't repeated here. The large bottom padding on
+              phones keeps the text clear of the floating tab bar. */}
+          <footer className="mx-auto max-w-6xl px-5 pb-28 pt-8 md:px-8 md:pb-8">
+            <div className="border-t border-cocoa/10 pt-5 text-sm text-cocoa-soft">
+              <p className="max-w-xl">{DISCLAIMER}</p>
             </div>
           </footer>
           <TabBar />
