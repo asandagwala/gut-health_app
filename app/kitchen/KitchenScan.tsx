@@ -1,10 +1,9 @@
 "use client";
 /*
-  The photo part of the Kitchen page.
-  1. The person picks or takes a photo.
-  2. We shrink it in the browser (lib/image.ts).
-  3. We send it to Convex (convex/scan.ts), which asks Gemini.
-  4. We show the ideas that come back.
+  The ideas part of the Kitchen page. People share their food in one of two ways:
+  - A photo: we shrink it in the browser (lib/image.ts) and send it to Convex.
+  - A typed list: for when a photo isn't handy, or the camera can't see inside the containers.
+  Either way, Convex (convex/scan.ts) asks Gemini, and we show the ideas that come back.
 */
 import { useState } from "react";
 import { useAction } from "convex/react";
@@ -16,12 +15,20 @@ import { shrinkPhoto } from "@/lib/image";
 import { getDeviceId, loadProfile } from "@/lib/storage";
 
 type Status = "idle" | "ready" | "reading" | "done" | "error";
+type Mode = "photo" | "list";
+
+// The longest list someone can type. The server cuts at the same length (MAX_LIST_LENGTH in convex/scan.ts).
+const MAX_LIST_LENGTH = 600;
 
 // Rotating messages while we wait, so the wait feels shorter.
 const WAITING_LINES = ["Opening the fridge door...", "Admiring your vegetables...", "Thinking about lunch..."];
 
 export function KitchenScan() {
   const analyse = useAction(api.scan.analyse);
+  const fromList = useAction(api.scan.fromList);
+
+  const [mode, setMode] = useState<Mode>("photo");
+  const [foods, setFoods] = useState("");
 
   const [status, setStatus] = useState<Status>("idle");
   const [preview, setPreview] = useState<string | null>(null);
@@ -52,8 +59,16 @@ export function KitchenScan() {
     }
   }
 
-  async function onRead() {
-    if (!photo) return;
+  // Switching between photo and list clears any old answer or error, so nothing looks mixed up.
+  function chooseMode(next: Mode) {
+    setMode(next);
+    setResult(null);
+    setError("");
+    setStatus(next === "photo" && photo ? "ready" : "idle");
+  }
+
+  // Shared by both ways in: shows the waiting lines, asks Convex, and shows the answer or a calm error.
+  async function getIdeas(ask: () => Promise<ScanResult>) {
     setStatus("reading");
     // Change the waiting message every two seconds.
     let i = 0;
@@ -63,13 +78,7 @@ export function KitchenScan() {
     }, 2000);
 
     try {
-      const focus = loadProfile()?.symptoms ?? [];
-      const answer = await analyse({
-        imageBase64: photo.base64,
-        mimeType: photo.mimeType,
-        deviceId: getDeviceId(),
-        focus,
-      });
+      const answer = await ask();
       setResult(answer);
       setStatus("done");
     } catch (err) {
@@ -85,52 +94,136 @@ export function KitchenScan() {
     }
   }
 
+  function onReadPhoto() {
+    if (!photo) return;
+    getIdeas(() =>
+      analyse({
+        imageBase64: photo.base64,
+        mimeType: photo.mimeType,
+        deviceId: getDeviceId(),
+        focus: loadProfile()?.symptoms ?? [],
+      }),
+    );
+  }
+
+  function onReadList(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); // stay on the page instead of reloading it
+    if (foods.trim().length === 0) {
+      setError("Please type a few foods you have, separated by commas.");
+      setStatus("error");
+      return;
+    }
+    getIdeas(() =>
+      fromList({
+        foods: foods.slice(0, MAX_LIST_LENGTH),
+        deviceId: getDeviceId(),
+        focus: loadProfile()?.symptoms ?? [],
+      }),
+    );
+  }
+
   return (
     <div className="space-y-10">
-      {/* Photo picker */}
-      <div className="overflow-hidden rounded-[1.75rem] bg-porcelain ring-1 ring-cocoa/5">
-        {preview ? (
-          // eslint-disable-next-line @next/next/no-img-element -- a local preview, not a file Next.js can optimise
-          <img src={preview} alt="Your kitchen photo" className="max-h-[26rem] w-full object-cover" />
-        ) : (
-          <div className="grid place-items-center gap-3 px-6 py-16 text-center">
-            <span className="grid h-16 w-16 place-items-center rounded-full bg-oat text-clay-deep">
-              <Icon name="camera" className="h-7 w-7" />
-            </span>
-            <p className="display text-[1.5rem]">Open the fridge and say cheese</p>
-            <p className="max-w-sm text-sm text-cocoa-soft">Good light helps. Your photo is analysed once and never saved.</p>
-          </div>
-        )}
+      {/* Two ways in. A real radio group, so keyboards and screen readers understand the choice. */}
+      <fieldset>
+        <legend className="label">How would you like to share your food?</legend>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {(
+            [
+              { id: "photo", text: "Take a photo" },
+              { id: "list", text: "Type it in" },
+            ] as const
+          ).map((option) => (
+            <label key={option.id} className="cursor-pointer">
+              <input
+                type="radio"
+                name="kitchen-mode"
+                value={option.id}
+                checked={mode === option.id}
+                onChange={() => chooseMode(option.id)}
+                className="peer sr-only"
+              />
+              <span className="inline-flex min-h-11 items-center rounded-full border border-cocoa/15 bg-porcelain px-5 py-2.5 text-[0.95rem] text-cocoa transition peer-checked:border-clay-deep peer-checked:bg-clay-deep peer-checked:text-porcelain peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-clay-deep">
+                {option.text}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 border-t border-cocoa/10 p-5">
-          {/* capture="environment" opens the back camera on phones. On computers it opens a file picker.
-              We leave HEIC out on purpose: iPhones then convert their photos to JPEG for us. */}
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            capture="environment"
-            onChange={onPick}
-            className="sr-only"
-            id="kitchen-photo"
-          />
-          <label
-            htmlFor="kitchen-photo"
-            className="cursor-pointer rounded-full border border-cocoa/20 px-6 py-3.5 text-[0.95rem] font-medium text-cocoa transition hover:bg-oat"
-          >
-            {preview ? "Choose another photo" : "Take or choose a photo"}
+      {mode === "list" ? (
+        <form onSubmit={onReadList} className="rounded-[1.75rem] bg-porcelain p-6 ring-1 ring-cocoa/5 md:p-8">
+          <label htmlFor="kitchen-foods" className="display block text-[1.5rem]">
+            What&apos;s in your fridge?
           </label>
-          {photo && (
+          <p id="kitchen-foods-hint" className="mt-1 text-sm text-cocoa-soft">
+            Separate foods with commas, for example: eggs, spinach, plain yoghurt, rice, half an onion.
+          </p>
+          <textarea
+            id="kitchen-foods"
+            aria-describedby="kitchen-foods-hint"
+            value={foods}
+            onChange={(event) => setFoods(event.target.value)}
+            maxLength={MAX_LIST_LENGTH}
+            rows={4}
+            autoComplete="off"
+            className="mt-4 w-full resize-y rounded-[1rem] border border-cocoa/15 bg-linen px-4 py-3 text-cocoa placeholder:text-cocoa-soft/70 focus:border-clay-deep"
+          />
+          <div className="mt-4 flex justify-end">
             <button
-              type="button"
-              onClick={onRead}
+              type="submit"
               disabled={status === "reading"}
               className="rounded-full bg-clay-deep px-6 py-3.5 text-[0.95rem] font-medium text-porcelain transition hover:bg-cocoa disabled:opacity-50"
             >
-              {status === "reading" ? "Reading..." : "Suggest some meals"}
+              {status === "reading" ? "Thinking..." : "Suggest some meals"}
             </button>
+          </div>
+        </form>
+      ) : (
+        <div className="overflow-hidden rounded-[1.75rem] bg-porcelain ring-1 ring-cocoa/5">
+          {preview ? (
+            // eslint-disable-next-line @next/next/no-img-element -- a local preview, not a file Next.js can optimise
+            <img src={preview} alt="Your kitchen photo" className="max-h-[26rem] w-full object-cover" />
+          ) : (
+            <div className="grid place-items-center gap-3 px-6 py-16 text-center">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-oat text-clay-deep">
+                <Icon name="camera" className="h-7 w-7" />
+              </span>
+              <p className="display text-[1.5rem]">Open the fridge and say cheese</p>
+              <p className="max-w-sm text-sm text-cocoa-soft">Good light helps. Your photo is analysed once and never saved.</p>
+            </div>
           )}
+
+          <div className="flex flex-wrap items-center justify-center gap-3 border-t border-cocoa/10 p-5">
+            {/* capture="environment" opens the back camera on phones. On computers it opens a file picker.
+                We leave HEIC out on purpose: iPhones then convert their photos to JPEG for us. */}
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              capture="environment"
+              onChange={onPick}
+              className="sr-only"
+              id="kitchen-photo"
+            />
+            <label
+              htmlFor="kitchen-photo"
+              className="cursor-pointer rounded-full border border-cocoa/20 px-6 py-3.5 text-[0.95rem] font-medium text-cocoa transition hover:bg-oat"
+            >
+              {preview ? "Choose another photo" : "Take or choose a photo"}
+            </label>
+            {photo && (
+              <button
+                type="button"
+                onClick={onReadPhoto}
+                disabled={status === "reading"}
+                className="rounded-full bg-clay-deep px-6 py-3.5 text-[0.95rem] font-medium text-porcelain transition hover:bg-cocoa disabled:opacity-50"
+              >
+                {status === "reading" ? "Reading..." : "Suggest some meals"}
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Status messages are announced by screen readers (aria-live). */}
       <div aria-live="polite">
@@ -138,12 +231,12 @@ export function KitchenScan() {
         {status === "error" && <p className="rounded-[1.25rem] bg-blush p-5 text-center">{error}</p>}
       </div>
 
-      {status === "done" && result && <ScanAnswer result={result} />}
+      {status === "done" && result && <ScanAnswer result={result} fromPhoto={mode === "photo"} />}
     </div>
   );
 }
 
-function ScanAnswer({ result }: { result: ScanResult }) {
+function ScanAnswer({ result, fromPhoto }: { result: ScanResult; fromPhoto: boolean }) {
   return (
     <div className="rise space-y-12">
       {result.note && <p className="display text-[1.4rem] italic">{result.note}</p>}
@@ -151,7 +244,7 @@ function ScanAnswer({ result }: { result: ScanResult }) {
       {result.seen.length > 0 && (
         <section aria-labelledby="seen-title">
           <h2 id="seen-title" className="label">
-            We spotted
+            {fromPhoto ? "We spotted" : "From your list"}
           </h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {result.seen.map((food) => (
@@ -169,10 +262,9 @@ function ScanAnswer({ result }: { result: ScanResult }) {
             Ideas from what you have
           </h2>
           <ul className="mt-6 space-y-5">
-            {result.ideas.map((idea, index) => (
+            {result.ideas.map((idea) => (
               <li key={idea.title} className="rounded-[1.5rem] bg-porcelain p-6 ring-1 ring-cocoa/5 md:p-8">
-                <span className="display text-[1.1rem] italic text-clay">0{index + 1}</span>
-                <h3 className="display mt-1 text-[1.6rem]">{idea.title}</h3>
+                <h3 className="display text-[1.6rem]">{idea.title}</h3>
                 <p className="mt-2 text-cocoa-soft">{idea.why}</p>
                 {idea.uses.length > 0 && (
                   <p className="mt-4 text-sm">
