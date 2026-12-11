@@ -61,13 +61,16 @@ body {
   line-height: 1.08;
 }
 
-/* Small spaced-out capitals, used for labels above headings. */
-.eyebrow {
+/*
+  A small label for things like form questions, list titles and "Makes / Time / Level".
+  Plain sentence case on purpose: spaced-out capitals above every heading is a template habit,
+  and it is harder to read. Headings never get a label above them; they speak for themselves.
+*/
+.label {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 450;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--color-cocoa-soft);
 }
 
@@ -222,27 +225,6 @@ body {
     animation: none;
     opacity: 0.6;
     bottom: 30%;
-  }
-}
-
-/* A soft glow that slowly grows and shrinks, like breathing. Used on the check-in plan opener. */
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 1;
-  }
-}
-.breathe {
-  animation: breathe 8s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .breathe {
-    animation: none;
   }
 }
 

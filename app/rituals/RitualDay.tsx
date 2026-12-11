@@ -93,7 +93,7 @@ export function RitualDay() {
           {chosen ? (
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <div>
-                <p className="eyebrow">This week you&apos;re trying</p>
+                <p className="label">This week you&apos;re trying</p>
                 <p className="display mt-2 text-[1.9rem]">{chosen.title}</p>
               </div>
               <div>
@@ -132,8 +132,8 @@ export function RitualDay() {
             >
               {/* The heading stays in view while you read that moment's rituals (wider screens). */}
               <div className="md:sticky md:top-28">
-                <p data-reveal className="eyebrow">
-                  {String(index + 1).padStart(2, "0")} · {moment.roughly}
+                <p data-reveal className="label">
+                  {moment.roughly}
                 </p>
                 <h2 data-reveal id={`moment-${index}`} className="display mt-4 text-[3rem] italic text-clay-deep md:text-[4.2rem]">
                   {moment.when}
@@ -156,14 +156,14 @@ export function RitualDay() {
                       >
                         <h3 className="display text-[1.55rem]">{ritual.title}</h3>
                         <p className="mt-2">{ritual.why}</p>
-                        <p className="mt-3 border-l-2 border-clay/60 pl-3 text-[0.95rem] text-cocoa-soft">
+                        <p className="mt-3 text-[0.95rem] italic text-cocoa-soft">
                           {ritual.how}
                         </p>
                         <button
                           type="button"
                           onClick={() => choose(ritual.title)}
                           disabled={isChosen}
-                          className="mt-5 inline-flex items-center gap-2 rounded-full border border-cocoa/20 px-4 py-2 text-[0.72rem] uppercase tracking-[0.16em] text-cocoa transition hover:bg-oat disabled:border-transparent disabled:bg-clay-deep disabled:text-porcelain"
+                          className="mt-5 inline-flex items-center gap-2 rounded-full border border-cocoa/20 px-4 py-2 text-[0.95rem] font-medium text-cocoa transition hover:bg-oat disabled:border-transparent disabled:bg-clay-deep disabled:text-porcelain"
                         >
                           {isChosen ? (
                             <>

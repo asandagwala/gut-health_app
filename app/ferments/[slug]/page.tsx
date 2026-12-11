@@ -36,24 +36,25 @@ export default async function FermentPage({ params }: Props) {
           }`}
         >
           <div>
-            <Link href="/ferments" className="inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.16em] text-cocoa-soft hover:text-cocoa">
+            <Link href="/ferments" className="inline-flex items-center gap-2 text-[0.95rem] font-medium text-cocoa-soft hover:text-cocoa">
               <Icon name="arrow" className="h-4 w-4 rotate-180" />
               All ferments
             </Link>
-            <p className="eyebrow mt-10">{ferment.kicker}</p>
-            <h1 className="display rise mt-4 text-[3rem] md:text-[4.4rem]">{ferment.name}</h1>
+            <h1 className="display rise mt-10 text-[3rem] md:text-[4.4rem]">{ferment.name}</h1>
+            {/* The short description reads as a subtitle under the name, not a label above it. */}
+            <p className="display mt-2 text-[1.5rem] italic text-cocoa-soft">{ferment.kicker}</p>
             <p className="mt-5 max-w-2xl text-[1.08rem] text-cocoa">{ferment.intro}</p>
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm">
               <div>
-                <dt className="eyebrow">Makes</dt>
+                <dt className="label">Makes</dt>
                 <dd className="mt-1">{ferment.makes}</dd>
               </div>
               <div>
-                <dt className="eyebrow">Time</dt>
+                <dt className="label">Time</dt>
                 <dd className="mt-1">{ferment.time}</dd>
               </div>
               <div>
-                <dt className="eyebrow">Level</dt>
+                <dt className="label">Level</dt>
                 <dd className="mt-1">{ferment.level}</dd>
               </div>
             </dl>
@@ -87,7 +88,7 @@ export default async function FermentPage({ params }: Props) {
               </li>
             ))}
           </ul>
-          <h3 className="eyebrow mt-8">Equipment</h3>
+          <h3 className="label mt-8">Equipment</h3>
           <ul className="mt-3 space-y-1.5 text-cocoa-soft">
             {ferment.equipment.map((item) => (
               <li key={item}>{item}</li>
@@ -112,11 +113,11 @@ export default async function FermentPage({ params }: Props) {
 
       <div className="mx-auto mt-14 grid max-w-4xl gap-4 px-5 md:grid-cols-2 md:px-8">
         <div className="rounded-[1.25rem] bg-porcelain p-6 ring-1 ring-cocoa/5">
-          <h2 className="eyebrow">How you know it worked</h2>
+          <h2 className="label">How you know it worked</h2>
           <p className="mt-3">{ferment.ready}</p>
         </div>
         <div className="rounded-[1.25rem] bg-blush p-6">
-          <h2 className="eyebrow">When to throw it out</h2>
+          <h2 className="label">When to throw it out</h2>
           <p className="mt-3">{ferment.binIt}</p>
         </div>
         {ferment.tip && (

@@ -205,7 +205,7 @@ export function ReminderSettings() {
           type="button"
           onClick={save}
           disabled={busy || slots.length === 0}
-          className="rounded-full bg-clay-deep px-7 py-3.5 text-[0.78rem] uppercase tracking-[0.16em] text-porcelain transition hover:bg-cocoa disabled:opacity-40"
+          className="rounded-full bg-clay-deep px-7 py-3.5 text-[0.95rem] font-medium text-porcelain transition hover:bg-cocoa disabled:opacity-40"
         >
           {active ? "Save my choices" : "Turn on reminders"}
         </button>
@@ -214,7 +214,7 @@ export function ReminderSettings() {
             type="button"
             onClick={turnOff}
             disabled={busy}
-            className="text-[0.78rem] uppercase tracking-[0.16em] text-cocoa-soft underline-offset-4 hover:underline"
+            className="text-[0.95rem] font-medium text-cocoa-soft underline-offset-4 hover:underline"
           >
             Turn off
           </button>

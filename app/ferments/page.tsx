@@ -20,7 +20,6 @@ export default function FermentsPage() {
         height={1192}
         focus="40% 50%"
         fizz
-        eyebrow="The ferment shelf"
         title={<>Live cultures, <em className="text-clay-deep">made at home</em></>}
       >
         {/* Ferments are stage three of the Rebuild method: they make hard foods easier. */}
@@ -37,9 +36,8 @@ export default function FermentsPage() {
             <li key={ferment.slug} data-reveal style={{ "--delay": `${(index % 3) * 80}ms` } as React.CSSProperties}>
               <Link
                 href={`/ferments/${ferment.slug}`}
-                className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 border-b border-cocoa/15 py-7 transition-colors hover:bg-porcelain md:grid-cols-[4rem_1.2fr_1fr_auto] md:gap-x-8 md:px-4 md:py-9"
+                className="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-cocoa/15 py-7 transition-colors hover:bg-porcelain md:grid-cols-[1.2fr_1fr_auto] md:gap-x-8 md:px-4 md:py-9"
               >
-                <span className="display text-[1.3rem] italic text-clay-deep">{String(index + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="display block text-[2rem] leading-tight transition-transform duration-500 group-hover:translate-x-1 md:text-[2.5rem]">
                     {ferment.name}
@@ -47,12 +45,12 @@ export default function FermentsPage() {
                   <span className="mt-1 block text-cocoa-soft">{ferment.kicker}</span>
                 </span>
                 {/* Practical details: on phones they sit under the name, on wider screens in their own column. */}
-                <span className="col-start-2 mt-3 text-sm text-cocoa-soft md:col-start-3 md:mt-0">
-                  {ferment.level} · Ready in {ferment.time} · Makes {ferment.makes}
+                <span className="col-start-1 mt-3 text-sm text-cocoa-soft md:col-start-2 md:mt-0">
+                  {ferment.level}, ready in {ferment.time}, makes {ferment.makes}.
                 </span>
                 <Icon
                   name="arrow"
-                  className="col-start-3 row-start-1 h-5 w-5 self-center text-cocoa-soft transition group-hover:translate-x-1 group-hover:text-clay-deep md:col-start-4"
+                  className="col-start-2 row-start-1 h-5 w-5 self-center text-cocoa-soft transition group-hover:translate-x-1 group-hover:text-clay-deep md:col-start-3"
                 />
               </Link>
             </li>

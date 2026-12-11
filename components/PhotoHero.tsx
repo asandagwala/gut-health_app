@@ -15,7 +15,6 @@ export function PhotoHero({
   alt,
   width,
   height,
-  eyebrow,
   title,
   children,
   focus = "50% 50%", // which part of the photo to keep when it has to be trimmed to fit
@@ -25,7 +24,6 @@ export function PhotoHero({
   alt: string;
   width: number;
   height: number;
-  eyebrow: string;
   title: React.ReactNode;
   children?: React.ReactNode;
   focus?: string;
@@ -45,19 +43,20 @@ export function PhotoHero({
           className="kenburns h-[17rem] w-full object-cover md:h-[30rem]"
         />
         {fizz ? <Bubbles /> : null}
-        {/* Shadow behind the title, only on wider screens where the title sits on the photo. */}
-        <div className="absolute inset-0 hidden bg-gradient-to-r from-cocoa/65 via-cocoa/20 to-transparent md:block" />
+        {/*
+          An even, flat shade over the photo, only on wider screens where the title sits on it.
+          Flat (not a fade) so the photo keeps one calm tone and the white text stays readable.
+        */}
+        <div className="absolute inset-0 hidden bg-cocoa/40 md:block" />
         <div className="rise hidden md:absolute md:inset-y-0 md:left-0 md:flex md:max-w-xl md:flex-col md:justify-end md:p-14">
-          <p className="eyebrow !text-porcelain/85">{eyebrow}</p>
-          <h1 className="display mt-4 text-[4rem] text-porcelain [&_em]:text-porcelain">{title}</h1>
+          <h1 className="display text-[4rem] text-porcelain [&_em]:text-porcelain">{title}</h1>
           {children ? <div className="mt-4 text-[1.05rem] text-porcelain/90">{children}</div> : null}
         </div>
       </div>
 
       {/* The same words for phones, under the photo. */}
       <div className="rise px-2 pt-8 md:hidden">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="display mt-3 text-[2.6rem]">{title}</h1>
+        <h1 className="display text-[2.6rem]">{title}</h1>
         {children ? <div className="mt-3 text-cocoa-soft">{children}</div> : null}
       </div>
     </section>

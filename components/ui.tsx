@@ -20,7 +20,7 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-[0.78rem] uppercase tracking-[0.16em] transition-colors ${styles}`}
+      className={`inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-[0.95rem] font-medium transition-colors ${styles}`}
     >
       {children}
       <Icon name="arrow" className="h-4 w-4" />
@@ -28,20 +28,18 @@ export function ButtonLink({
   );
 }
 
-// A page title block: small label, large serif title, and an optional intro.
+// A page title block: a large serif title and an optional intro.
+// There is no small label above the title: the title should say where you are on its own.
 export function PageIntro({
-  eyebrow,
   title,
   children,
 }: {
-  eyebrow: string;
   title: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
     <div className="rise max-w-2xl">
-      <p className="eyebrow">{eyebrow}</p>
-      <h1 className="display mt-4 text-[2.6rem] text-cocoa md:text-[3.6rem]">{title}</h1>
+      <h1 className="display text-[2.6rem] text-cocoa md:text-[3.6rem]">{title}</h1>
       {children ? <div className="mt-5 text-[1.05rem] text-cocoa-soft">{children}</div> : null}
     </div>
   );

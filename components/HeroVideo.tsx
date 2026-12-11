@@ -83,14 +83,12 @@ export function HeroVideo() {
         />
       )}
 
-      {/* Two layers so the white headline is always easy to read over moving footage:
-          a light dim over the whole picture, then a deep fade behind the words. */}
-      <div className="absolute inset-0 bg-cocoa/25" />
-      <div className="absolute inset-0 bg-gradient-to-t from-cocoa/95 via-cocoa/60 via-45% to-transparent to-80%" />
+      {/* One even, flat shade over the footage so the white headline is always easy to read.
+          Flat (not a fade) keeps the picture one calm tone. */}
+      <div className="absolute inset-0 bg-cocoa/55" />
 
       <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-28 md:px-8 md:pb-20">
-        <p className="rise text-[0.72rem] uppercase tracking-[0.24em] text-porcelain/90">No food left behind</p>
-        <h1 className="display rise mt-4 max-w-3xl text-[2.8rem] leading-[1.05] sm:text-[3.8rem] lg:text-[5rem]">
+        <h1 className="display rise max-w-3xl text-[2.8rem] leading-[1.05] sm:text-[3.8rem] lg:text-[5rem]">
           Build your gut back up, <em className="text-[#f0c9a8]">without cutting food out.</em>
         </h1>
         <p className="rise mt-5 max-w-md text-[1.08rem] text-porcelain/85" style={{ animationDelay: "120ms" }}>
@@ -110,7 +108,7 @@ export function HeroVideo() {
         <button
           type="button"
           onClick={togglePlay}
-          className="absolute right-5 top-5 rounded-full bg-cocoa/40 px-4 py-2 text-[0.7rem] uppercase tracking-[0.18em] text-porcelain backdrop-blur hover:bg-cocoa/60 md:right-8"
+          className="absolute right-5 top-5 rounded-full bg-cocoa/40 px-4 py-2 text-[0.95rem] font-medium text-porcelain backdrop-blur hover:bg-cocoa/60 md:right-8"
         >
           {playing ? "Pause video" : "Play video"}
         </button>

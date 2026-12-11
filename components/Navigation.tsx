@@ -43,7 +43,7 @@ export function Header() {
                 <Link
                   href={link.href}
                   aria-current={isActive(pathname, link.href) ? "page" : undefined}
-                  className="text-[0.8rem] uppercase tracking-[0.18em] text-cocoa-soft transition-colors hover:text-cocoa aria-[current=page]:text-cocoa"
+                  className="text-[0.95rem] font-medium text-cocoa-soft transition-colors hover:text-cocoa aria-[current=page]:text-cocoa"
                 >
                   {link.label}
                 </Link>

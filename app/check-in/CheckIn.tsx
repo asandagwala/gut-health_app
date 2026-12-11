@@ -133,13 +133,13 @@ export function CheckIn() {
           {/* Big step number and name, in the corner of the panel. `key` replays the entrance on each step. */}
           <div key={step} className="rise absolute bottom-0 left-0 p-6 md:p-8">
             <p className="display text-[3.4rem] italic leading-none text-clay-deep md:text-[5rem]">0{step + 1}</p>
-            <p className="mt-1 text-[0.72rem] uppercase tracking-[0.22em] text-cocoa-soft">{current.short}</p>
+            <p className="mt-1 text-[0.95rem] font-medium text-cocoa-soft">{current.short}</p>
           </div>
 
           {/* "So far": a frosted card that fills in as you answer. Wider screens only. */}
           {(ageLabel || symptomLabels.length > 0) && (
             <div className="glass notify-in absolute right-5 top-5 hidden max-w-[15rem] rounded-[1.2rem] px-4 py-3 md:block">
-              <p className="text-[0.68rem] uppercase tracking-[0.2em] text-cocoa-soft">So far</p>
+              <p className="text-[0.95rem] font-medium text-cocoa-soft">So far</p>
               <ul className="mt-1.5 space-y-1 text-[0.88rem] text-cocoa">
                 {ageLabel ? <li>Age: {ageLabel.toLowerCase()}</li> : null}
                 {symptomLabels.length > 0 ? (
@@ -161,11 +161,11 @@ export function CheckIn() {
             <li key={item.short} className="flex-1">
               <span className="block h-[3px] overflow-hidden rounded-full bg-cocoa/10">
                 <span
-                  className="block h-full rounded-full bg-clay-deep transition-all duration-700 ease-out"
+                  className="block h-full rounded-full bg-clay-deep transition-[width] duration-700 ease-out"
                   style={{ width: i <= step ? "100%" : "0%" }}
                 />
               </span>
-              <span className={`mt-2 block text-[0.68rem] uppercase tracking-[0.18em] ${i === step ? "text-cocoa" : "text-cocoa-soft/70"}`}>
+              <span className={`mt-2 block text-[0.95rem] font-medium ${i === step ? "text-cocoa" : "text-cocoa-soft/70"}`}>
                 <span className="sr-only">{i < step ? "Done: " : i === step ? "Current step: " : "Next: "}</span>
                 {item.short}
               </span>
@@ -175,7 +175,7 @@ export function CheckIn() {
 
         {/* `key={step}` gives each step a fresh entrance animation. */}
         <div key={step} className="rise">
-          <p className="eyebrow mt-10">Step {step + 1} of 3</p>
+          <p className="label mt-10">Step {step + 1} of 3</p>
           <h1 className="display mt-3 text-[2.5rem] md:text-[3.3rem]">{current.title}</h1>
           <p className="mt-4 max-w-lg text-[1.05rem] text-cocoa-soft">{current.intro}</p>
 
@@ -190,7 +190,7 @@ export function CheckIn() {
             {step === 0 && (
               <>
                 <fieldset>
-                  <legend className="eyebrow">Your age</legend>
+                  <legend className="label">Your age</legend>
                   <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {AGE_OPTIONS.map((option) => (
                       <OptionCard
@@ -205,7 +205,7 @@ export function CheckIn() {
                   </div>
                 </fieldset>
                 <fieldset>
-                  <legend className="eyebrow">Your sex</legend>
+                  <legend className="label">Your sex</legend>
                   <p className="mt-2 text-sm text-cocoa-soft">Hormones affect digestion, so this helps us tailor a few notes.</p>
                   <div className="mt-4 grid gap-3 sm:grid-cols-3">
                     {SEX_OPTIONS.map((option) => (
@@ -247,7 +247,7 @@ export function CheckIn() {
             {step === 2 && (
               <>
                 <fieldset>
-                  <legend className="eyebrow">Does any of this apply to you?</legend>
+                  <legend className="label">Does any of this apply to you?</legend>
                   <div className="mt-4 grid gap-3">
                     {CONTEXT_OPTIONS.map((option) => (
                       <OptionCard
@@ -291,7 +291,7 @@ export function CheckIn() {
                 <button
                   type="button"
                   onClick={() => goTo(step - 1)}
-                  className="text-[0.78rem] uppercase tracking-[0.16em] text-cocoa-soft hover:text-cocoa"
+                  className="text-[0.95rem] font-medium text-cocoa-soft hover:text-cocoa"
                 >
                   Back
                 </button>
@@ -301,7 +301,7 @@ export function CheckIn() {
               <button
                 type="submit"
                 disabled={!canContinue}
-                className="rounded-full bg-clay-deep px-7 py-3.5 text-[0.78rem] uppercase tracking-[0.16em] text-porcelain transition hover:bg-cocoa disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full bg-clay-deep px-7 py-3.5 text-[0.95rem] font-medium text-porcelain transition hover:bg-cocoa disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {step < 2 ? "Continue" : "See my plan"}
               </button>

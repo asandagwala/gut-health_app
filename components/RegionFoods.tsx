@@ -29,7 +29,7 @@ export function RegionFoods() {
   return (
     <div>
       <fieldset>
-        <legend className="eyebrow">Where do you live?</legend>
+        <legend className="label">Where do you live?</legend>
         <div className="mt-4 flex flex-wrap gap-2">
           {REGIONS.map((item) => (
             <label key={item.id} className="cursor-pointer">
@@ -56,7 +56,7 @@ export function RegionFoods() {
       {/* The two lists for the chosen region. */}
       <div aria-live="polite" className="mt-6 grid gap-5 sm:grid-cols-2">
         <div className="rounded-[1.5rem] bg-porcelain p-7 ring-1 ring-cocoa/5">
-          <p className="eyebrow">Start with</p>
+          <p className="label">Start with</p>
           <ul className="mt-4 space-y-1.5">
             {region.easy.map((food) => (
               <li key={food} className="display text-[1.25rem]">
@@ -66,7 +66,7 @@ export function RegionFoods() {
           </ul>
         </div>
         <div className="rounded-[1.5rem] bg-oat p-7">
-          <p className="eyebrow">Then bring back</p>
+          <p className="label">Then bring back</p>
           <ul className="mt-4 space-y-1.5">
             {region.bringBack.map((food) => (
               <li key={food} className="display text-[1.25rem]">

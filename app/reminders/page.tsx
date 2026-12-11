@@ -15,7 +15,7 @@ export default function RemindersPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-5 pt-10 md:px-8 md:pt-16">
-      <PageIntro eyebrow="Little nudges" title={<>Reminders that <em className="text-clay-deep">make your day</em></>}>
+      <PageIntro title={<>Reminders that <em className="text-clay-deep">make your day</em></>}>
         <p>A few kind words, a few silly ones, and the occasional nudge to drink some water. You choose the times.</p>
       </PageIntro>
 
@@ -34,7 +34,7 @@ export default function RemindersPage() {
 
           <div data-reveal className="mt-12 grid gap-8 sm:grid-cols-2">
             <section>
-              <h2 className="eyebrow">Kind ones, like</h2>
+              <h2 className="label">Kind ones, like</h2>
               <ul className="mt-4 space-y-4">
                 {kind.map((m) => (
                   <li key={m.text} className="display text-[1.15rem] italic leading-snug">
@@ -44,7 +44,7 @@ export default function RemindersPage() {
               </ul>
             </section>
             <section>
-              <h2 className="eyebrow">Funny ones, like</h2>
+              <h2 className="label">Funny ones, like</h2>
               <ul className="mt-4 space-y-4">
                 {funny.map((m) => (
                   <li key={m.text} className="display text-[1.15rem] italic leading-snug">

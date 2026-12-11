@@ -41,7 +41,6 @@ export default function RebuildPage() {
       {/* ---------- 1. The promise ---------- */}
       <div className="grid items-end gap-10 md:grid-cols-[1.2fr_1fr]">
         <PageIntro
-          eyebrow="Where we start"
           title={
             <>
               Settle your gut first. <em className="text-clay-deep">Then bring food back.</em>
@@ -69,8 +68,7 @@ export default function RebuildPage() {
       {/* ---------- 2. Why we never cut food out ---------- */}
       <section className="mt-24 grid gap-10 md:grid-cols-2 md:gap-16" aria-labelledby="why-title">
         <div data-reveal>
-          <p className="eyebrow">Why it works</p>
-          <h2 id="why-title" className="display mt-4 text-[2.2rem] md:text-[2.8rem]">
+          <h2 id="why-title" className="display text-[2.2rem] md:text-[2.8rem]">
             No food <em className="text-clay-deep">left behind</em>
           </h2>
           <p className="mt-5 text-cocoa-soft">
@@ -100,15 +98,13 @@ export default function RebuildPage() {
       <section id="settle" className="scroll-mt-24" aria-labelledby="settle-title">
         {/* Heading on the left, a calm "easy food" photo on the right (stacked on phones). */}
         <div className="grid gap-10 md:grid-cols-[1fr_18rem] md:items-end md:gap-14">
-          <div data-reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
-            <span className="display text-[5rem] italic leading-none text-clay-deep md:text-[7rem]">01</span>
+          <div data-reveal>
             <div>
-              <p className="eyebrow">Stage one · About a week</p>
-              <h2 id="settle-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
-                Settle
+              <h2 id="settle-title" className="display text-[2.2rem] md:text-[2.8rem]">
+                First, <em className="text-clay-deep">settle</em>
               </h2>
               <p className="mt-3 max-w-2xl text-cocoa-soft">
-                Eat mostly from the lists below. These are low-FODMAP foods: they have few of the sugars and fibres that
+                For about a week, eat mostly from the lists below. These are low-FODMAP foods: they have few of the sugars and fibres that
                 ferment fast and cause gas. Keep portions normal, eat slowly, and drink plenty of water.
               </p>
             </div>
@@ -136,7 +132,7 @@ export default function RebuildPage() {
           <h3 className="display text-[1.7rem] md:text-[2rem]">Start with the food of home</h3>
           <p className="mt-3 max-w-2xl text-cocoa-soft">
             Your gut bacteria are used to the food you grew up with, so begin there. Choose your region to see its
-            easy foods, and the harder ones you&apos;ll bring back in stage two.
+            easy foods, and the harder ones you&apos;ll bring back later.
           </p>
           <div className="mt-8">
             <RegionFoods />
@@ -177,15 +173,13 @@ export default function RebuildPage() {
 
       {/* ---------- 4. Welcome back ---------- */}
       <section id="welcome-back" className="mt-28 scroll-mt-24" aria-labelledby="welcome-title">
-        <div data-reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
-          <span className="display text-[5rem] italic leading-none text-clay-deep md:text-[7rem]">02</span>
+        <div data-reveal>
           <div>
-            <p className="eyebrow">Stage two · A few weeks, at your pace</p>
-            <h2 id="welcome-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
-              Welcome back
+            <h2 id="welcome-title" className="display text-[2.2rem] md:text-[2.8rem]">
+              Then, <em className="text-clay-deep">welcome food back</em>
             </h2>
             <p className="mt-3 max-w-2xl text-cocoa-soft">
-              Now we bring back the high-FODMAP foods, one family at a time. Try a small portion one day. The next day,
+              Over the next few weeks, at your own pace, bring back the high-FODMAP foods one family at a time. Try a small portion one day. The next day,
               go back to your settle foods and notice how you feel. That way you know exactly which food did what. Then
               move on to the next family when you&apos;re ready.
             </p>
@@ -235,12 +229,10 @@ export default function RebuildPage() {
 
       {/* ---------- 5. Ferment the hard ones ---------- */}
       <section className="mt-28" aria-labelledby="ferment-title">
-        <div data-reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
-          <span className="display text-[5rem] italic leading-none text-clay-deep md:text-[7rem]">03</span>
+        <div data-reveal>
           <div>
-            <p className="eyebrow">Stage three · For good</p>
-            <h2 id="ferment-title" className="display mt-3 text-[2.2rem] md:text-[2.8rem]">
-              Ferment, and keep going
+            <h2 id="ferment-title" className="display text-[2.2rem] md:text-[2.8rem]">
+              Last, <em className="text-clay-deep">ferment and keep going</em>
             </h2>
             <p className="mt-3 max-w-2xl text-cocoa-soft">
               When food ferments, bacteria do part of the digesting for you. They break down some of the sugars that
@@ -273,8 +265,7 @@ export default function RebuildPage() {
       {/* ---------- 6. The gut diary ---------- */}
       <section className="mt-28" aria-labelledby="diary-title">
         <div data-reveal className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">How do you feel?</p>
-          <h2 id="diary-title" className="display mt-4 text-[2.2rem] md:text-[2.8rem]">
+          <h2 id="diary-title" className="display text-[2.2rem] md:text-[2.8rem]">
             Listen to your gut, <em className="text-clay-deep">literally</em>
           </h2>
           <p className="mt-4 text-cocoa-soft">

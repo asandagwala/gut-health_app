@@ -129,7 +129,7 @@ export function GutDiary() {
         <button
           type="button"
           onClick={start}
-          className="mt-8 rounded-full bg-clay-deep px-7 py-3.5 text-[0.78rem] uppercase tracking-[0.16em] text-porcelain transition-colors hover:bg-cocoa"
+          className="mt-8 rounded-full bg-clay-deep px-7 py-3.5 text-[0.95rem] font-medium text-porcelain transition-colors hover:bg-cocoa"
         >
           Start my diary
         </button>
@@ -152,7 +152,7 @@ export function GutDiary() {
         <div>
           <h3 className="display text-[1.9rem]">Your gut diary</h3>
           <p className="mt-1 text-sm text-cocoa-soft">
-            Started {prettyDate(diary.startedOn)} · {entryCount} {entryCount === 1 ? "entry" : "entries"}
+            Started {prettyDate(diary.startedOn)}, with {entryCount} {entryCount === 1 ? "entry" : "entries"} so far.
           </p>
         </div>
         <button type="button" onClick={clearDiary} className="text-sm text-cocoa-soft underline underline-offset-4 hover:text-cocoa">
@@ -186,7 +186,7 @@ export function GutDiary() {
 
       {/* The form for the chosen day. */}
       <form onSubmit={save} className="mt-8 border-t border-cocoa/10 pt-8">
-        <p className="eyebrow">{selectedDate === today ? "Today" : prettyDate(selectedDate)}</p>
+        <p className="label">{selectedDate === today ? "Today" : prettyDate(selectedDate)}</p>
 
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {JOURNAL_SCALES.map((scale) => (
@@ -215,8 +215,8 @@ export function GutDiary() {
               </div>
               {/* What 1 and 5 mean, so the numbers aren't guesswork. */}
               <p className="mt-2 flex justify-between text-[0.75rem] text-cocoa-soft" style={{ maxWidth: "14.5rem" }}>
-                <span>1 · {scale.low}</span>
-                <span>5 · {scale.high}</span>
+                <span>1 is {scale.low.toLowerCase()}</span>
+                <span>5 is {scale.high.toLowerCase()}</span>
               </p>
             </fieldset>
           ))}
@@ -230,14 +230,14 @@ export function GutDiary() {
             maxLength={140}
             onChange={(event) => setDraft({ ...draft, note: event.target.value })}
             placeholder="For example: lentils at lunch, a bit gassy by 4pm"
-            className="mt-2 w-full rounded-[1rem] border border-cocoa/15 bg-linen px-4 py-3 text-cocoa placeholder:text-cocoa-soft/70 focus:border-clay-deep focus:outline-none"
+            className="mt-2 w-full rounded-[1rem] border border-cocoa/15 bg-linen px-4 py-3 text-cocoa placeholder:text-cocoa-soft/70 focus:border-clay-deep"
           />
         </label>
 
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <button
             type="submit"
-            className="rounded-full bg-clay-deep px-7 py-3.5 text-[0.78rem] uppercase tracking-[0.16em] text-porcelain transition-colors hover:bg-cocoa"
+            className="rounded-full bg-clay-deep px-7 py-3.5 text-[0.95rem] font-medium text-porcelain transition-colors hover:bg-cocoa"
           >
             Save
           </button>
@@ -251,7 +251,7 @@ export function GutDiary() {
       {/* Where you started against where you are now, once there's enough to compare. */}
       {canCompare ? (
         <div className="mt-10 border-t border-cocoa/10 pt-8">
-          <p className="eyebrow">Your first week and your last seven days</p>
+          <p className="label">Your first week and your last seven days</p>
           <dl className="mt-4 grid gap-4 sm:grid-cols-3">
             {JOURNAL_SCALES.map((scale) => {
               const then = average(diary, scale.id, diary.startedOn, firstWeekEnds);

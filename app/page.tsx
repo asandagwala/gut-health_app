@@ -32,25 +32,19 @@ import { RegionFoods } from "@/components/RegionFoods";
 // site is used once only, so the photos around them carry the colour.
 const STEPS = [
   {
-    number: "01",
-    when: "Stage one",
-    title: "Settle",
+    title: "First, settle",
     text: "Eat foods your gut finds easy, like pumpkin, rice, sweet potato and eggs. The bloating calms down.",
     href: "/rebuild#settle",
     cta: "See the easy foods",
   },
   {
-    number: "02",
-    when: "Stage two",
-    title: "Welcome back",
+    title: "Then, welcome food back",
     text: "Bring back the harder foods, like onion, beans and milk, one at a time, in small amounts, at your pace.",
     href: "/rebuild#welcome-back",
     cta: "See how",
   },
   {
-    number: "03",
-    when: "Stage three",
-    title: "Ferment, and keep going",
+    title: "Last, ferment and keep going",
     text: "Foods that still bloat you are often easier fermented. Cabbage becomes sauerkraut. Milk becomes kefir.",
     href: "/ferments",
     cta: "See the recipes",
@@ -84,20 +78,15 @@ export default function HomePage() {
 
         <ol className="mt-10 grid gap-6 md:grid-cols-3">
           {STEPS.map((step, i) => (
-            <li key={step.number} data-reveal style={{ "--delay": `${i * 140}ms` } as React.CSSProperties}>
+            <li key={step.title} data-reveal style={{ "--delay": `${i * 140}ms` } as React.CSSProperties}>
               <Link
                 href={step.href}
                 className="group flex h-full min-h-[19rem] flex-col justify-between rounded-[1.6rem] bg-porcelain p-7 ring-1 ring-cocoa/5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.45)] md:p-8"
               >
-                {/* The large number drifts up slightly on hover, a small sign that the card is alive. */}
-                <span className="display text-[4.5rem] italic leading-none text-clay-deep opacity-70 transition duration-500 group-hover:-translate-y-1 group-hover:opacity-100">
-                  {step.number}
-                </span>
                 <div>
-                  <p className="eyebrow">{step.when}</p>
-                  <h3 className="display mt-2 text-[1.75rem] leading-tight">{step.title}</h3>
+                  <h3 className="display text-[1.75rem] leading-tight">{step.title}</h3>
                   <p className="mt-3 text-cocoa-soft">{step.text}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.16em] text-clay-deep">
+                  <span className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-medium text-clay-deep">
                     {step.cta}
                     <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
                   </span>
@@ -151,8 +140,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-5 py-16 md:px-8" aria-labelledby="home-food-title">
         <div className="grid gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16">
           <div data-reveal>
-            <p className="eyebrow">Start close to home</p>
-            <h2 id="home-food-title" className="display mt-4 text-[2.2rem] md:text-[2.8rem]">
+            <h2 id="home-food-title" className="display text-[2.2rem] md:text-[2.8rem]">
               Your gut knows <em className="text-clay-deep">where you grew up</em>
             </h2>
             <p className="mt-5 text-cocoa-soft">
@@ -176,8 +164,7 @@ export default function HomePage() {
       {/* 6. Low FODMAP and high FODMAP: the client's starting point, beside the stomach-shaped plate. */}
       <section className="mx-auto max-w-6xl px-5 py-20 md:px-8" aria-labelledby="fodmap-heading">
         <div data-reveal className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Where to start</p>
-          <h2 id="fodmap-heading" className="display mt-4 text-[2.2rem] md:text-[2.8rem]">
+          <h2 id="fodmap-heading" className="display text-[2.2rem] md:text-[2.8rem]">
             Low FODMAP, <em className="text-clay-deep">high FODMAP</em>
           </h2>
           <p className="mt-4 text-cocoa-soft">
@@ -225,9 +212,7 @@ export default function HomePage() {
                   style={{ "--delay": `${index * 140}ms` } as React.CSSProperties}
                   className="glass rounded-[1.5rem] p-7 text-center"
                 >
-                  <span className="eyebrow">
-                    {String(index + 1).padStart(2, "0")} · {ritual.when}
-                  </span>
+                  <span className="label">{ritual.when}</span>
                   <h3 className="display mt-3 text-[1.5rem]">{ritual.title}</h3>
                   <p className="mt-2 text-cocoa-soft">{ritual.why}</p>
                 </li>

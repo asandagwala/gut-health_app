@@ -115,7 +115,7 @@ export function KitchenScan() {
           />
           <label
             htmlFor="kitchen-photo"
-            className="cursor-pointer rounded-full border border-cocoa/20 px-6 py-3.5 text-[0.78rem] uppercase tracking-[0.16em] text-cocoa transition hover:bg-oat"
+            className="cursor-pointer rounded-full border border-cocoa/20 px-6 py-3.5 text-[0.95rem] font-medium text-cocoa transition hover:bg-oat"
           >
             {preview ? "Choose another photo" : "Take or choose a photo"}
           </label>
@@ -124,7 +124,7 @@ export function KitchenScan() {
               type="button"
               onClick={onRead}
               disabled={status === "reading"}
-              className="rounded-full bg-clay-deep px-6 py-3.5 text-[0.78rem] uppercase tracking-[0.16em] text-porcelain transition hover:bg-cocoa disabled:opacity-50"
+              className="rounded-full bg-clay-deep px-6 py-3.5 text-[0.95rem] font-medium text-porcelain transition hover:bg-cocoa disabled:opacity-50"
             >
               {status === "reading" ? "Reading..." : "Suggest some meals"}
             </button>
@@ -150,7 +150,7 @@ function ScanAnswer({ result }: { result: ScanResult }) {
 
       {result.seen.length > 0 && (
         <section aria-labelledby="seen-title">
-          <h2 id="seen-title" className="eyebrow">
+          <h2 id="seen-title" className="label">
             We spotted
           </h2>
           <ul className="mt-4 flex flex-wrap gap-2">
@@ -176,7 +176,7 @@ function ScanAnswer({ result }: { result: ScanResult }) {
                 <p className="mt-2 text-cocoa-soft">{idea.why}</p>
                 {idea.uses.length > 0 && (
                   <p className="mt-4 text-sm">
-                    <span className="eyebrow mr-2">Uses</span>
+                    <span className="label mr-2">Uses</span>
                     {idea.uses.join(", ")}
                   </p>
                 )}

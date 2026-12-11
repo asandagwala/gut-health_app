@@ -27,11 +27,10 @@ export default function RitualsPage() {
             sizes="(min-width: 1152px) 72rem, 100vw"
             className="kenburns h-[19rem] w-full object-cover object-[50%_85%] md:h-[34rem] md:object-bottom"
           />
-          {/* Shadow only behind the text on wider screens. Cocoa-to-transparent keeps the gold warm. */}
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-cocoa/60 via-cocoa/15 to-transparent md:block" />
+          {/* An even, flat shade on wider screens, where the text sits on the photo, so it stays readable. */}
+          <div className="absolute inset-0 hidden bg-cocoa/35 md:block" />
           <div className="rise hidden md:absolute md:inset-y-0 md:left-0 md:flex md:max-w-xl md:flex-col md:justify-end md:px-14 md:pb-24 md:pt-14">
-            <p className="eyebrow !text-porcelain/85">Daily rituals</p>
-            <h1 className="display mt-4 text-[4.4rem] text-porcelain">
+            <h1 className="display text-[4.4rem] text-porcelain">
               A kinder day, <em>for your gut</em>
             </h1>
             <p className="mt-4 text-[1.05rem] text-porcelain/90">
@@ -42,8 +41,7 @@ export default function RitualsPage() {
 
         {/* The same words for phones, sitting under the photo */}
         <div className="rise px-2 pt-8 md:hidden">
-          <p className="eyebrow">Daily rituals</p>
-          <h1 className="display mt-3 text-[2.7rem]">
+          <h1 className="display text-[2.7rem]">
             A kinder day, <em className="text-clay-deep">for your gut</em>
           </h1>
           <p className="mt-3 text-cocoa-soft">

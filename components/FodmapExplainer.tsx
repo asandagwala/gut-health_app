@@ -49,14 +49,14 @@ export function FodmapExplainer() {
 
       <div>
         <div data-reveal className="border-t border-cocoa/15 pt-6">
-          <p className="eyebrow">Easy to digest</p>
+          <p className="label">Easy to digest</p>
           <h3 className="display mt-2 text-[1.9rem]">Low FODMAP</h3>
           <p className="mt-2 text-cocoa-soft">Your gut breaks these down without much fuss. This is where we start.</p>
           <FoodPills foods={LOW} />
         </div>
 
         <div data-reveal style={{ "--delay": "150ms" } as React.CSSProperties} className="mt-10 border-t border-cocoa/15 pt-6">
-          <p className="eyebrow">Harder, but worth it</p>
+          <p className="label">Harder, but worth it</p>
           <h3 className="display mt-2 text-[1.9rem]">High FODMAP</h3>
           <p className="mt-2 text-cocoa-soft">
             These can cause gas, bloating and cramps when your gut is out of practice. They also feed your good

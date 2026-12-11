@@ -25,8 +25,6 @@ export function AncientGrains() {
             sizes="(min-width: 1152px) 72rem, 100vw"
             className="h-auto w-full"
           />
-          {/* Blends the bottom of the photo into the cocoa band. */}
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-cocoa to-transparent" />
 
         </div>
 
@@ -34,8 +32,7 @@ export function AncientGrains() {
           {/* One heading for every screen size. On phones it sits under the photo; on wider
               screens it moves up into the dark space at the top of the photo (md:absolute). */}
           <div data-reveal className="md:absolute md:inset-x-0 md:top-0 md:px-10 md:pt-14 md:text-center lg:pt-20">
-            <p className="text-[0.72rem] uppercase tracking-[0.24em] text-porcelain/75">Ancient grains</p>
-            <h2 id="grains-heading" className="display mt-3 text-[2.4rem] md:mt-4 md:text-[3.4rem] lg:text-[4.2rem]">
+            <h2 id="grains-heading" className="display text-[2.4rem] md:text-[3.4rem] lg:text-[4.2rem]">
               Old grains, <em className="text-[#f0c27a]">happy gut</em>
             </h2>
           </div>
@@ -58,7 +55,7 @@ export function AncientGrains() {
                     {grain.name}
                     {grain.also ? <span className="ml-2 text-[1.05rem] italic text-porcelain/65">{grain.also}</span> : null}
                   </h3>
-                  <span className="shrink-0 rounded-full px-2.5 py-1 text-[0.66rem] uppercase tracking-[0.14em] ring-1 ring-porcelain/20 text-porcelain/75">
+                  <span className="shrink-0 rounded-full px-2.5 py-1 text-[0.95rem] font-medium ring-1 ring-porcelain/20 text-porcelain/75">
                     {grain.gluten ? "Has gluten" : "Gluten-free"}
                   </span>
                 </div>

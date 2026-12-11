@@ -15,7 +15,6 @@ export default function KitchenPage() {
         width={736}
         height={345}
         focus="50% 40%"
-        eyebrow="Cook from what you have"
         title={<>What&apos;s in <em className="text-clay-deep">your kitchen?</em></>}
       >
         <p>

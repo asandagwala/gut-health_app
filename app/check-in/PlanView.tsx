@@ -46,20 +46,17 @@ export function PlanView({
     <div className="pb-6">
       {/* ---------- Opener ---------- */}
       <section className="mx-auto max-w-6xl px-3 pt-4 md:px-8 md:pt-8">
-        <div className="rise relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-blush via-honey-soft to-sage-soft px-6 pb-12 pt-16 md:px-14 md:pb-16 md:pt-24">
-          {/* A soft, slowly breathing glow in the corner, for a little life. */}
-          <div aria-hidden="true" className="breathe absolute -right-24 -top-24 h-80 w-80 rounded-full bg-apricot blur-3xl" />
+        <div className="rise relative overflow-hidden rounded-[2rem] bg-blush px-6 pb-12 pt-16 md:px-14 md:pb-16 md:pt-24">
 
           <div className="relative max-w-3xl">
-            <p className="eyebrow">Your gentle plan</p>
-            <h1 className="display mt-4 text-[2.8rem] md:text-[4.4rem]">
+            <h1 className="display text-[2.8rem] md:text-[4.4rem]">
               Here&apos;s where <em className="text-clay-deep">we&apos;d start.</em>
             </h1>
             {firstHeadline ? <p className="mt-5 max-w-2xl text-[1.1rem] text-cocoa-soft">{firstHeadline}</p> : null}
 
             {basedOn.length > 0 && (
               <div className="mt-8">
-                <p className="text-[0.7rem] uppercase tracking-[0.2em] text-cocoa-soft">Based on</p>
+                <p className="text-[0.95rem] font-medium text-cocoa-soft">Based on</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {basedOn.map((tag) => (
                     <li key={tag} className="rounded-full bg-porcelain/80 px-3.5 py-1.5 text-[0.88rem] text-cocoa ring-1 ring-cocoa/10">
@@ -70,7 +67,7 @@ export function PlanView({
                 <button
                   type="button"
                   onClick={onEdit}
-                  className="mt-4 text-[0.75rem] uppercase tracking-[0.16em] text-clay-deep underline-offset-4 hover:underline"
+                  className="mt-4 text-[0.95rem] font-medium text-clay-deep underline-offset-4 hover:underline"
                 >
                   Change my answers
                 </button>
@@ -94,7 +91,7 @@ export function PlanView({
 
         {plan.cautions.length > 0 && (
           <section data-reveal className="mt-6 rounded-[1.5rem] bg-honey-soft p-6 md:p-8">
-            <h2 className="eyebrow">Good to know</h2>
+            <h2 className="label">Good to know</h2>
             <ul className="mt-3 space-y-3">
               {plan.cautions.map((caution) => (
                 <li key={caution} className="text-cocoa">
@@ -119,8 +116,7 @@ export function PlanView({
         {/* ---------- Foods ---------- */}
         <section className="mt-20" aria-labelledby="foods-title">
           <div data-reveal>
-            <p className="eyebrow">On your plate</p>
-            <h2 id="foods-title" className="display mt-3 text-[2.3rem] md:text-[2.8rem]">
+            <h2 id="foods-title" className="display text-[2.3rem] md:text-[2.8rem]">
               Foods to <em className="text-clay-deep">welcome</em>
             </h2>
           </div>
@@ -132,8 +128,7 @@ export function PlanView({
                 style={stagger(i)}
                 className="rounded-[1.4rem] bg-porcelain p-6 ring-1 ring-cocoa/5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(62,47,37,0.4)]"
               >
-                <span className="display text-[1.6rem] italic text-clay-deep">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="display mt-2 text-[1.45rem] leading-tight">{food.name}</h3>
+                <h3 className="display text-[1.45rem] leading-tight">{food.name}</h3>
                 <p className="mt-2 text-[0.97rem] text-cocoa-soft">{food.why}</p>
               </li>
             ))}
@@ -145,7 +140,7 @@ export function PlanView({
           <div className="mt-20 grid gap-6 md:grid-cols-[1.3fr_1fr]">
             {plan.habits.length > 0 && (
               <section data-reveal className="rounded-[1.75rem] bg-sage-soft p-7 md:p-10" aria-labelledby="habits-title">
-                <p className="eyebrow">Every day</p>
+                <p className="label">Every day</p>
                 <h2 id="habits-title" className="display mt-3 text-[2rem]">
                   Habits to try
                 </h2>
@@ -166,13 +161,12 @@ export function PlanView({
                 className="rounded-[1.75rem] p-7 ring-1 ring-cocoa/10 md:p-10"
                 aria-labelledby="ease-title"
               >
-                <p className="eyebrow">For now</p>
-                <h2 id="ease-title" className="display mt-3 text-[2rem]">
-                  Go easy on
+                <h2 id="ease-title" className="display text-[2rem]">
+                  Go easy on these, <em className="text-clay-deep">for now</em>
                 </h2>
                 <ul className="mt-6 space-y-3">
                   {plan.easeOff.map((item) => (
-                    <li key={item} className="border-l-2 border-clay/50 pl-4 text-cocoa-soft">
+                    <li key={item} className="text-cocoa-soft">
                       {item}
                     </li>
                   ))}
@@ -205,7 +199,9 @@ export function PlanView({
 
         {plan.notes.length > 0 && (
           <section data-reveal className="mt-20 rounded-[1.75rem] bg-blush/60 p-7 md:p-10" aria-labelledby="notes-title">
-            <p className="eyebrow">Just for you</p>
+            <h2 id="notes-title" className="label">
+              Just for you
+            </h2>
             <ul className="mt-5 space-y-5">
               {plan.notes.map((note) => (
                 <li key={note} className="display text-[1.25rem] leading-snug text-cocoa md:text-[1.4rem]">
@@ -213,9 +209,6 @@ export function PlanView({
                 </li>
               ))}
             </ul>
-            <h2 id="notes-title" className="sr-only">
-              Notes just for you
-            </h2>
           </section>
         )}
 
@@ -223,8 +216,7 @@ export function PlanView({
         {!plan.avoidFerments && ferments.length > 0 && (
           <section className="mt-20" aria-labelledby="ferment-title">
             <div data-reveal>
-              <p className="eyebrow">From the ferment shelf</p>
-              <h2 id="ferment-title" className="display mt-3 text-[2.3rem]">
+              <h2 id="ferment-title" className="display text-[2.3rem]">
                 Ferments to <em className="text-clay-deep">try</em>
               </h2>
             </div>
@@ -238,7 +230,7 @@ export function PlanView({
                   >
                     <h3 className="display text-[1.5rem]">{ferment.name}</h3>
                     <p className="mt-1 text-sm text-cocoa-soft">{ferment.kicker}</p>
-                    <span className="mt-6 inline-flex items-center gap-2 text-[0.72rem] uppercase tracking-[0.16em] text-clay-deep">
+                    <span className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-medium text-clay-deep">
                       See the recipe <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
                     </span>
                   </Link>
@@ -250,8 +242,7 @@ export function PlanView({
 
         {/* The next step for everyone: the Rebuild method (settle, then welcome food back). */}
         <section data-reveal className="mt-20 rounded-[1.75rem] bg-oat p-7 md:p-10" aria-labelledby="next-title">
-          <p className="eyebrow">Your next step</p>
-          <h2 id="next-title" className="display mt-3 text-[2rem] md:text-[2.4rem]">
+          <h2 id="next-title" className="display text-[2rem] md:text-[2.4rem]">
             Settle for a week, <em className="text-clay-deep">then bring food back</em>
           </h2>
           <p className="mt-3 max-w-2xl text-cocoa-soft">
@@ -270,14 +261,14 @@ export function PlanView({
           <button
             type="button"
             onClick={onEdit}
-            className="rounded-full border border-cocoa/20 px-6 py-3.5 text-[0.78rem] uppercase tracking-[0.16em] text-cocoa transition hover:bg-oat"
+            className="rounded-full border border-cocoa/20 px-6 py-3.5 text-[0.95rem] font-medium text-cocoa transition hover:bg-oat"
           >
             Change my answers
           </button>
           <button
             type="button"
             onClick={onReset}
-            className="text-[0.78rem] uppercase tracking-[0.16em] text-cocoa-soft underline-offset-4 hover:underline"
+            className="text-[0.95rem] font-medium text-cocoa-soft underline-offset-4 hover:underline"
           >
             Clear my answers
           </button>

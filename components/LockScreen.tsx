@@ -36,14 +36,11 @@ export function LockScreen() {
 
   return (
     <div className="relative mx-auto aspect-[9/16] w-full max-w-[22rem] overflow-hidden rounded-[2.6rem] bg-cocoa shadow-[0_40px_80px_-40px_rgba(62,47,37,0.6)] ring-[6px] ring-cocoa/90">
-      {/* The wallpaper: a warm sunset gradient with a soft glow, drawn in CSS so no photo is repeated. */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#6e2a40] via-[#c0603a] to-[#f2b98f]" />
-      <div className="kenburns absolute -left-1/4 top-[55%] h-[70%] w-[150%] rounded-full bg-[#ffd9a8] opacity-70 blur-3xl" />
-      {/* A little extra shade at the top so the clock reads clearly. */}
-      <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-cocoa/40 to-transparent" />
+      {/* The wallpaper: one flat, deep clay colour. No gradient or glow, so the notifications are the focus. */}
+      <div className="absolute inset-0 bg-clay-deep" />
 
       <div className="relative flex h-full flex-col px-5 pt-14">
-        <p className="text-center text-[0.75rem] uppercase tracking-[0.24em] text-porcelain/80">Today</p>
+        <p className="text-center text-[0.95rem] font-medium text-porcelain/80">Today</p>
         <p className="display mt-1 text-center text-[3.6rem] font-normal text-porcelain" aria-label="The current time">
           {time}
         </p>
@@ -57,7 +54,7 @@ export function LockScreen() {
               style={{ "--delay": `${400 + i * 550}ms` } as React.CSSProperties}
               className="glass rounded-[1.2rem] px-4 py-3"
             >
-              <div className="flex items-center justify-between text-[0.68rem] uppercase tracking-[0.18em] text-cocoa-soft">
+              <div className="flex items-center justify-between text-[0.95rem] font-medium text-cocoa-soft">
                 <span className="flex items-center gap-1.5">
                   <Icon name="bell" className="h-3 w-3" /> belly.
                 </span>

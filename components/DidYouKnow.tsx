@@ -19,30 +19,26 @@ import { useRef, useState } from "react";
 import { Icon } from "./Icon";
 
 // Each fact has an optional photo. Each photo is used here only (one photo, one place).
-const FACTS: { src?: string; alt?: string; kicker: string; title: string; text: string }[] = [
+const FACTS: { src?: string; alt?: string; title: string; text: string }[] = [
   {
-    kicker: "Every plant counts",
     title: "Thirty plants a week",
     text: "Each plant feeds its own kind of gut bacteria. People who eat thirty or more different plant foods a week tend to have more varied gut bacteria. Fruit, grains, seeds, herbs and spices all count.",
   },
   {
     src: "/images/dates-close.jpg",
     alt: "A close-up of soft, sticky dates",
-    kicker: "Sugar cravings?",
     title: "Reach for two dates",
     text: "Dates are sweet, but they bring fibre with them, which slows the sugar down. Try them with a spoon of peanut butter and a pinch of salt.",
   },
   {
     src: "/images/walnuts.jpg",
     alt: "A ceramic bowl of walnuts on a wooden table",
-    kicker: "A handful a day",
     title: "Walnuts feed your gut",
     text: "Walnuts carry plant omega-3 fats and fibre. Studies suggest a daily handful helps the bacteria that keep your gut lining happy.",
   },
   {
     src: "/images/green-juice.jpg",
     alt: "A glass of bright green juice with ice, seen from above",
-    kicker: "Small swap",
     title: "Blend, don't juice",
     text: "A juicer throws away the fibre, and fibre is exactly what your gut bacteria eat. Blending keeps all of it in your glass.",
   },
@@ -79,13 +75,13 @@ export function DidYouKnow() {
         className="flex flex-col items-start gap-4 rounded-[1.6rem] bg-porcelain p-7 ring-1 ring-cocoa/5 sm:flex-row sm:items-center sm:justify-between md:px-10"
       >
         <div>
-          <p className="eyebrow">Did you know?</p>
-          <p className="display mt-2 text-[1.6rem] leading-tight">A few small food facts, one at a time.</p>
+          <p className="display text-[1.6rem] leading-tight">Did you know?</p>
+          <p className="mt-1 text-cocoa-soft">A few small food facts, one at a time.</p>
         </div>
         <button
           type="button"
           onClick={open}
-          className="inline-flex shrink-0 items-center gap-3 rounded-full bg-clay-deep px-6 py-3.5 text-[0.78rem] uppercase tracking-[0.16em] text-porcelain transition-colors hover:bg-cocoa"
+          className="inline-flex shrink-0 items-center gap-3 rounded-full bg-clay-deep px-6 py-3.5 text-[0.95rem] font-medium text-porcelain transition-colors hover:bg-cocoa"
         >
           Show me one
           <Icon name="arrow" className="h-4 w-4" />
@@ -106,8 +102,7 @@ export function DidYouKnow() {
         ) : null}
 
         <div className="p-7">
-          <p className="pr-12 text-[0.7rem] uppercase tracking-[0.22em] text-clay-deep">{fact.kicker}</p>
-          <h2 id="fact-title" className="display mt-2 text-[1.9rem] leading-[1.1]">
+          <h2 id="fact-title" className="display pr-12 text-[1.9rem] leading-[1.1]">
             {fact.title}
           </h2>
           <p className="mt-3 text-cocoa-soft">{fact.text}</p>
