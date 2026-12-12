@@ -6,6 +6,9 @@ Read this first. It should let anyone (another agent, or Asanda on another devic
 
 ## Work log (newest first)
 
+### 2026-12-12: Deployed to production
+Ran `pnpm exec convex deploy -y` (prod hallowed-bat-998, includes the typed fridge list and the `gemini-flash-latest` model) and `pnpm exec vercel deploy --prod --yes`. Live at https://gut-health-pi.vercel.app: hero-only home, five tabs, old addresses redirect. The kitchen scan on the live site still needs a valid `GEMINI_API_KEY` in the prod Convex dashboard (the stored one is not a Google AI Studio key).
+
 ### 2026-12-12: Tighter footer
 The footer had a large gap and repeated the "belly." wordmark from the header. It is now just the disclaimer under a fine rule, with much less padding (`app/layout.tsx`).
 
